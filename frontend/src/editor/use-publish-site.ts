@@ -6,9 +6,15 @@ import { saveInviteSite, startInviteSiteCheckout, submitRobokassaForm } from "@/
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteTemplate } from "@/lib/invite-templates";
 import type { InvitePalette } from "@/lib/invite-theme";
+import { trackGoal } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { buildLoginUrl, getEditorReturnTo } from "./lib/editor-auth-redirect";
+import { useEffect, useState } from "react";
+import {
+  buildLoginUrl,
+  getEditorReturnTo,
+  rememberPurchaseTermsBeforeLogin,
+  takePurchaseTermsBeforeLogin,
+} from "./lib/editor-auth-redirect";
 import { showEditorError } from "./lib/editor-toast";
 import type { AppliedPromo } from "./use-promo-code";
 import type { getEditorStepErrors } from "./validation";
@@ -61,9 +67,27 @@ export function usePublishSite({
   }
   const [receiptEmail, setReceiptEmail] = useState("");
 
+  // Back from the login that checkout started: restore the consent the user already gave.
+  useEffect(() => {
+    if (!takePurchaseTermsBeforeLogin(window.sessionStorage)) {
+      return;
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is only readable after hydration
+    setAcceptedPurchaseTermsState(true);
+    if (isAuthenticated) {
+      trackGoal("auth_success");
+    }
+    // Runs once per editor mount; the flag is cleared on read.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   async function publishSite() {
     if (isPublishing) {
       return;
+    }
+
+    if (requiresPayment) {
+      trackGoal("pay_click");
     }
 
     if (allErrors.length > 0) {
@@ -82,9 +106,12 @@ export function usePublishSite({
       return;
     }
 
-    const returnTo = getEditorReturnTo(siteId, template.id);
+    const returnTo = getEditorReturnTo(siteId, template.id, "publish");
 
     if (!isAuthenticated) {
+      if (requiresPayment) {
+        rememberPurchaseTermsBeforeLogin(window.sessionStorage);
+      }
       router.push(buildLoginUrl(returnTo));
       return;
     }
@@ -114,6 +141,7 @@ export function usePublishSite({
 
     try {
       if (requiresPayment) {
+        trackGoal("checkout_start");
         const { ok, result, status } = await startInviteSiteCheckout(
           payload,
           siteId,
@@ -122,6 +150,7 @@ export function usePublishSite({
         );
 
         if (status === 401) {
+          rememberPurchaseTermsBeforeLogin(window.sessionStorage);
           router.push(buildLoginUrl(returnTo));
           return;
         }
@@ -159,6 +188,11 @@ export function usePublishSite({
 
       router.push("/dashboard");
     } catch (error) {
+      if (requiresPayment) {
+        trackGoal("checkout_error", {
+          message: error instanceof Error ? error.message : "unknown",
+        });
+      }
       setPublishError(
         error instanceof Error
           ? error.message

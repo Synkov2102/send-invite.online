@@ -43,7 +43,7 @@ export function usePromoCode({
       return;
     }
 
-    const returnTo = getEditorReturnTo(siteId, templateId);
+    const returnTo = getEditorReturnTo(siteId, templateId, "publish");
 
     if (!isAuthenticated) {
       router.push(buildLoginUrl(returnTo));

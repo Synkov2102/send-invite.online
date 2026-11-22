@@ -106,7 +106,7 @@ export default function TemplateCard({
     );
   }
 
-  return (
+  const carousel = (
     <TemplateCardCarousel
       className={rootClassName}
       eagerImage={eagerImage}
@@ -117,5 +117,23 @@ export default function TemplateCard({
       siteId={siteId}
       template={template}
     />
+  );
+
+  if (!trackingGoal) {
+    return carousel;
+  }
+
+  // Count only link clicks into the editor, not palette arrows inside the carousel.
+  return (
+    <div
+      onClickCapture={(event) => {
+        if ((event.target as HTMLElement).closest("a[href]")) {
+          trackGoal(trackingGoal);
+        }
+      }}
+      style={{ display: "contents" }}
+    >
+      {carousel}
+    </div>
   );
 }
