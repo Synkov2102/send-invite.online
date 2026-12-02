@@ -82,7 +82,7 @@ function HallMiniMap({
         }))}
         theme={theme}
       />
-      <figcaption className={styles.hint}>Двигайте схему пальцем, приближайте двумя</figcaption>
+      <figcaption className={styles.hint}>Двигайте схему пальцем вбок, приближайте двумя</figcaption>
     </figure>
   );
 }

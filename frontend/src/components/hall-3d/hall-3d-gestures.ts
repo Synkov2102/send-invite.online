@@ -1,8 +1,9 @@
 import type { HallCamera } from "./hall-3d-camera";
 
 /**
- * One finger (or the mouse) drags the hall, two fingers pinch and pan it; the
- * canvas has `touch-action: none`, so the page scrolls from outside the map. A
+ * The mouse drags the hall; a finger drags it sideways, two fingers pinch and
+ * pan it. The canvas has `touch-action: pan-y`: an up-or-down swipe stays the
+ * page's scroll (the browser then sends pointercancel and the drag stops). A
  * trackpad pinch arrives as ctrl+wheel. Calls `onChange` after every move;
  * returns the unbind function.
  */
