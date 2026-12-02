@@ -30,6 +30,10 @@ jobs:
           HUSKY: 0
         run: npm ci
 
+      # tsc in the lint step reads @invite/shared types from its dist.
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
       - name: Run linter
         run: npm run lint
 

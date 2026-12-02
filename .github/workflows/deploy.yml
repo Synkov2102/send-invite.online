@@ -35,6 +35,10 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      # shared/dist is a build artifact, not in git: type checks in the tests need it.
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
       - name: Run backend tests
         run: npm run test:backend
 
