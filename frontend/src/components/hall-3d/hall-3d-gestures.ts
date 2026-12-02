@@ -1,13 +1,18 @@
 import type { HallCamera } from "./hall-3d-camera";
 
 /**
- * Two fingers pinch and pan the hall; one finger is left to the page so it still
- * scrolls (the canvas has `touch-action: pan-y`). A trackpad pinch arrives as
- * ctrl+wheel. Calls `onChange` after every move; returns the unbind function.
+ * One finger (or the mouse) drags the hall, two fingers pinch and pan it; the
+ * canvas has `touch-action: none`, so the page scrolls from outside the map. A
+ * trackpad pinch arrives as ctrl+wheel. Calls `onChange` after every move;
+ * returns the unbind function.
  */
 export function bindHallGestures(element: HTMLElement, camera: HallCamera, onChange: () => void) {
   const touches = new Map<number, { x: number; y: number }>();
   let pinch: { distance: number; x: number; y: number } | null = null;
+
+  const startPinch = () => {
+    pinch = touches.size === 2 ? readPinch() : null;
+  };
 
   const readPinch = () => {
     const [a, b] = [...touches.values()];
@@ -21,12 +26,13 @@ export function bindHallGestures(element: HTMLElement, camera: HallCamera, onCha
   };
 
   const onPointerDown = (event: PointerEvent) => {
-    if (event.pointerType !== "touch") {
+    // Only the main mouse button drags; a third finger is ignored.
+    if ((event.pointerType === "mouse" && event.button !== 0) || touches.size === 2) {
       return;
     }
 
     touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    pinch = touches.size === 2 ? readPinch() : null;
+    startPinch();
     // Fingers that slide off the card still count until they lift.
     element.setPointerCapture(event.pointerId);
   };
@@ -36,9 +42,25 @@ export function bindHallGestures(element: HTMLElement, camera: HallCamera, onCha
       return;
     }
 
+    const previous = touches.get(event.pointerId)!;
+
     touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
-    if (touches.size !== 2 || !pinch) {
+    if (touches.size === 1) {
+      const rect = element.getBoundingClientRect();
+
+      camera.pinch(
+        event.clientX - previous.x,
+        event.clientY - previous.y,
+        1,
+        event.clientX - rect.left,
+        event.clientY - rect.top,
+      );
+      onChange();
+      return;
+    }
+
+    if (!pinch) {
       return;
     }
 
@@ -51,7 +73,8 @@ export function bindHallGestures(element: HTMLElement, camera: HallCamera, onCha
 
   const onPointerUp = (event: PointerEvent) => {
     touches.delete(event.pointerId);
-    pinch = touches.size === 2 ? readPinch() : null;
+    // Lifting one of two fingers goes on as a one-finger drag from where it is.
+    startPinch();
   };
 
   const onWheel = (event: WheelEvent) => {

@@ -31,6 +31,8 @@ export function createHallCamera({
   const halfWidth = hall.width / 2;
   const halfLength = hall.length / 2;
   const bounds = new THREE.Box3();
+  // The whole hall in camera space: a drag may take the view anywhere over it.
+  const hallBounds = new THREE.Box3();
   // Fitted frame in camera units, and the guest's zoom/pan over it.
   const fit = { centerX: 0, centerY: 0, halfHeight: 1 };
   const view = { panX: 0, panY: 0, zoom: 1 };
@@ -39,12 +41,11 @@ export function createHallCamera({
   const project = () => {
     const aspect = size.width / size.height;
     const halfHeight = fit.halfHeight / view.zoom;
-    // Pan stays inside the fitted frame: zoomed in, never off into the empty floor.
-    const slackY = fit.halfHeight - halfHeight;
-    const slackX = slackY * aspect;
-
-    view.panX = Math.min(slackX, Math.max(-slackX, view.panX));
-    view.panY = Math.min(slackY, Math.max(-slackY, view.panY));
+    // The view's centre stays over the hall: a drag shows any table, never only empty floor.
+    view.panX =
+      Math.min(hallBounds.max.x, Math.max(hallBounds.min.x, fit.centerX + view.panX)) - fit.centerX;
+    view.panY =
+      Math.min(hallBounds.max.y, Math.max(hallBounds.min.y, fit.centerY + view.panY)) - fit.centerY;
 
     const centerX = fit.centerX + view.panX;
     const centerY = fit.centerY + view.panY;
@@ -84,12 +85,21 @@ export function createHallCamera({
       camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
       bounds.makeEmpty();
+      hallBounds.makeEmpty();
 
       for (const x of [area.minX, area.maxX]) {
         for (const z of [area.minZ, area.maxZ]) {
           for (const y of [0, area.maxY]) {
             bounds.expandByPoint(new THREE.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse));
           }
+        }
+      }
+
+      for (const x of [-halfWidth, halfWidth]) {
+        for (const z of [-halfLength, halfLength]) {
+          hallBounds.expandByPoint(
+            new THREE.Vector3(x, 0, z).applyMatrix4(camera.matrixWorldInverse),
+          );
         }
       }
 
@@ -101,7 +111,7 @@ export function createHallCamera({
       project();
     },
 
-    /** Two-finger move: their midpoint moved by (dx, dy) px and they spread by `factor`. */
+    /** A drag by (dx, dy) px; with two fingers they also spread by `factor` around (x, y). */
     pinch(dx: number, dy: number, factor: number, x: number, y: number) {
       view.panX -= dx * unit();
       view.panY += dy * unit();
