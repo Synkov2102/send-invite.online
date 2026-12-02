@@ -33,6 +33,20 @@ export declare const INVITE_FIELD_LIMITS: {
     readonly textTime: 20;
     readonly venue: 200;
 };
+export declare const INVITE_GUEST_LIMITS: {
+    readonly displayName: 120;
+    readonly group: 80;
+    readonly guestsPerSite: 300;
+    readonly note: 500;
+    readonly peopleMax: 10;
+    readonly personName: 120;
+    readonly tableCapacityMax: 50;
+    readonly tableName: 40;
+    readonly tablesPerSite: 60;
+    readonly hallObjectsPerSite: 20;
+    readonly hallObjectLabel: 40;
+    readonly hallOutlinePoints: 24;
+};
 export declare const ARTICLE_FIELD_LIMITS: {
     readonly blocksPerSection: 60;
     readonly ctaLabel: 80;

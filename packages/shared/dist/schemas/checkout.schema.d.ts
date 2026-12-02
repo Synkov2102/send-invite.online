@@ -5,27 +5,13 @@ export declare const RECEIPT_EMAIL_MAX_LENGTH = 254;
 export declare const receiptEmailSchema: z.ZodString;
 export declare const promoPreviewBodySchema: z.ZodObject<{
     promoCode: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    promoCode: string;
-}, {
-    promoCode: string;
-}>;
+}, z.core.$strip>;
 export declare const checkoutBodySchema: z.ZodObject<{
     email: z.ZodOptional<z.ZodString>;
     promoCode: z.ZodOptional<z.ZodString>;
     site: z.ZodOptional<z.ZodUnknown>;
     siteId: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    promoCode?: string | undefined;
-    email?: string | undefined;
-    site?: unknown;
-    siteId?: string | undefined;
-}, {
-    promoCode?: string | undefined;
-    email?: string | undefined;
-    site?: unknown;
-    siteId?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type PromoPreviewBody = z.infer<typeof promoPreviewBodySchema>;
 export type CheckoutBody = z.infer<typeof checkoutBodySchema>;
 export declare function parsePromoPreviewBody(value: unknown): {

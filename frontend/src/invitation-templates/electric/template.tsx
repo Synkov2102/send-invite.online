@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -111,11 +113,16 @@ function HeroSection({ coverImage, invite }: Readonly<{ coverImage: string; invi
 
 function GreetingSection({ invite }: Readonly<{ invite: InviteState }>) {
   return (
-    <motion.section className={styles.greeting} data-invite-section="greeting" initial="hidden" variants={sectionReveal} viewport={revealViewport} whileInView="visible">
-      <motion.span className={styles.sectionNumber} variants={copyFromLeft}>01</motion.span>
-      <motion.p variants={copyFromRight}>{invite.lead}</motion.p>
-      <motion.span className={styles.greetingMark} variants={plusReveal}>*</motion.span>
-    </motion.section>
+    <>
+      <motion.section className={styles.greeting} data-invite-section="greeting" initial="hidden" variants={sectionReveal} viewport={revealViewport} whileInView="visible">
+        <motion.span className={styles.sectionNumber} variants={copyFromLeft}>01</motion.span>
+        <motion.p variants={copyFromRight}>
+          <GuestLeadGreeting />
+          {invite.lead}
+        </motion.p>
+        <motion.span className={styles.greetingMark} variants={plusReveal}>*</motion.span>
+      </motion.section>
+    </>
   );
 }
 
@@ -344,6 +351,7 @@ export default function ElectricTemplate(props: ElectricTemplateProps) {
         <GreetingSection invite={invite} />
         <DateSection calendarDays={calendarDays} invite={invite} />
         <PlaceSection invite={invite} venueImage={venueImage} />
+        <InvitationGuestSeat />
         <ProgramSection invite={invite} />
         <DressSection invite={invite} />
         <GroupChatSection invite={invite} />

@@ -19,6 +19,8 @@ export type CheckoutOrder = {
 
 export type CheckoutResult = {
   action?: string;
+  /** "already_paid": the site was paid meanwhile, e.g. from another tab. */
+  code?: string;
   error?: string;
   fields?: Record<string, string>;
   free?: boolean;

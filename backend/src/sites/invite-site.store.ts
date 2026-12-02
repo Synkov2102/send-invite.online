@@ -83,6 +83,16 @@ export class InviteSiteStore {
     return { ...site, ...options, ownerId };
   }
 
+  /** Deletes the owner's site only while it is unpaid; false when nothing matched. */
+  async deleteUnpaidSite(id: string, ownerId: string) {
+    await this.ensureIndexes();
+
+    const collection = await this.getSitesCollection();
+    const result = await collection.deleteOne({ id, isPaid: { $ne: true }, ownerId });
+
+    return result.deletedCount === 1;
+  }
+
   async getInviteSite(id: string) {
     if (!siteIdPattern.test(id)) {
       return null;
@@ -140,6 +150,25 @@ export class InviteSiteStore {
       {
         $set: {
           isPublished,
+          updatedAt: new Date().toISOString(),
+        },
+      },
+      { returnDocument: "after" },
+    );
+
+    return result ? toSite(result) : null;
+  }
+
+  /** Only the seating flag: the guest planner toggles it without the editor's payload. */
+  async setInviteShowSeating(id: string, ownerId: string, showSeating: boolean) {
+    await this.ensureIndexes();
+
+    const collection = await this.getSitesCollection();
+    const result = await collection.findOneAndUpdate(
+      { id, ownerId },
+      {
+        $set: {
+          "invite.showSeating": showSeating,
           updatedAt: new Date().toISOString(),
         },
       },

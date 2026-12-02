@@ -9,9 +9,11 @@ import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -172,14 +174,25 @@ function HeroSection({
 
 function GreetingSection({ invite }: Readonly<Pick<ChapterTemplateProps, "invite">>) {
   return (
-    <section className={styles.greeting} data-reveal data-invite-section="greeting">
-      <h2 className={styles.sectionTitle}>
-        <span>Дорогие</span>
-        <em>наши</em>
-        <span>родные, друзья и близкие!</span>
-      </h2>
-      <p className={styles.lead}>{invite.lead}</p>
-    </section>
+    <>
+      <section className={styles.greeting} data-reveal data-invite-section="greeting">
+        <h2 className={styles.sectionTitle}>
+          <GuestGreeting
+            render={(salutation, name) => (
+              <>
+                <span>{salutation}</span>
+                <span>{name}!</span>
+              </>
+            )}
+          >
+            <span>Дорогие</span>
+            <em>наши</em>
+            <span>родные, друзья и близкие!</span>
+          </GuestGreeting>
+        </h2>
+        <p className={styles.lead}>{invite.lead}</p>
+      </section>
+    </>
   );
 }
 
@@ -415,6 +428,7 @@ export default function ChapterTemplate({
           <WhenSection calendarDays={calendarDays} invite={invite} />
           <Notch />
           <WhereSection invite={invite} venueImage={venueImage} />
+          <InvitationGuestSeat />
           <TicketStrip invite={invite} />
           <ProgramSection invite={invite} />
           <Notch />

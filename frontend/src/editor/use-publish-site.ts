@@ -24,6 +24,9 @@ export const PURCHASE_TERMS_INPUT_ID = "editor-purchase-terms";
 type UsePublishSiteArgs = {
   allErrors: string[];
   appliedPromo: AppliedPromo | null;
+  /** The unpaid site saved for the guest list: checkout pays for it. */
+  draftSiteId: string | null;
+  forgetDraftSite: () => void;
   effectiveInvite: InviteState;
   goToStepWithErrors: (index: number) => void;
   isAuthenticated: boolean;
@@ -41,7 +44,9 @@ type UsePublishSiteArgs = {
 export function usePublishSite({
   allErrors,
   appliedPromo,
+  draftSiteId,
   effectiveInvite,
+  forgetDraftSite,
   goToStepWithErrors,
   isAuthenticated,
   isPublishing,
@@ -144,7 +149,7 @@ export function usePublishSite({
         trackGoal("checkout_start");
         const { ok, result, status } = await startInviteSiteCheckout(
           payload,
-          siteId,
+          siteId ?? draftSiteId ?? undefined,
           appliedPromo?.promoCode,
           requiresReceiptEmail ? receiptEmail.trim() : undefined,
         );
@@ -153,6 +158,19 @@ export function usePublishSite({
           rememberPurchaseTermsBeforeLogin(window.sessionStorage);
           router.push(buildLoginUrl(returnTo));
           return;
+        }
+
+        // The draft with the guest list was paid in another tab or deleted meanwhile.
+        const isPaidElsewhere = result.code === "already_paid";
+        const isDraftGone = status === 403 || status === 404;
+
+        if (!ok && !siteId && draftSiteId && (isPaidElsewhere || isDraftGone)) {
+          forgetDraftSite();
+          throw new Error(
+            isPaidElsewhere
+              ? "Это приглашение уже оплачено — оно в «Моих сайтах»."
+              : "Черновик со списком гостей удалён. Нажмите ещё раз, чтобы оплатить приглашение.",
+          );
         }
 
         if (!ok) {

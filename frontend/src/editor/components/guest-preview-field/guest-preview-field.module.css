@@ -1,0 +1,173 @@
+.root {
+  display: grid;
+  gap: 12px;
+}
+
+/* Пример гостя — отдельной рамкой: это не настройка сайта. */
+.preview {
+  display: grid;
+  gap: 12px;
+  border: 1px dashed rgba(40, 33, 38, 0.18);
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+}
+
+.previewBadge {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--product-soft);
+  color: var(--product-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+
+.salutations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.salutations button {
+  min-height: 40px;
+  border: 1px solid rgba(40, 33, 38, 0.13);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--product-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.salutations .isActive {
+  border-color: var(--product-accent);
+  background: var(--product-accent-soft);
+  color: var(--product-ink);
+}
+
+/* Shared and named links side by side: the couple picks one or both. */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modes > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  border: 1px solid var(--product-line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.modes svg {
+  color: var(--product-accent);
+}
+
+.modes strong {
+  color: var(--product-ink);
+  font-size: 0.82rem;
+}
+
+.modes span {
+  color: var(--product-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.modesNote {
+  margin: 0;
+  color: var(--product-ink);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+/* The real list lives in the dashboard: the way there comes first. */
+.guestList {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  border: 1px solid var(--product-line);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--product-paper);
+}
+
+.guestList > svg {
+  margin-top: 1px;
+  color: var(--product-accent);
+}
+
+.guestList strong {
+  display: block;
+  color: var(--product-ink);
+  font-size: 0.86rem;
+}
+
+.guestList p {
+  margin: 4px 0 10px;
+  color: var(--product-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.guestLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.guestLinks button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  border: 1px solid var(--product-line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--product-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .guestLinks button,
+  .guestListButton {
+    min-height: 44px;
+  }
+}
+
+.guestLinks button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.guestListButton {
+  min-height: 38px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 16px;
+  background: var(--product-ink);
+  color: var(--product-paper);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.guestListButton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (max-width: 899px) {
+  .guestList p,
+  .modes span {
+    font-size: 0.78rem;
+  }
+}

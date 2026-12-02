@@ -32,12 +32,11 @@ export declare function getInviteTemplateName(templateId: string): string;
 export declare function isEditorReadyTemplate(templateId: string): boolean;
 /** Каталог пополняется в конце — разворачиваем, чтобы на странице шаблонов новые были первыми. */
 export declare function getEditorReadyTemplates(): {
-    id: string;
-    description: string;
-    tags: string[];
     coverType: "rings" | "arch" | "wave";
     defaultPaletteId: string;
     recommendedPaletteIds: string[];
+    description: string;
+    id: string;
     name: string;
     preview: {
         accent: string;
@@ -46,15 +45,15 @@ export declare function getEditorReadyTemplates(): {
         surface: string;
     };
     screenshot: string;
+    tags: string[];
 }[];
 export declare function getEditorPreset(templateId: string): Partial<{
-    date: string;
-    time: string;
     additionalInfo: string;
     address: string;
     bride: string;
     city: string;
     coverImageUrl: string;
+    date: string;
     dressCode: string;
     dressCodeColors: string[];
     groom: string;
@@ -70,23 +69,25 @@ export declare function getEditorPreset(templateId: string): Partial<{
     rsvpDate: string;
     rsvpQuestions: {
         options: string[];
-        type: "multiple" | "single";
         title: string;
+        type: "multiple" | "single";
     }[];
     rsvpText: string;
     schedule: {
         description: string;
-        title: string;
         time: string;
+        title: string;
     }[];
     showAdditionalInfo: boolean;
     showDressCode: boolean;
     showGroupChat: boolean;
     showRsvp: boolean;
     showSchedule: boolean;
+    time: string;
     venue: string;
     venueImageUrl: string;
     mapUrl?: string | undefined;
+    showSeating?: boolean | undefined;
 }> | undefined;
 export declare function isWideTemplateKind(kind: TemplateKind): kind is "terra" | "ribbon" | "sol" | "lace" | "aqua" | "chapter" | "chrome" | "clarity" | "cinema" | "crimson" | "editorial" | "electric" | "manor" | "memoir" | "minimal" | "petal" | "scribble" | "silk" | "skazka" | "voyage" | "velvet" | "villa";
 export declare const defaultInviteTemplates: InviteTemplate[];

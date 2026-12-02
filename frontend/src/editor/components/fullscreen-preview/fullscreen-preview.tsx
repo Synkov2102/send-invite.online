@@ -5,6 +5,7 @@ import { Minimize2, Pencil } from "lucide-react";
 import { InviteSiteRenderer } from "@/components/invite-site-renderer";
 import { useEditor } from "../../editor-context";
 import { PreviewPaletteDock } from "../preview-palette-dock";
+import { SampleGuestNotice } from "../sample-guest-notice";
 import styles from "./fullscreen-preview.module.css";
 
 export function FullscreenPreview() {
@@ -14,6 +15,7 @@ export function FullscreenPreview() {
     isTemplateEntryPreview,
     isWideTemplate,
     palette,
+    previewGuest,
     setIsFullscreenPreview,
     siteId,
     template,
@@ -33,6 +35,7 @@ export function FullscreenPreview() {
       aria-label="Полноэкранный предпросмотр"
     >
       <div className="fullscreen-preview__toolbar">
+        <SampleGuestNotice compact />
         <PreviewPaletteDock />
         <div className="fullscreen-preview__actions">
           <Button
@@ -55,6 +58,7 @@ export function FullscreenPreview() {
         <InviteSiteRenderer
           asMain={false}
           className={`published-site published-site--${templateKind}`}
+          guest={previewGuest ?? undefined}
           invite={effectiveInvite}
           palette={palette}
           siteId={siteId}

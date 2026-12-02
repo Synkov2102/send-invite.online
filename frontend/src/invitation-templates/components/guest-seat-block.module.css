@@ -1,0 +1,125 @@
+/* Отдельная секция после приветствия: шрифт и цвет текста — шаблона, 3D — в его палитре. */
+
+.seat {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  /* Inside a template's grid it takes a whole row and keeps its own height. */
+  grid-column: 1 / -1;
+  align-self: start;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px) clamp(12px, 3vw, 20px);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.label {
+  font-size: 0.72em;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.table {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 420px);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  padding-top: 6px;
+  text-align: left;
+}
+
+.list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.list strong {
+  font-weight: 600;
+  text-align: right;
+}
+
+.map {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 0;
+}
+
+/* «Мой стол / Весь зал»: в цвете текста шаблона, без своей палитры. */
+.zoom {
+  display: inline-flex;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.zoom button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.82em;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.zoom button[aria-pressed="true"] {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* Тот же размер, что у 3D-сцены, и цвет фона шаблона — пока сцена грузится. */
+.mapPlaceholder {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 14px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* Подсказка про зум пальцами — только на сенсорных экранах. */
+.hint {
+  display: none;
+  font-size: 0.75em;
+  opacity: 0.6;
+}
+
+@media (pointer: coarse) {
+  .hint {
+    display: block;
+  }
+}
+
+/* На телефоне карточка выше: зал разворачивается вдоль неё и не превращается в полоску. */
+@media (max-width: 640px) {
+  /* .map в селекторе: стили сцены грузятся позже и иначе перебивают пропорции. */
+  .map .scene,
+  .mapPlaceholder {
+    aspect-ratio: 4 / 5;
+  }
+}

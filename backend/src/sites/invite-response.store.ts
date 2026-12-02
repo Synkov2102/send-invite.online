@@ -11,7 +11,13 @@ export type InviteResponseAnswer = {
 
 export type InviteResponse = {
   answers: InviteResponseAnswer[];
+  /** Personal links of a family: «2 из 3: Анна, Сергей», ready for the couple's lists. */
+  attendance?: string;
+  /** Set only for personal-link responses: who of the guest's party comes. */
+  attendingPersonIds?: string[];
   createdAt: string;
+  /** Set only for personal-link responses; `responseKey` then equals it. */
+  guestId?: string;
   guestName: string;
   id: string;
   responseKey: string;
@@ -26,7 +32,10 @@ type InviteResponseDocument = InviteResponse & {
 function toResponse(document: InviteResponseDocument): InviteResponse {
   return {
     answers: document.answers,
+    ...(document.attendance ? { attendance: document.attendance } : {}),
+    ...(document.attendingPersonIds ? { attendingPersonIds: document.attendingPersonIds } : {}),
     createdAt: document.createdAt,
+    ...(document.guestId ? { guestId: document.guestId } : {}),
     guestName: document.guestName,
     id: document.id,
     responseKey: document.responseKey,
@@ -57,12 +66,16 @@ export class InviteResponseStore {
   /**
    * Upserts by (siteId, responseKey). New guests are refused once the site
    * reaches `maxResponses` — edits of existing answers stay allowed, so a flood
-   * can never grow a site beyond the cap.
+   * can never grow a site beyond the cap. Without `maxResponses` there is no
+   * cap: personal-link responses are bounded by the owner's guest list.
    */
   async upsertResponse(input: {
     answers: InviteResponseAnswer[];
+    attendance?: string;
+    attendingPersonIds?: string[];
+    guestId?: string;
     guestName: string;
-    maxResponses: number;
+    maxResponses?: number;
     responseKey: string;
     siteId: string;
   }) {
@@ -74,7 +87,7 @@ export class InviteResponseStore {
       siteId: input.siteId,
     });
 
-    if (!existing) {
+    if (!existing && input.maxResponses !== undefined) {
       const total = await collection.countDocuments(
         { siteId: input.siteId },
         { limit: input.maxResponses },
@@ -86,8 +99,10 @@ export class InviteResponseStore {
     }
 
     const now = new Date().toISOString();
+    const { maxResponses, ...fields } = input;
+    void maxResponses;
     const response: InviteResponse = {
-      ...input,
+      ...fields,
       createdAt: existing?.createdAt ?? now,
       id: existing?.id ?? randomUUID(),
       updatedAt: now,
@@ -110,11 +125,64 @@ export class InviteResponseStore {
     return response;
   }
 
+  async getResponse(siteId: string, responseKey: string) {
+    await this.ensureIndexes();
+
+    const collection = await this.getCollection();
+    const response = await collection.findOne({ responseKey, siteId });
+
+    return response ? toResponse(response) : null;
+  }
+
+  /** Keeps a personal answer in step with the guest after the couple edits them. */
+  async updateGuestResponses(
+    siteId: string,
+    guestId: string,
+    fields: { attendance?: string; guestName: string },
+  ) {
+    await this.ensureIndexes();
+
+    const collection = await this.getCollection();
+
+    await collection.updateMany(
+      { guestId, siteId },
+      fields.attendance
+        ? { $set: { attendance: fields.attendance, guestName: fields.guestName } }
+        : { $set: { guestName: fields.guestName }, $unset: { attendance: "" } },
+    );
+  }
+
+  async deleteResponse(siteId: string, responseKey: string) {
+    await this.ensureIndexes();
+
+    const collection = await this.getCollection();
+
+    await collection.deleteOne({ responseKey, siteId });
+  }
+
+  async deleteResponsesBySite(siteId: string) {
+    await this.ensureIndexes();
+
+    const collection = await this.getCollection();
+
+    await collection.deleteMany({ siteId });
+  }
+
   async listResponsesBySite(siteId: string) {
     await this.ensureIndexes();
 
     const collection = await this.getCollection();
     const responses = await collection.find({ siteId }).sort({ createdAt: -1 }).toArray();
+
+    return responses.map(toResponse);
+  }
+
+  /** Only the answers given on personal links: the guest list needs no others. */
+  async listGuestResponsesBySite(siteId: string) {
+    await this.ensureIndexes();
+
+    const collection = await this.getCollection();
+    const responses = await collection.find({ guestId: { $exists: true }, siteId }).toArray();
 
     return responses.map(toResponse);
   }

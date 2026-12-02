@@ -9,9 +9,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "../components";
@@ -180,9 +182,19 @@ export default function VoyageTemplate({
         <RevealSection className={styles.darkPanel} section="greeting date cover">
           <p className={styles.eyebrow}>Самое важное путешествие</p>
           <h2>
-            Дорогие наши
-            <br />
-            друзья и родные!
+            <GuestGreeting
+              render={(salutation, name) => (
+                <>
+                  {salutation}
+                  <br />
+                  {name}!
+                </>
+              )}
+            >
+              Дорогие наши
+              <br />
+              друзья и родные!
+            </GuestGreeting>
           </h2>
           <p>{invite.lead}</p>
           <Photo src={coverImage} alt={`${invite.groom} и ${invite.bride}`} />
@@ -237,6 +249,7 @@ export default function VoyageTemplate({
           )}
           <Photo src={venueImage} alt={invite.venue} landscape />
         </RevealSection>
+        <InvitationGuestSeat />
 
         {invite.showSchedule && (
           <RevealSection className={styles.darkPanel} section="schedule">

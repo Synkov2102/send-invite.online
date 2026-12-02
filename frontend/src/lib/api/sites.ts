@@ -1,4 +1,5 @@
 import type { CreateInviteSitePayload } from "@/lib/invite-site-types";
+import type { InviteState } from "@/lib/invite-state";
 import type { CheckoutResult } from "@/lib/api/payments";
 
 type SiteMutationResult = {
@@ -88,4 +89,18 @@ export async function fetchInviteResponses(siteId: string) {
   }
 
   return response.json();
+}
+
+/** The owner's view of a site; `site` is null on any error, with its status. */
+export async function fetchManagedSite(siteId: string) {
+  try {
+    const response = await fetch(`/api/sites/${encodeURIComponent(siteId)}/manage`);
+    const site = response.ok
+      ? ((await response.json()) as { invite: InviteState; isPaid: boolean })
+      : null;
+
+    return { site, status: response.status };
+  } catch {
+    return { site: null, status: 0 };
+  }
 }

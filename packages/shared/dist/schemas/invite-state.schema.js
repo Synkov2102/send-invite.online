@@ -44,6 +44,8 @@ exports.inviteStateShapeSchema = zod_1.z.object({
     showGroupChat: zod_1.z.boolean().default(false),
     showRsvp: zod_1.z.boolean(),
     showSchedule: zod_1.z.boolean().default(true),
+    /** Personal links show the guest's table; optional so older invites stay valid. */
+    showSeating: zod_1.z.boolean().optional(),
     time: zod_1.z.string(),
     venue: zod_1.z.string(),
     venueImageUrl: zod_1.z.string(),

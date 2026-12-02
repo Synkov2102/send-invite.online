@@ -27,6 +27,14 @@ export function mediaUrlString(max: number) {
   });
 }
 
+/** A safeParse result as `{ ok, value }`, or `{ ok: false, error }` with a user message. */
+export function toParsed<T>(
+  result: z.ZodSafeParseResult<T>,
+  error: string,
+): { ok: true; value: T } | { error: string; ok: false } {
+  return result.success ? { ok: true, value: result.data } : { error, ok: false };
+}
+
 export function createTypeGuard<TSchema extends z.ZodTypeAny>(schema: TSchema) {
   return (value: unknown): value is z.infer<TSchema> => schema.safeParse(value).success;
 }

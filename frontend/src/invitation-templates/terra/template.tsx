@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -169,8 +171,18 @@ export default function TerraTemplate({
         <section className={styles.block}>
           <div className={styles.greeting} data-reveal data-invite-section="greeting">
             <h2>
-              Дорогие родные
-              <br />и друзья!
+              <GuestGreeting
+                render={(salutation, name) => (
+                  <>
+                    {salutation}
+                    <br />
+                    {name}!
+                  </>
+                )}
+              >
+                Дорогие родные
+                <br />и друзья!
+              </GuestGreeting>
             </h2>
             {invite.lead && <p>{tie(invite.lead)}</p>}
           </div>
@@ -217,6 +229,7 @@ export default function TerraTemplate({
             )}
           </div>
         </section>
+        <InvitationGuestSeat />
 
         {invite.showSchedule && (
           <section className={styles.program} data-invite-section="schedule">

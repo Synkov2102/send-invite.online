@@ -173,3 +173,29 @@ export function saveEditorDraft(draft: EditorDraft) {
     return false;
   }
 }
+
+const editorDraftSiteStorageKey = "invite.editor.draft-site.v1";
+
+/**
+ * The unpaid site made from this draft so the couple can fill in guests before
+ * paying. Checkout then pays for that very site, so the list stays with it.
+ */
+export function readEditorDraftSiteId() {
+  try {
+    return window.localStorage.getItem(editorDraftSiteStorageKey);
+  } catch {
+    return null;
+  }
+}
+
+export function saveEditorDraftSiteId(siteId: string | null) {
+  try {
+    if (siteId) {
+      window.localStorage.setItem(editorDraftSiteStorageKey, siteId);
+    } else {
+      window.localStorage.removeItem(editorDraftSiteStorageKey);
+    }
+  } catch {
+    // Private mode: the list still works, checkout just creates another draft.
+  }
+}

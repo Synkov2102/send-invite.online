@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -117,14 +119,18 @@ function HeroSection({
 
 function GreetingSection({ invite }: Readonly<{ invite: InviteState }>) {
   return (
-    <section className={styles.greeting} data-invite-section="greeting">
-      <span className={styles.sectionIndex}>01</span>
-      <div>
-        <p className={styles.kicker}>Дорогие гости</p>
-        <h2>Этот день — про любовь</h2>
-      </div>
-      <p className={styles.lead}>{invite.lead}</p>
-    </section>
+    <>
+      <section className={styles.greeting} data-invite-section="greeting">
+        <span className={styles.sectionIndex}>01</span>
+        <div>
+          <p className={styles.kicker}>
+            <GuestGreeting>Дорогие гости</GuestGreeting>
+          </p>
+          <h2>Этот день — про любовь</h2>
+        </div>
+        <p className={styles.lead}>{invite.lead}</p>
+      </section>
+    </>
   );
 }
 
@@ -365,6 +371,7 @@ export default function EditorialTemplate({
           <GreetingSection invite={invite} />
           <DateSection calendarDays={calendarDays} invite={invite} />
           <VenueSection invite={invite} venueImage={venueImage} />
+          <InvitationGuestSeat />
           <ProgramSection invite={invite} />
           <DressCodeSection invite={invite} />
           <DetailsSection invite={invite} />

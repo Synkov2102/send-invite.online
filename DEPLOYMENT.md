@@ -1,6 +1,6 @@
 # Деплой
 
-Деплой устроен аналогично `Sobesedovalka`: GitHub Actions собирает два Docker-образа, публикует их в GHCR и по SSH перезапускает Compose-стек на VPS.
+GitHub Actions запускает unit- и браузерные тесты, собирает два Docker-образа, публикует их в GHCR и по SSH перезапускает Compose-стек на VPS. После запуска workflow проверяет `GET /api/health` на backend и `GET /health` на frontend. Backend отвечает готовностью только при успешном `ping` MongoDB. Если HTTP-проверка не проходит, workflow возвращает предыдущие Docker-образы и завершается ошибкой; Compose также не запускает frontend до готовности backend.
 
 ## Подготовка VPS
 

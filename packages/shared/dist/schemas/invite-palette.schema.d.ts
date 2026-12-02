@@ -11,31 +11,7 @@ export declare const inviteSitePaletteShapeSchema: z.ZodObject<{
     photoText: z.ZodString;
     surface: z.ZodString;
     veil: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    label: string;
-    id: string;
-    accent: string;
-    background: string;
-    ink: string;
-    line: string;
-    mood: string;
-    muted: string;
-    photoText: string;
-    surface: string;
-    veil: string;
-}, {
-    label: string;
-    id: string;
-    accent: string;
-    background: string;
-    ink: string;
-    line: string;
-    mood: string;
-    muted: string;
-    photoText: string;
-    surface: string;
-    veil: string;
-}>;
+}, z.core.$strip>;
 export declare const inviteSitePaletteSchema: z.ZodObject<{
     accent: z.ZodString;
     background: z.ZodString;
@@ -48,29 +24,5 @@ export declare const inviteSitePaletteSchema: z.ZodObject<{
     photoText: z.ZodString;
     surface: z.ZodString;
     veil: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    label: string;
-    id: string;
-    accent: string;
-    background: string;
-    ink: string;
-    line: string;
-    mood: string;
-    muted: string;
-    photoText: string;
-    surface: string;
-    veil: string;
-}, {
-    label: string;
-    id: string;
-    accent: string;
-    background: string;
-    ink: string;
-    line: string;
-    mood: string;
-    muted: string;
-    photoText: string;
-    surface: string;
-    veil: string;
-}>;
+}, z.core.$strip>;
 export type InviteSitePalette = z.infer<typeof inviteSitePaletteShapeSchema>;

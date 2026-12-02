@@ -8,6 +8,12 @@ import {
 } from "@invite/shared";
 import type { InviteSitePricing } from "@/lib/commerce";
 import { getIncomingForwardedForHeaders } from "@/lib/forwarded-for";
+import {
+  isPersonalInvite,
+  type InviteSeating,
+  type ManagedInviteGuest,
+  type PersonalInvite,
+} from "@/lib/invite-guest-types";
 import { isPublishedInviteSite, type PublishedInviteSite } from "@/lib/invite-site-types";
 import { getServerApiBaseUrl } from "@/lib/server-api-base-url";
 
@@ -40,13 +46,10 @@ export async function getInviteSitePricing(): Promise<InviteSitePricing> {
 
 export async function getPublishedInviteSite(id: string): Promise<PublishedInviteSite | null> {
   try {
-    const response = await fetch(
-      `${getServerApiBaseUrl()}/api/sites/${encodeURIComponent(id)}`,
-      {
-        cache: "no-store",
-        headers: await getIncomingForwardedForHeaders(),
-      },
-    );
+    const response = await fetch(`${getServerApiBaseUrl()}/api/sites/${encodeURIComponent(id)}`, {
+      cache: "no-store",
+      headers: await getIncomingForwardedForHeaders(),
+    });
 
     if (response.status === 404) {
       return null;
@@ -64,7 +67,36 @@ export async function getPublishedInviteSite(id: string): Promise<PublishedInvit
   }
 }
 
+/**
+ * Null only when the link is unknown or closed (404). Any other failure throws,
+ * so the guest sees «try again» instead of «invitation not found».
+ */
+export async function getPersonalInvite(token: string): Promise<PersonalInvite | null> {
+  const response = await fetch(
+    `${getServerApiBaseUrl()}/api/invites/${encodeURIComponent(token)}`,
+    {
+      cache: "no-store",
+      headers: await getIncomingForwardedForHeaders(),
+    },
+  );
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`Backend responded with ${response.status}`);
+  }
+
+  const invite: unknown = await response.json();
+
+  return isPersonalInvite(invite) ? invite : null;
+}
+
 export type OwnedInviteSite = {
+  accessExpired: boolean;
+  /** Unpaid, with a payment still on its way (SBP can take minutes). */
+  isPaymentPending?: boolean;
   bride: string;
   createdAt: string;
   date: string;
@@ -79,6 +111,8 @@ export type OwnedInviteSite = {
 };
 
 export type ManagedInviteSite = PublishedInviteSite & {
+  /** Paid and past its access period: the site, guests and seating are read-only. */
+  accessExpired: boolean;
   isPaid: boolean;
   isPublished: boolean;
 };
@@ -91,6 +125,8 @@ export type InviteResponseData = {
       questionIndex: number;
       values: string[];
     }>;
+    /** Families on personal links: «2 из 3: Анна, Сергей». */
+    attendance?: string;
     createdAt: string;
     guestName: string;
     id: string;
@@ -154,6 +190,28 @@ export function getPartnerPromoStats(
 export function getInviteResponses(siteId: string, sessionToken: string) {
   return fetchAuthorizedJson<InviteResponseData>(
     `/api/sites/${encodeURIComponent(siteId)}/responses`,
+    sessionToken,
+  );
+}
+
+export function getInviteGuests(siteId: string, sessionToken: string) {
+  return fetchAuthorizedJson<{ guests: ManagedInviteGuest[]; limit: number }>(
+    `/api/sites/${encodeURIComponent(siteId)}/guests`,
+    sessionToken,
+  );
+}
+
+export function getInviteSeating(siteId: string, sessionToken: string) {
+  return fetchAuthorizedJson<InviteSeating>(
+    `/api/sites/${encodeURIComponent(siteId)}/guests/seating`,
+    sessionToken,
+  );
+}
+
+/** The owner's preview of one guest's personal page, also before publication. */
+export function getGuestInvitePreview(siteId: string, guestId: string, sessionToken: string) {
+  return fetchAuthorizedJson<PersonalInvite>(
+    `/api/sites/${encodeURIComponent(siteId)}/guests/${encodeURIComponent(guestId)}/preview`,
     sessionToken,
   );
 }

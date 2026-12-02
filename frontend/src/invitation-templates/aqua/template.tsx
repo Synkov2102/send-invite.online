@@ -16,9 +16,11 @@ import type { InviteVars } from "@/lib/invite-theme";
 import { mixHexColors } from "@/lib/invite-theme";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -195,7 +197,9 @@ export default function AquaTemplate({
           <GlassSection className={styles.greetingSection} id="aqua-greeting" light section="greeting">
             <span className={styles.sectionNumber}>01</span>
             <Heart aria-hidden className={styles.sectionIcon} size={22} />
-            <h2 className={styles.heading}>Дорогие гости!</h2>
+            <h2 className={styles.heading}>
+              <GuestGreeting suffix="!">Дорогие гости!</GuestGreeting>
+            </h2>
             <p className={styles.lead}>{invite.lead}</p>
           </GlassSection>
 
@@ -257,6 +261,7 @@ export default function AquaTemplate({
               </a>
             ) : null}
           </GlassSection>
+          <InvitationGuestSeat />
 
           {invite.showSchedule ? (
             <GlassSection className={styles.programSection} section="schedule">

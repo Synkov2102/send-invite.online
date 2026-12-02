@@ -1188,7 +1188,7 @@ exports.inviteTemplateCatalog = [
             "ribbon-petrol",
         ],
         tags: ["романтика", "фото"],
-        screenshot: "/images/templates/burgundy-ribbon-mobile.webp?v=20261027-2",
+        screenshot: "/images/templates/burgundy-ribbon-mobile.webp?v=20261102-1",
         preview: { background: "#ece3da", surface: "#fff6ef", ink: "#292220", accent: "#870d29" },
         editorPreset: {
             bride: "Марина",

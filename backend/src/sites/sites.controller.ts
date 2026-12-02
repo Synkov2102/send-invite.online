@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Headers,
   NotFoundException,
@@ -41,6 +42,17 @@ export class SitesController {
     }
 
     return this.sitesService.createSite(body, user.id);
+  }
+
+  @Delete(":id")
+  async deleteDraft(
+    @Param("id") id: string,
+    @Headers("authorization") authorization?: string,
+    @Headers("cookie") cookieHeader?: string,
+  ) {
+    const user = await this.getUserOrThrow(authorization, cookieHeader);
+
+    return this.sitesService.deleteDraft(user.id, id);
   }
 
   @Get("mine")

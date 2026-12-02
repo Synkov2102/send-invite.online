@@ -1,4 +1,4 @@
-import { BadRequestException } from "@nestjs/common";
+import { BadRequestException, NotFoundException } from "@nestjs/common";
 import { Test } from "@nestjs/testing";
 import { INVITE_SITE_PRICE, applyPromoDiscount, INVITE_SITE_PRICE_RUB } from "@invite/shared";
 import type { AuthUser } from "../auth/auth.types";
@@ -76,6 +76,7 @@ describe("PaymentsService", () => {
     getOwnedOrder: jest.Mock;
     getOrderByInvoice: jest.Mock;
     markPaidIfPending: jest.Mock;
+    rollbackUnconfirmedFreeOrder: jest.Mock;
     listPendingOrders: jest.Mock;
     cancelOrderIfPending: jest.Mock;
     getPaidOrderForSite: jest.Mock;
@@ -93,6 +94,7 @@ describe("PaymentsService", () => {
     createDraftForCheckout: jest.Mock;
     updateDraftForCheckout: jest.Mock;
     publishAfterPayment: jest.Mock;
+    siteExists: jest.Mock;
   };
   let promoService: {
     expireStalePendingReservations: jest.Mock;
@@ -133,6 +135,9 @@ describe("PaymentsService", () => {
       getOwnedOrder: jest.fn(),
       getOrderByInvoice: jest.fn(),
       markPaidIfPending: jest.fn(),
+      rollbackUnconfirmedFreeOrder: jest.fn().mockImplementation((id) => ({
+        ...makeOrder({ id, status: "pending" }),
+      })),
       listPendingOrders: jest.fn().mockResolvedValue([]),
       cancelOrderIfPending: jest.fn(),
       getPaidOrderForSite: jest.fn().mockResolvedValue(null),
@@ -144,6 +149,7 @@ describe("PaymentsService", () => {
       createDraftForCheckout: jest.fn().mockResolvedValue({ id: "site-1" }),
       updateDraftForCheckout: jest.fn().mockResolvedValue({ id: "site-1" }),
       publishAfterPayment: jest.fn().mockResolvedValue({ id: "site-1" }),
+      siteExists: jest.fn().mockResolvedValue(true),
     };
     promoService = {
       expireStalePendingReservations: jest.fn().mockResolvedValue(0),
@@ -225,6 +231,21 @@ describe("PaymentsService", () => {
         expect(result.fields.SignatureValue).toEqual(expect.any(String));
         expect(result.fields.SignatureValue.length).toBeGreaterThan(0);
       }
+    });
+
+    it("cancels the order when the draft was deleted during checkout", async () => {
+      const pending = makeOrder();
+      orders.createOrder.mockResolvedValue(pending);
+      orders.cancelOrderIfPending.mockResolvedValue({ ...pending, status: "cancelled" });
+      sites.siteExists.mockResolvedValue(false);
+
+      await expect(
+        service.createCheckout({ site: { any: true } }, user, null),
+      ).rejects.toBeInstanceOf(NotFoundException);
+      expect(orders.cancelOrderIfPending).toHaveBeenCalledWith("order-1");
+      expect(promoService.releaseReservations).toHaveBeenCalledWith([
+        expect.objectContaining({ id: "order-1", status: "cancelled" }),
+      ]);
     });
 
     it("reuses a pending order with the same promo snapshot", async () => {
@@ -388,7 +409,7 @@ describe("PaymentsService", () => {
       }
     });
 
-    it("does not publish free checkout when promo confirm fails", async () => {
+    it("rolls back a free order without publishing when promo confirm fails", async () => {
       const promo = makePromo();
       const pricing = applyPromoDiscount(INVITE_SITE_PRICE_RUB, "percent", 100);
       promoService.resolveForCheckout.mockResolvedValue({
@@ -421,6 +442,7 @@ describe("PaymentsService", () => {
         service.createCheckout({ site: { any: true }, promoCode: "FREE100" }, user, null),
       ).rejects.toBeInstanceOf(BadRequestException);
 
+      expect(orders.rollbackUnconfirmedFreeOrder).toHaveBeenCalledWith(freeOrder.id);
       expect(sites.publishAfterPayment).not.toHaveBeenCalled();
     });
   });
@@ -860,7 +882,11 @@ describe("PaymentsService", () => {
           pricing: applyPromoDiscount(INVITE_SITE_PRICE_RUB, promo.type, promo.value),
           promo,
         });
-        const freeOrder = makeOrder({ amount: "0.00", promoCode: promo.code, promoCodeId: promo.id });
+        const freeOrder = makeOrder({
+          amount: "0.00",
+          promoCode: promo.code,
+          promoCodeId: promo.id,
+        });
         orders.createOrder.mockResolvedValue(freeOrder);
         orders.markPaidIfPending.mockResolvedValue({ ...freeOrder, status: "paid" });
         orders.getOrderById.mockResolvedValue({ ...freeOrder, status: "paid" });

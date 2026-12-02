@@ -7,9 +7,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "@/invitation-templates/registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -84,7 +86,9 @@ export default function VillaTemplate({
         </section>
         <section className={styles.greeting} data-invite-section="greeting" data-reveal>
           <p className={styles.eyebrow}>В кругу самых близких</p>
-          <OvalTitle>Дорогие гости</OvalTitle>
+          <OvalTitle>
+            <GuestGreeting>Дорогие гости</GuestGreeting>
+          </OvalTitle>
           <p className={styles.lead}>{invite.lead}</p>
           <p className={styles.signature}>
             {invite.groom} & {invite.bride}
@@ -146,6 +150,7 @@ export default function VillaTemplate({
             </a>
           )}
         </section>
+        <InvitationGuestSeat />
         {invite.showDressCode && (
           <section className={styles.dress} data-invite-section="dress-code" data-reveal>
             <InvitationDressCodeBlock

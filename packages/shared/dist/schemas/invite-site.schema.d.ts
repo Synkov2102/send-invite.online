@@ -8,7 +8,7 @@ export declare const createInviteSitePayloadShapeSchema: z.ZodObject<{
         coverImageUrl: z.ZodString;
         date: z.ZodString;
         dressCode: z.ZodString;
-        dressCodeColors: z.ZodArray<z.ZodString, "many">;
+        dressCodeColors: z.ZodArray<z.ZodString>;
         groom: z.ZodString;
         groupChatText: z.ZodDefault<z.ZodString>;
         groupChatUrl: z.ZodDefault<z.ZodString>;
@@ -22,121 +22,29 @@ export declare const createInviteSitePayloadShapeSchema: z.ZodObject<{
         ringMetal: z.ZodString;
         rsvpDate: z.ZodString;
         rsvpQuestions: z.ZodArray<z.ZodObject<{
-            options: z.ZodArray<z.ZodString, "many">;
+            options: z.ZodArray<z.ZodString>;
             title: z.ZodString;
-            type: z.ZodEnum<["multiple", "single"]>;
-        }, "strip", z.ZodTypeAny, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }>, "many">;
+            type: z.ZodEnum<{
+                multiple: "multiple";
+                single: "single";
+            }>;
+        }, z.core.$strip>>;
         rsvpText: z.ZodString;
         schedule: z.ZodArray<z.ZodObject<{
             description: z.ZodString;
             time: z.ZodString;
             title: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            description: string;
-            title: string;
-            time: string;
-        }, {
-            description: string;
-            title: string;
-            time: string;
-        }>, "many">;
+        }, z.core.$strip>>;
         showAdditionalInfo: z.ZodDefault<z.ZodBoolean>;
         showDressCode: z.ZodDefault<z.ZodBoolean>;
         showGroupChat: z.ZodDefault<z.ZodBoolean>;
         showRsvp: z.ZodBoolean;
         showSchedule: z.ZodDefault<z.ZodBoolean>;
+        showSeating: z.ZodOptional<z.ZodBoolean>;
         time: z.ZodString;
         venue: z.ZodString;
         venueImageUrl: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    }, {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    }>;
+    }, z.core.$strip>;
     palette: z.ZodObject<{
         accent: z.ZodString;
         background: z.ZodString;
@@ -149,284 +57,55 @@ export declare const createInviteSitePayloadShapeSchema: z.ZodObject<{
         photoText: z.ZodString;
         surface: z.ZodString;
         veil: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }>;
+    }, z.core.$strip>;
     templateId: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    invite: {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-}, {
-    invite: {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-}>;
+}, z.core.$strip>;
 export declare const createInviteSitePayloadSchema: z.ZodObject<{
     invite: z.ZodObject<{
         musicEnabled: z.ZodBoolean;
         showRsvp: z.ZodBoolean;
-    } & {
+        showSeating: z.ZodOptional<z.ZodBoolean>;
         additionalInfo: z.ZodDefault<z.ZodString>;
         address: z.ZodString;
         bride: z.ZodString;
         city: z.ZodString;
-        coverImageUrl: z.ZodEffects<z.ZodString, string, string>;
+        coverImageUrl: z.ZodString;
         date: z.ZodString;
         dressCode: z.ZodString;
-        dressCodeColors: z.ZodArray<z.ZodString, "many">;
+        dressCodeColors: z.ZodArray<z.ZodString>;
         groom: z.ZodString;
         groupChatText: z.ZodDefault<z.ZodString>;
-        groupChatUrl: z.ZodDefault<z.ZodEffects<z.ZodString, string, string>>;
+        groupChatUrl: z.ZodDefault<z.ZodString>;
         lead: z.ZodString;
         mapUrl: z.ZodOptional<z.ZodString>;
         musicTitle: z.ZodString;
-        musicUrl: z.ZodEffects<z.ZodString, string, string>;
+        musicUrl: z.ZodString;
         paletteId: z.ZodString;
-        portraitImageUrl: z.ZodEffects<z.ZodString, string, string>;
+        portraitImageUrl: z.ZodString;
         ringMetal: z.ZodString;
         rsvpDate: z.ZodString;
         rsvpQuestions: z.ZodArray<z.ZodObject<{
-            options: z.ZodArray<z.ZodString, "many">;
+            options: z.ZodArray<z.ZodString>;
             title: z.ZodString;
-            type: z.ZodEnum<["multiple", "single"]>;
-        }, "strip", z.ZodTypeAny, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }>, "many">;
+            type: z.ZodEnum<{
+                multiple: "multiple";
+                single: "single";
+            }>;
+        }, z.core.$strip>>;
         rsvpText: z.ZodString;
         schedule: z.ZodArray<z.ZodObject<{
             description: z.ZodString;
             time: z.ZodString;
             title: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            description: string;
-            title: string;
-            time: string;
-        }, {
-            description: string;
-            title: string;
-            time: string;
-        }>, "many">;
+        }, z.core.$strip>>;
         showAdditionalInfo: z.ZodDefault<z.ZodBoolean>;
         showDressCode: z.ZodDefault<z.ZodBoolean>;
         showGroupChat: z.ZodDefault<z.ZodBoolean>;
         showSchedule: z.ZodDefault<z.ZodBoolean>;
         time: z.ZodString;
         venue: z.ZodString;
-        venueImageUrl: z.ZodEffects<z.ZodString, string, string>;
-    }, "strip", z.ZodTypeAny, {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    }, {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    }>;
+        venueImageUrl: z.ZodString;
+    }, z.core.$strip>;
     palette: z.ZodObject<{
         accent: z.ZodString;
         background: z.ZodString;
@@ -439,145 +118,9 @@ export declare const createInviteSitePayloadSchema: z.ZodObject<{
         photoText: z.ZodString;
         surface: z.ZodString;
         veil: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }>;
+    }, z.core.$strip>;
     templateId: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    invite: {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-}, {
-    invite: {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-}>;
+}, z.core.$strip>;
 export declare const publishedInviteSiteShapeSchema: z.ZodObject<{
     invite: z.ZodObject<{
         additionalInfo: z.ZodDefault<z.ZodString>;
@@ -587,7 +130,7 @@ export declare const publishedInviteSiteShapeSchema: z.ZodObject<{
         coverImageUrl: z.ZodString;
         date: z.ZodString;
         dressCode: z.ZodString;
-        dressCodeColors: z.ZodArray<z.ZodString, "many">;
+        dressCodeColors: z.ZodArray<z.ZodString>;
         groom: z.ZodString;
         groupChatText: z.ZodDefault<z.ZodString>;
         groupChatUrl: z.ZodDefault<z.ZodString>;
@@ -601,121 +144,29 @@ export declare const publishedInviteSiteShapeSchema: z.ZodObject<{
         ringMetal: z.ZodString;
         rsvpDate: z.ZodString;
         rsvpQuestions: z.ZodArray<z.ZodObject<{
-            options: z.ZodArray<z.ZodString, "many">;
+            options: z.ZodArray<z.ZodString>;
             title: z.ZodString;
-            type: z.ZodEnum<["multiple", "single"]>;
-        }, "strip", z.ZodTypeAny, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }>, "many">;
+            type: z.ZodEnum<{
+                multiple: "multiple";
+                single: "single";
+            }>;
+        }, z.core.$strip>>;
         rsvpText: z.ZodString;
         schedule: z.ZodArray<z.ZodObject<{
             description: z.ZodString;
             time: z.ZodString;
             title: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            description: string;
-            title: string;
-            time: string;
-        }, {
-            description: string;
-            title: string;
-            time: string;
-        }>, "many">;
+        }, z.core.$strip>>;
         showAdditionalInfo: z.ZodDefault<z.ZodBoolean>;
         showDressCode: z.ZodDefault<z.ZodBoolean>;
         showGroupChat: z.ZodDefault<z.ZodBoolean>;
         showRsvp: z.ZodBoolean;
         showSchedule: z.ZodDefault<z.ZodBoolean>;
+        showSeating: z.ZodOptional<z.ZodBoolean>;
         time: z.ZodString;
         venue: z.ZodString;
         venueImageUrl: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    }, {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    }>;
+    }, z.core.$strip>;
     palette: z.ZodObject<{
         accent: z.ZodString;
         background: z.ZodString;
@@ -728,294 +179,58 @@ export declare const publishedInviteSiteShapeSchema: z.ZodObject<{
         photoText: z.ZodString;
         surface: z.ZodString;
         veil: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }>;
+    }, z.core.$strip>;
     templateId: z.ZodString;
-} & {
     createdAt: z.ZodString;
     id: z.ZodString;
     updatedAt: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    id: string;
-    updatedAt: string;
-    invite: {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-    createdAt: string;
-}, {
-    id: string;
-    updatedAt: string;
-    invite: {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-    createdAt: string;
-}>;
+}, z.core.$strip>;
 export declare const publishedInviteSiteSchema: z.ZodObject<{
     invite: z.ZodObject<{
         musicEnabled: z.ZodBoolean;
         showRsvp: z.ZodBoolean;
-    } & {
+        showSeating: z.ZodOptional<z.ZodBoolean>;
         additionalInfo: z.ZodDefault<z.ZodString>;
         address: z.ZodString;
         bride: z.ZodString;
         city: z.ZodString;
-        coverImageUrl: z.ZodEffects<z.ZodString, string, string>;
+        coverImageUrl: z.ZodString;
         date: z.ZodString;
         dressCode: z.ZodString;
-        dressCodeColors: z.ZodArray<z.ZodString, "many">;
+        dressCodeColors: z.ZodArray<z.ZodString>;
         groom: z.ZodString;
         groupChatText: z.ZodDefault<z.ZodString>;
-        groupChatUrl: z.ZodDefault<z.ZodEffects<z.ZodString, string, string>>;
+        groupChatUrl: z.ZodDefault<z.ZodString>;
         lead: z.ZodString;
         mapUrl: z.ZodOptional<z.ZodString>;
         musicTitle: z.ZodString;
-        musicUrl: z.ZodEffects<z.ZodString, string, string>;
+        musicUrl: z.ZodString;
         paletteId: z.ZodString;
-        portraitImageUrl: z.ZodEffects<z.ZodString, string, string>;
+        portraitImageUrl: z.ZodString;
         ringMetal: z.ZodString;
         rsvpDate: z.ZodString;
         rsvpQuestions: z.ZodArray<z.ZodObject<{
-            options: z.ZodArray<z.ZodString, "many">;
+            options: z.ZodArray<z.ZodString>;
             title: z.ZodString;
-            type: z.ZodEnum<["multiple", "single"]>;
-        }, "strip", z.ZodTypeAny, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }, {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }>, "many">;
+            type: z.ZodEnum<{
+                multiple: "multiple";
+                single: "single";
+            }>;
+        }, z.core.$strip>>;
         rsvpText: z.ZodString;
         schedule: z.ZodArray<z.ZodObject<{
             description: z.ZodString;
             time: z.ZodString;
             title: z.ZodString;
-        }, "strip", z.ZodTypeAny, {
-            description: string;
-            title: string;
-            time: string;
-        }, {
-            description: string;
-            title: string;
-            time: string;
-        }>, "many">;
+        }, z.core.$strip>>;
         showAdditionalInfo: z.ZodDefault<z.ZodBoolean>;
         showDressCode: z.ZodDefault<z.ZodBoolean>;
         showGroupChat: z.ZodDefault<z.ZodBoolean>;
         showSchedule: z.ZodDefault<z.ZodBoolean>;
         time: z.ZodString;
         venue: z.ZodString;
-        venueImageUrl: z.ZodEffects<z.ZodString, string, string>;
-    }, "strip", z.ZodTypeAny, {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    }, {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    }>;
+        venueImageUrl: z.ZodString;
+    }, z.core.$strip>;
     palette: z.ZodObject<{
         accent: z.ZodString;
         background: z.ZodString;
@@ -1028,154 +243,11 @@ export declare const publishedInviteSiteSchema: z.ZodObject<{
         photoText: z.ZodString;
         surface: z.ZodString;
         veil: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }, {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    }>;
+    }, z.core.$strip>;
     templateId: z.ZodString;
-} & {
     createdAt: z.ZodString;
     id: z.ZodString;
     updatedAt: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    id: string;
-    updatedAt: string;
-    invite: {
-        date: string;
-        time: string;
-        additionalInfo: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        groupChatText: string;
-        groupChatUrl: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showAdditionalInfo: boolean;
-        showDressCode: boolean;
-        showGroupChat: boolean;
-        showRsvp: boolean;
-        showSchedule: boolean;
-        venue: string;
-        venueImageUrl: string;
-        mapUrl?: string | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-    createdAt: string;
-}, {
-    id: string;
-    updatedAt: string;
-    invite: {
-        date: string;
-        time: string;
-        address: string;
-        bride: string;
-        city: string;
-        coverImageUrl: string;
-        dressCode: string;
-        dressCodeColors: string[];
-        groom: string;
-        lead: string;
-        musicEnabled: boolean;
-        musicTitle: string;
-        musicUrl: string;
-        paletteId: string;
-        portraitImageUrl: string;
-        ringMetal: string;
-        rsvpDate: string;
-        rsvpQuestions: {
-            options: string[];
-            type: "multiple" | "single";
-            title: string;
-        }[];
-        rsvpText: string;
-        schedule: {
-            description: string;
-            title: string;
-            time: string;
-        }[];
-        showRsvp: boolean;
-        venue: string;
-        venueImageUrl: string;
-        additionalInfo?: string | undefined;
-        groupChatText?: string | undefined;
-        groupChatUrl?: string | undefined;
-        mapUrl?: string | undefined;
-        showAdditionalInfo?: boolean | undefined;
-        showDressCode?: boolean | undefined;
-        showGroupChat?: boolean | undefined;
-        showSchedule?: boolean | undefined;
-    };
-    palette: {
-        label: string;
-        id: string;
-        accent: string;
-        background: string;
-        ink: string;
-        line: string;
-        mood: string;
-        muted: string;
-        photoText: string;
-        surface: string;
-        veil: string;
-    };
-    templateId: string;
-    createdAt: string;
-}>;
+}, z.core.$strip>;
 export type CreateInviteSitePayload = z.infer<typeof createInviteSitePayloadShapeSchema>;
 export type PublishedInviteSite = z.infer<typeof publishedInviteSiteShapeSchema>;

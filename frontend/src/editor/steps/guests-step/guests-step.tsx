@@ -2,7 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { Check, Info, ListChecks, Plus, Trash2 } from "lucide-react";
-import { FieldGroup, TextAreaField, TextInput } from "../../components";
+import { FieldGroup, GuestPreviewField, TextAreaField, TextInput } from "../../components";
 import panelStyles from "../../components/editor-step-panel/editor-step-panel.module.css";
 import toggleStyles from "../../components/editor-toggle/editor-toggle.module.css";
 import textFieldStyles from "../../components/text-field/text-field.module.css";
@@ -28,8 +28,16 @@ export function GuestsStep({ isActive }: StepPanelProps) {
   return (
     <section className={`${panelStyles.panel} ${isActive ? panelStyles.active : ""}`}>
       <FieldGroup
+        previewSection="greeting"
+        title="Как отправить приглашение"
+        description="Одной общей ссылкой, именными ссылками — или сочетать оба способа."
+        hint="Общая ссылка есть у каждого опубликованного приглашения. Именные появляются, когда вы добавляете гостей в список: их можно добавить хоть сейчас, хоть после публикации."
+      >
+        <GuestPreviewField />
+      </FieldGroup>
+      <FieldGroup
         previewSection="rsvp"
-        title="Гости"
+        title="Анкета"
         description="Настройте подтверждение участия и вопросы для анкеты."
         hint="Поле имени будет добавлено автоматически, поэтому здесь нужны только вопросы к гостям."
       >
@@ -47,7 +55,7 @@ export function GuestsStep({ isActive }: StepPanelProps) {
         {invite.showRsvp ? (
           <>
             <TextInput
-              label="RSVP до"
+              label="Ответить до"
               type="date"
               value={invite.rsvpDate}
               onChange={(value) => updateInvite("rsvpDate", value)}
@@ -82,8 +90,8 @@ export function GuestsStep({ isActive }: StepPanelProps) {
                 <div>
                   <strong>Как гость увидит форму</strong>
                   <span>
-                    Сначала он укажет имя и подтвердит участие, затем ответит на
-                    ваши дополнительные вопросы ниже.
+                    Гость подтвердит участие и ответит на ваши вопросы ниже. По общей ссылке он
+                    сначала укажет имя, по именной имя уже известно, а семья ещё отметит, кто придёт.
                   </span>
                 </div>
               </div>
@@ -110,8 +118,8 @@ export function GuestsStep({ isActive }: StepPanelProps) {
                     onChange={(value) => updateRsvpQuestion(questionIndex, "title", value)}
                   />
                   <p className={styles.questionHint}>
-                    Это заголовок, который увидит гость. Например: “Будете ли вы с
-                    сопровождающим?” или “Какие напитки предпочитаете?”.
+                    Это заголовок, который увидит гость. Например: “Будете ли вы с сопровождающим?”
+                    или “Какие напитки предпочитаете?”.
                   </p>
                   <div className={textFieldStyles.field}>
                     <span className={textFieldStyles.label}>Тип ответа</span>
@@ -160,9 +168,7 @@ export function GuestsStep({ isActive }: StepPanelProps) {
                         <TextInput
                           label={`Вариант ${optionIndex + 1}`}
                           value={option}
-                          onChange={(value) =>
-                            updateRsvpOption(questionIndex, optionIndex, value)
-                          }
+                          onChange={(value) => updateRsvpOption(questionIndex, optionIndex, value)}
                         />
                         <Button
                           aria-label={`Удалить вариант ${optionIndex + 1}`}

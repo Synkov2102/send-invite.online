@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Armchair,
   CreditCard,
   ExternalLink,
   Eye,
@@ -9,8 +10,11 @@ import {
   MessageSquareText,
   PanelsTopLeft,
   Pencil,
+  Trash2,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ResponsesModal from "@/components/responses-modal";
 import { fetchInviteResponses } from "@/lib/api/sites";
@@ -35,6 +39,39 @@ export default function DashboardSiteCard({ site }: DashboardSiteCardProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const router = useRouter();
+
+  async function deleteDraft() {
+    if (
+      !window.confirm(
+        `Удалить черновик «${site.groom} & ${site.bride}» вместе со списком гостей и рассадкой? Вернуть его будет нельзя.`,
+      )
+    ) {
+      return;
+    }
+
+    setIsDeleting(true);
+    setDeleteError(null);
+
+    try {
+      const response = await fetch(`/api/sites/${encodeURIComponent(site.id)}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        const result = (await response.json().catch(() => ({}))) as { error?: string };
+
+        throw new Error(result.error ?? "Не удалось удалить черновик.");
+      }
+
+      router.refresh();
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : "Не удалось удалить черновик.");
+      setIsDeleting(false);
+    }
+  }
 
   // site.responseCount — снэпшот с загрузки страницы; после открытия модалки
   // предпочитаем свежие данные, если гость успел ответить между загрузкой и открытием.
@@ -59,11 +96,15 @@ export default function DashboardSiteCard({ site }: DashboardSiteCardProps) {
     }
   }
 
-  const status = !site.isPaid
-    ? { label: "Ожидает оплаты", tone: styles.isPending }
-    : site.isPublished
-      ? { label: "Опубликован", tone: styles.isLive }
-      : { label: "Скрыт", tone: styles.isHidden };
+  const status = site.accessExpired
+    ? { label: "Срок доступа истёк", tone: styles.isHidden }
+    : !site.isPaid
+      ? site.isPaymentPending
+        ? { label: "Ожидает оплаты", tone: styles.isPending }
+        : { label: "Черновик · не опубликован", tone: styles.isPending }
+      : site.isPublished
+        ? { label: "Опубликован", tone: styles.isLive }
+        : { label: "Скрыт", tone: styles.isHidden };
 
   return (
     <section className={styles.card}>
@@ -99,8 +140,14 @@ export default function DashboardSiteCard({ site }: DashboardSiteCardProps) {
           {site.rsvpEnabled && responseCount > 0 ? <b>{responseCount}</b> : null}
         </span>
 
-        {!site.rsvpEnabled ? null : responseCount === 0 ? (
-          <Link className={styles.quiet} href={site.url} target="_blank">
+        {!site.rsvpEnabled || (site.accessExpired && responseCount === 0) ? null : responseCount ===
+          0 ? (
+          <Link
+            className={styles.quiet}
+            // A draft or a hidden site has no public page: its form is seen in the editor preview.
+            href={site.isPublished ? site.url : `/editor?site=${site.id}&step=guests&preview=1`}
+            target="_blank"
+          >
             Проверить форму
           </Link>
         ) : (
@@ -122,49 +169,89 @@ export default function DashboardSiteCard({ site }: DashboardSiteCardProps) {
       ) : null}
 
       <footer className={styles.actions}>
-        <Link className={styles.primary} href={`/editor?site=${site.id}`}>
-          <Pencil aria-hidden size={15} />
-          Редактировать
-        </Link>
-
-        {site.isPaid ? (
-          <>
-            {site.isPublished ? (
-              <a href={site.url} rel="noreferrer" target="_blank">
-                <ExternalLink aria-hidden size={15} />
-                Открыть сайт
-              </a>
-            ) : null}
-
-            <form action={`/dashboard/actions/sites/${site.id}/visibility`} method="post">
-              <input name="isPublished" type="hidden" value={site.isPublished ? "false" : "true"} />
-              <button type="submit">
-                {site.isPublished ? (
-                  <>
-                    <EyeOff aria-hidden size={15} />
-                    Скрыть
-                  </>
-                ) : (
-                  <>
-                    <Eye aria-hidden size={15} />
-                    Опубликовать
-                  </>
-                )}
-              </button>
-            </form>
-          </>
+        {site.accessExpired ? (
+          <p className={styles.expiredMessage}>
+            Изменить дату события и отредактировать приглашение нельзя.
+          </p>
         ) : (
-          <Link className={styles.pay} href={`/editor?site=${site.id}`}>
-            <CreditCard aria-hidden size={15} />
-            Оплатить и опубликовать
-          </Link>
-        )}
+          <>
+            <Link className={styles.primary} href={`/editor?site=${site.id}`}>
+              <Pencil aria-hidden size={15} />
+              Редактировать
+            </Link>
 
-        <Link href={`/templates?site=${site.id}`}>
-          <PanelsTopLeft aria-hidden size={15} />
-          Сменить шаблон
-        </Link>
+            <Link href={`/dashboard/sites/${site.id}/guests`}>
+              <Users aria-hidden size={15} />
+              Гости
+            </Link>
+
+            <Link href={`/dashboard/sites/${site.id}/seating`}>
+              <Armchair aria-hidden size={15} />
+              Рассадка
+            </Link>
+
+            {site.isPaid ? (
+              <>
+                {site.isPublished ? (
+                  <a href={site.url} rel="noreferrer" target="_blank">
+                    <ExternalLink aria-hidden size={15} />
+                    Открыть сайт
+                  </a>
+                ) : null}
+
+                <form action={`/dashboard/actions/sites/${site.id}/visibility`} method="post">
+                  <input
+                    name="isPublished"
+                    type="hidden"
+                    value={site.isPublished ? "false" : "true"}
+                  />
+                  <button type="submit">
+                    {site.isPublished ? (
+                      <>
+                        <EyeOff aria-hidden size={15} />
+                        Скрыть
+                      </>
+                    ) : (
+                      <>
+                        <Eye aria-hidden size={15} />
+                        Опубликовать
+                      </>
+                    )}
+                  </button>
+                </form>
+              </>
+            ) : (
+              <Link className={styles.pay} href={`/editor?site=${site.id}`}>
+                <CreditCard aria-hidden size={15} />
+                Оплатить и опубликовать
+              </Link>
+            )}
+
+            <Link href={`/templates?site=${site.id}`}>
+              <PanelsTopLeft aria-hidden size={15} />
+              Сменить шаблон
+            </Link>
+
+            {/* An unpaid draft can go: abandoned ones would pile up in the list. */}
+            {!site.isPaid && !site.isPaymentPending ? (
+              <button
+                className={styles.danger}
+                disabled={isDeleting}
+                onClick={() => void deleteDraft()}
+                type="button"
+              >
+                <Trash2 aria-hidden size={15} />
+                {isDeleting ? "Удаляем…" : "Удалить черновик"}
+              </button>
+            ) : null}
+          </>
+        )}
       </footer>
+      {deleteError ? (
+        <p className={styles.error} role="alert">
+          {deleteError}
+        </p>
+      ) : null}
 
       {isOpen && details ? (
         <ResponsesModal

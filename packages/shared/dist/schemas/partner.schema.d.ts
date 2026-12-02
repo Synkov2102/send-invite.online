@@ -9,15 +9,9 @@ export declare function moscowDayStartIso(day: string): string;
 /** Все дни от `from` до `to` включительно. */
 export declare function listIsoDays(from: string, to: string): string[];
 export declare const partnerStatsQuerySchema: z.ZodObject<{
-    from: z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>;
-    to: z.ZodOptional<z.ZodEffects<z.ZodString, string, string>>;
-}, "strip", z.ZodTypeAny, {
-    from?: string | undefined;
-    to?: string | undefined;
-}, {
-    from?: string | undefined;
-    to?: string | undefined;
-}>;
+    from: z.ZodOptional<z.ZodString>;
+    to: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
 export type PartnerStatsQuery = z.infer<typeof partnerStatsQuerySchema>;
 /**
  * Без границ — последние 30 дней по `today` (день по МСК, его считает вызывающий).

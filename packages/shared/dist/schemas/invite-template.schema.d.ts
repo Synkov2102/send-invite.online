@@ -1,25 +1,23 @@
 import { z } from "zod";
-export declare const coverTypeSchema: z.ZodEnum<["rings", "arch", "wave"]>;
+export declare const coverTypeSchema: z.ZodEnum<{
+    rings: "rings";
+    arch: "arch";
+    wave: "wave";
+}>;
 export declare const inviteTemplatePreviewSchema: z.ZodObject<{
     accent: z.ZodString;
     background: z.ZodString;
     ink: z.ZodString;
     surface: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    accent: string;
-    background: string;
-    ink: string;
-    surface: string;
-}, {
-    accent: string;
-    background: string;
-    ink: string;
-    surface: string;
-}>;
-export declare const inviteTemplateSchema: z.ZodEffects<z.ZodObject<{
-    coverType: z.ZodEnum<["rings", "arch", "wave"]>;
+}, z.core.$strip>;
+export declare const inviteTemplateSchema: z.ZodObject<{
+    coverType: z.ZodEnum<{
+        rings: "rings";
+        arch: "arch";
+        wave: "wave";
+    }>;
     defaultPaletteId: z.ZodString;
-    recommendedPaletteIds: z.ZodArray<z.ZodString, "many">;
+    recommendedPaletteIds: z.ZodArray<z.ZodString>;
     description: z.ZodString;
     id: z.ZodString;
     name: z.ZodString;
@@ -28,89 +26,18 @@ export declare const inviteTemplateSchema: z.ZodEffects<z.ZodObject<{
         background: z.ZodString;
         ink: z.ZodString;
         surface: z.ZodString;
-    }, "strip", z.ZodTypeAny, {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    }, {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    }>;
+    }, z.core.$strip>;
     screenshot: z.ZodString;
-    tags: z.ZodArray<z.ZodString, "many">;
-}, "strip", z.ZodTypeAny, {
-    id: string;
-    description: string;
-    tags: string[];
-    coverType: "rings" | "arch" | "wave";
-    defaultPaletteId: string;
-    recommendedPaletteIds: string[];
-    name: string;
-    preview: {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    };
-    screenshot: string;
-}, {
-    id: string;
-    description: string;
-    tags: string[];
-    coverType: "rings" | "arch" | "wave";
-    defaultPaletteId: string;
-    recommendedPaletteIds: string[];
-    name: string;
-    preview: {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    };
-    screenshot: string;
-}>, {
-    id: string;
-    description: string;
-    tags: string[];
-    coverType: "rings" | "arch" | "wave";
-    defaultPaletteId: string;
-    recommendedPaletteIds: string[];
-    name: string;
-    preview: {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    };
-    screenshot: string;
-}, {
-    id: string;
-    description: string;
-    tags: string[];
-    coverType: "rings" | "arch" | "wave";
-    defaultPaletteId: string;
-    recommendedPaletteIds: string[];
-    name: string;
-    preview: {
-        accent: string;
-        background: string;
-        ink: string;
-        surface: string;
-    };
-    screenshot: string;
-}>;
+    tags: z.ZodArray<z.ZodString>;
+}, z.core.$strip>;
 export type CoverType = z.infer<typeof coverTypeSchema>;
 export type InviteTemplate = z.infer<typeof inviteTemplateSchema>;
 export declare const isInviteTemplate: (value: unknown) => value is {
-    id: string;
-    description: string;
-    tags: string[];
     coverType: "rings" | "arch" | "wave";
     defaultPaletteId: string;
     recommendedPaletteIds: string[];
+    description: string;
+    id: string;
     name: string;
     preview: {
         accent: string;
@@ -119,4 +46,5 @@ export declare const isInviteTemplate: (value: unknown) => value is {
         surface: string;
     };
     screenshot: string;
+    tags: string[];
 };

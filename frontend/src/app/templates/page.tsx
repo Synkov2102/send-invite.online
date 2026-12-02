@@ -38,7 +38,7 @@ export default async function TemplatesPage({ searchParams }: TemplatesPageProps
           <p>Посмотрите живой свадебный сайт и настройте его под себя в редакторе.</p>
           <div className="templates-page__price">
             {/* Описание услуги нужно для модерации Robokassa — не убирать. */}
-            <span>Сайт-приглашение: своя ссылка, редактор, RSVP</span>
+            <span>Сайт-приглашение: своя ссылка, редактор, анкета для гостей</span>
             <strong>
               {discountPercent !== null ? (
                 <s>{formatRubPrice(pricing.originalPriceRub as number)}</s>

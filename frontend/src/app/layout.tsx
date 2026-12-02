@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Geist,
-  Geist_Mono,
-  Great_Vibes,
-  Oswald,
-  Ponomar,
-} from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono, Great_Vibes, Oswald } from "next/font/google";
+import localFont from "next/font/local";
 import { AnalyticsGate } from "@/components/analytics-gate";
 import CookieConsent from "@/components/cookie-consent";
 import { GoogleAnalytics } from "@/components/google-analytics";
@@ -47,10 +41,11 @@ const inviteCondensed = Oswald({
 });
 
 /** Уставная кириллица — для акцентного текста шаблона «Сказ» (народный стиль). */
-const inviteSlavic = Ponomar({
+const inviteSlavic = localFont({
+  adjustFontFallback: false,
   preload: false,
+  src: "../../public/fonts/social/ponomar.ttf",
   variable: "--font-invite-slavic",
-  subsets: ["cyrillic"],
   weight: "400",
 });
 

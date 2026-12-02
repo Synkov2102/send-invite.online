@@ -26,13 +26,24 @@ export function parseRsvpResponse(
     throw new BadRequestException({ error: "Некорректный идентификатор ответа." });
   }
 
-  if (!Array.isArray(record.answers)) {
+  return {
+    answers: parseRsvpAnswers(record.answers, questions),
+    guestName,
+    responseKey,
+  };
+}
+
+export function parseRsvpAnswers(
+  rawAnswers: unknown,
+  questions: CreateInviteSitePayload["invite"]["rsvpQuestions"],
+) {
+  if (!Array.isArray(rawAnswers)) {
     throw new BadRequestException({ error: "Ответы на вопросы не найдены." });
   }
 
   const answersByIndex = new Map<number, string[]>();
 
-  for (const item of record.answers) {
+  for (const item of rawAnswers) {
     if (!item || typeof item !== "object" || Array.isArray(item)) {
       throw new BadRequestException({ error: "Некорректный ответ на вопрос." });
     }
@@ -78,9 +89,5 @@ export function parseRsvpResponse(
     };
   });
 
-  return {
-    answers,
-    guestName,
-    responseKey,
-  };
+  return answers;
 }

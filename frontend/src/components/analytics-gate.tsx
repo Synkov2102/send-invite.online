@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 // Guests of published invitations and screenshot pages are not product traffic.
-const untrackedPathPrefixes = ["/invite/", "/templates/capture/"];
+const untrackedPathPrefixes = ["/i/", "/invite/", "/templates/capture/"];
 
 export function AnalyticsGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

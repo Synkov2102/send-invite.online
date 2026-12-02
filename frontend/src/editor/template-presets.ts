@@ -1,3 +1,4 @@
+import { isIsoDate } from "@invite/shared";
 import type { InviteState } from "@/lib/invite-state";
 import { normalizeInviteState } from "@/lib/invite-state";
 import { getTemplateDefinition } from "@/lib/invite-templates";
@@ -34,6 +35,8 @@ export const defaultEditorInvite: InviteState = {
   additionalInfo:
     "Если планируете остаться на ночь, напишите нам заранее — подскажем варианты проживания рядом с площадкой. Парковка бесплатная.",
   showRsvp: true,
+  // On from the start: the sample guest in the editor shows off the seating map.
+  showSeating: true,
   rsvpDate: "2026-08-01",
   rsvpText:
     "Пожалуйста, заполните небольшую анкету. Ваши ответы помогут нам сделать праздник комфортным для каждого гостя.",
@@ -57,13 +60,42 @@ export const defaultEditorInvite: InviteState = {
   venueImageUrl: "",
 };
 
+/**
+ * Sample dates are fixed in the templates and go stale. One already reached moves
+ * forward by whole years (rsvp with it), so a fresh template can be published.
+ * Worked out per call, not at module load: a server running past New Year must
+ * render the same dates as the browser.
+ */
+export function withFutureSampleDate(invite: InviteState, today = new Date()): InviteState {
+  if (!isIsoDate(invite.date)) {
+    return invite;
+  }
+
+  const todayIso = today.toISOString().slice(0, 10);
+  const year = Number(invite.date.slice(0, 4));
+  let shift = 0;
+
+  while (`${year + shift}${invite.date.slice(4)}` <= todayIso) {
+    shift += 1;
+  }
+
+  const move = (value: string) =>
+    isIsoDate(value) ? `${Number(value.slice(0, 4)) + shift}${value.slice(4)}` : value;
+
+  return shift === 0
+    ? invite
+    : { ...invite, date: move(invite.date), rsvpDate: move(invite.rsvpDate) };
+}
+
 export function getInitialInvite(template: InviteTemplate): InviteState {
   const definition = getTemplateDefinition(template.id);
 
-  return normalizeInviteState({
-    ...defaultEditorInvite,
-    ...definition.editorPreset,
-    ...getTemplateMusicPreset(template.id),
-    paletteId: definition.defaultPaletteId,
-  });
+  return withFutureSampleDate(
+    normalizeInviteState({
+      ...defaultEditorInvite,
+      ...definition.editorPreset,
+      ...getTemplateMusicPreset(template.id),
+      paletteId: definition.defaultPaletteId,
+    }),
+  );
 }

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ARTICLE_FIELD_LIMITS = exports.INVITE_FIELD_LIMITS = void 0;
+exports.ARTICLE_FIELD_LIMITS = exports.INVITE_GUEST_LIMITS = exports.INVITE_FIELD_LIMITS = void 0;
 exports.INVITE_FIELD_LIMITS = {
     additionalInfo: 2000,
     address: 300,
@@ -35,6 +35,20 @@ exports.INVITE_FIELD_LIMITS = {
     textDate: 40,
     textTime: 20,
     venue: 200,
+};
+exports.INVITE_GUEST_LIMITS = {
+    displayName: 120,
+    group: 80,
+    guestsPerSite: 300,
+    note: 500,
+    peopleMax: 10,
+    personName: 120,
+    tableCapacityMax: 50,
+    tableName: 40,
+    tablesPerSite: 60,
+    hallObjectsPerSite: 20,
+    hallObjectLabel: 40,
+    hallOutlinePoints: 24,
 };
 exports.ARTICLE_FIELD_LIMITS = {
     blocksPerSection: 60,

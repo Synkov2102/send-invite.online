@@ -1,12 +1,11 @@
 import { createInviteSitePayloadSchema, createInviteSitePayloadShapeSchema, publishedInviteSiteSchema, publishedInviteSiteShapeSchema } from "./invite-site.schema";
 export declare const isInviteState: (value: unknown) => value is {
-    date: string;
-    time: string;
     additionalInfo: string;
     address: string;
     bride: string;
     city: string;
     coverImageUrl: string;
+    date: string;
     dressCode: string;
     dressCodeColors: string[];
     groom: string;
@@ -22,30 +21,32 @@ export declare const isInviteState: (value: unknown) => value is {
     rsvpDate: string;
     rsvpQuestions: {
         options: string[];
-        type: "multiple" | "single";
         title: string;
+        type: "multiple" | "single";
     }[];
     rsvpText: string;
     schedule: {
         description: string;
-        title: string;
         time: string;
+        title: string;
     }[];
     showAdditionalInfo: boolean;
     showDressCode: boolean;
     showGroupChat: boolean;
     showRsvp: boolean;
     showSchedule: boolean;
+    time: string;
     venue: string;
     venueImageUrl: string;
     mapUrl?: string | undefined;
+    showSeating?: boolean | undefined;
 };
 export declare const isInviteSitePalette: (value: unknown) => value is {
-    label: string;
-    id: string;
     accent: string;
     background: string;
+    id: string;
     ink: string;
+    label: string;
     line: string;
     mood: string;
     muted: string;
@@ -54,16 +55,13 @@ export declare const isInviteSitePalette: (value: unknown) => value is {
     veil: string;
 };
 export declare const isPublishedInviteSite: (value: unknown) => value is {
-    id: string;
-    updatedAt: string;
     invite: {
-        date: string;
-        time: string;
         additionalInfo: string;
         address: string;
         bride: string;
         city: string;
         coverImageUrl: string;
+        date: string;
         dressCode: string;
         dressCodeColors: string[];
         groom: string;
@@ -79,30 +77,32 @@ export declare const isPublishedInviteSite: (value: unknown) => value is {
         rsvpDate: string;
         rsvpQuestions: {
             options: string[];
-            type: "multiple" | "single";
             title: string;
+            type: "multiple" | "single";
         }[];
         rsvpText: string;
         schedule: {
             description: string;
-            title: string;
             time: string;
+            title: string;
         }[];
         showAdditionalInfo: boolean;
         showDressCode: boolean;
         showGroupChat: boolean;
         showRsvp: boolean;
         showSchedule: boolean;
+        time: string;
         venue: string;
         venueImageUrl: string;
         mapUrl?: string | undefined;
+        showSeating?: boolean | undefined;
     };
     palette: {
-        label: string;
-        id: string;
         accent: string;
         background: string;
+        id: string;
         ink: string;
+        label: string;
         line: string;
         mood: string;
         muted: string;
@@ -112,6 +112,8 @@ export declare const isPublishedInviteSite: (value: unknown) => value is {
     };
     templateId: string;
     createdAt: string;
+    id: string;
+    updatedAt: string;
 };
 /** Fill defaults for invites saved before newer optional fields existed. */
 export declare function normalizeInviteState(invite: import("./invite-state.schema").InviteState): import("./invite-state.schema").InviteState;

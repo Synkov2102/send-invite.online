@@ -7,12 +7,15 @@ import { MiddlewareConsumer } from "@nestjs/common";
 import { ArticlesModule } from "./articles/articles.module";
 import { AuthModule } from "./auth/auth.module";
 import { DatabaseModule } from "./database/database.module";
+import { GuestsModule } from "./guests/guests.module";
 import { SitesModule } from "./sites/sites.module";
 import { PaymentsModule } from "./payments/payments.module";
 import { LogStore } from "./logs/log.store";
 import { RequestLoggerMiddleware } from "./logging/request-logger.middleware";
+import { HealthController } from "./health.controller";
 
 @Module({
+  controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({
       envFilePath: ["../.env.backend.local", "../.env.backend.production"],
@@ -29,6 +32,7 @@ import { RequestLoggerMiddleware } from "./logging/request-logger.middleware";
     DatabaseModule,
     ArticlesModule,
     AuthModule,
+    GuestsModule,
     PaymentsModule,
     SitesModule,
   ],

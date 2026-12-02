@@ -2,6 +2,7 @@
 
 import { Button } from "@heroui/react";
 import { Eye, Maximize2, Monitor, Smartphone } from "lucide-react";
+import { SampleGuestNotice } from "../sample-guest-notice";
 import { InviteSiteRenderer } from "@/components/invite-site-renderer";
 import { MobilePreviewFrame } from "../mobile-preview-frame";
 import { useEditor } from "../../editor-context";
@@ -17,6 +18,7 @@ export function EditorPreviewPanel({ isCompact = false }: EditorPreviewPanelProp
     invite,
     isWideTemplate,
     palette,
+    previewGuest,
     previewDevice,
     setIsFullscreenPreview,
     setPreviewDevice,
@@ -31,6 +33,7 @@ export function EditorPreviewPanel({ isCompact = false }: EditorPreviewPanelProp
     <InviteSiteRenderer
       asMain={false}
       className={`published-site published-site--${templateKind}`}
+      guest={previewGuest ?? undefined}
       invite={effectiveInvite}
       palette={palette}
       siteId={siteId}
@@ -83,6 +86,8 @@ export function EditorPreviewPanel({ isCompact = false }: EditorPreviewPanelProp
             </Button>
           </div>
         </div>
+
+        <SampleGuestNotice />
 
         <div
           className={[

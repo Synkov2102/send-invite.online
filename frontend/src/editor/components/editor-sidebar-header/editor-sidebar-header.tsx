@@ -56,7 +56,15 @@ export function EditorStepNav() {
 }
 
 export function EditorSidebarHeader() {
-  const { confirmLeaveEditor, saveStatus, siteId, template } = useEditor();
+  const {
+    canSaveDraft,
+    confirmLeaveEditor,
+    hasUnsavedChanges,
+    isCreatingGuestList,
+    saveDraft,
+    saveStatus,
+    template,
+  } = useEditor();
 
   function handleEditorExit(event: MouseEvent<HTMLAnchorElement>) {
     if (!confirmLeaveEditor()) {
@@ -82,7 +90,21 @@ export function EditorSidebarHeader() {
           aria-live="polite"
           className={`${styles.saveStatus} ${saveStatus === "error" ? styles.saveError : ""}`}
         >
-          {siteId ? (
+          {canSaveDraft ? (
+            isCreatingGuestList ? (
+              <>
+                <Save aria-hidden size={13} /> Сохраняем…
+              </>
+            ) : hasUnsavedChanges ? (
+              <button className={styles.saveButton} onClick={() => void saveDraft()} type="button">
+                <Save aria-hidden size={13} /> Сохранить черновик
+              </button>
+            ) : (
+              <>
+                <Check aria-hidden size={13} /> Сохранено
+              </>
+            )
+          ) : saveStatus === "manual" ? (
             <>
               <Save aria-hidden size={13} /> Сохранение вручную
             </>

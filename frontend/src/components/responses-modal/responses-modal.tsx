@@ -36,6 +36,7 @@ export default function ResponsesModal({
   title,
 }: ResponsesModalProps) {
   const titleId = useId();
+  const hasAttendance = data.responses.some((response) => response.attendance);
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -85,6 +86,7 @@ export default function ResponsesModal({
             <thead>
               <tr>
                 <th scope="col">Гость</th>
+                {hasAttendance ? <th scope="col">Кто придёт</th> : null}
                 {data.questions.map((question) => (
                   <th key={question} scope="col">
                     {question}
@@ -97,6 +99,7 @@ export default function ResponsesModal({
               {data.responses.map((response) => (
                 <tr key={response.id}>
                   <th scope="row">{response.guestName}</th>
+                  {hasAttendance ? <td>{response.attendance ?? "—"}</td> : null}
                   {data.questions.map((question, questionIndex) => {
                     const answer = response.answers.find(
                       (item) => item.questionIndex === questionIndex,

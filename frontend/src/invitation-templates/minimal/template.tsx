@@ -9,9 +9,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -126,35 +128,39 @@ function GreetingSection({
   invite,
 }: Readonly<{ coverImage: string; invite: InviteState }>) {
   return (
-    <motion.section
-      className={styles.greeting}
-      data-invite-section="greeting cover"
-      id="minimal-greeting"
-      initial="hidden"
-      variants={sectionReveal}
-      viewport={revealViewport}
-      whileInView="visible"
-    >
-      <div className={styles.greetingInner}>
-        <motion.div className={styles.sectionNumber} variants={copyReveal}>01</motion.div>
-        <motion.div className={styles.greetingCopy} variants={copyReveal}>
-          <p className={styles.scriptTitle}>Дорогие гости,</p>
-          <p className={styles.lead}>{invite.lead}</p>
-          <time dateTime={invite.date}>{formatDate(invite.date)}</time>
-        </motion.div>
-        <motion.figure className={styles.coverPhoto} variants={photoReveal}>
-          <Image
-            alt="Свадебный портрет пары"
-            className={styles.photo}
-            fill
-            sizes="(max-width: 760px) 82vw, 410px"
-            src={coverImage}
-            unoptimized={isRuntimeImageSource(coverImage)}
-          />
-          <figcaption>{invite.groom} & {invite.bride}</figcaption>
-        </motion.figure>
-      </div>
-    </motion.section>
+    <>
+      <motion.section
+        className={styles.greeting}
+        data-invite-section="greeting cover"
+        id="minimal-greeting"
+        initial="hidden"
+        variants={sectionReveal}
+        viewport={revealViewport}
+        whileInView="visible"
+      >
+        <div className={styles.greetingInner}>
+          <motion.div className={styles.sectionNumber} variants={copyReveal}>01</motion.div>
+          <motion.div className={styles.greetingCopy} variants={copyReveal}>
+            <p className={styles.scriptTitle}>
+              <GuestGreeting suffix=",">Дорогие гости,</GuestGreeting>
+            </p>
+            <p className={styles.lead}>{invite.lead}</p>
+            <time dateTime={invite.date}>{formatDate(invite.date)}</time>
+          </motion.div>
+          <motion.figure className={styles.coverPhoto} variants={photoReveal}>
+            <Image
+              alt="Свадебный портрет пары"
+              className={styles.photo}
+              fill
+              sizes="(max-width: 760px) 82vw, 410px"
+              src={coverImage}
+              unoptimized={isRuntimeImageSource(coverImage)}
+            />
+            <figcaption>{invite.groom} & {invite.bride}</figcaption>
+          </motion.figure>
+        </div>
+      </motion.section>
+    </>
   );
 }
 
@@ -464,6 +470,7 @@ export default function MinimalTemplate({
         <GreetingSection coverImage={coverImage} invite={invite} />
         <DateSection calendarDays={calendarDays} invite={invite} />
         <VenueSection invite={invite} venueImage={venueImage} />
+        <InvitationGuestSeat />
         <ProgramSection invite={invite} />
         <DressCodeSection invite={invite} />
         <GroupChatSection invite={invite} />

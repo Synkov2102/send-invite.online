@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -120,14 +122,18 @@ function HeroSection({
 
 function GreetingSection({ invite }: Readonly<Pick<MemoirTemplateProps, "invite">>) {
   return (
-    <section className={styles.greeting} data-reveal data-invite-section="greeting">
-      <p>Дорогие гости!</p>
-      <div className={styles.greetingRule} aria-hidden />
-      <div className={styles.greetingCopy}>
-        {invite.lead.trim() ? <p>{invite.lead}</p> : null}
-        <time dateTime={invite.date}>{formatNumericDate(invite.date)}</time>
-      </div>
-    </section>
+    <>
+      <section className={styles.greeting} data-reveal data-invite-section="greeting">
+        <p>
+          <GuestGreeting suffix="!">Дорогие гости!</GuestGreeting>
+        </p>
+        <div className={styles.greetingRule} aria-hidden />
+        <div className={styles.greetingCopy}>
+          {invite.lead.trim() ? <p>{invite.lead}</p> : null}
+          <time dateTime={invite.date}>{formatNumericDate(invite.date)}</time>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -376,6 +382,7 @@ export default function MemoirTemplate({
           <GreetingSection invite={invite} />
           <WhenSection calendarDays={calendarDays} invite={invite} />
           <WhereSection invite={invite} venueImage={venueImage} />
+          <InvitationGuestSeat />
           <ProgramSection invite={invite} />
           <DressCodeSection invite={invite} />
           <DetailsSection invite={invite} />

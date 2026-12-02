@@ -1,111 +1,102 @@
 # Карта кодовой базы (навигационная, не правила)
 
-> Правила и конвенции — в `AGENTS.md` (единый источник, авто-загружается через `CLAUDE.md`). Этот файл — только карта директорий/файлов, чтобы не тратить контекст на повторный `find`/`glob` в начале сессии. Структура могла измениться — при сомнении сверяйтесь с `find <dir> -type f`.
+> Правила и конвенции — в `AGENTS.md`. Этот файл — только карта директорий и точек входа. Структура могла измениться — при сомнении сверяйтесь с файловым деревом.
 
-Обновлено: 2026-07-26.
+Обновлено: 2026-11-11.
 
 ## Монорепо (npm workspaces)
 
 ```
 frontend/          Next.js 16 / React 19 — App Router
-backend/            NestJS 11 API
-packages/shared/    @invite/shared — Zod-схемы, типы, каталог шаблонов
-docs/               invite-template-ai-prompt.md + этот файл
-.cursor/rules/*.mdc  краткие правила по областям (дублируют разделы AGENTS.md)
+backend/           NestJS 11 API
+packages/shared/   @invite/shared — Zod-схемы, типы, каталог шаблонов
+docs/              проектная документация и промпты
+.cursor/rules/     краткие правила по областям
 ```
 
-Корневые скрипты (package.json): `dev:frontend` (:3000), `dev:backend` (:3001, билдит shared), `build`, `lint`, `test:backend`.
+Требуется Node.js 24 (`.nvmrc`). Корневые скрипты: `dev:frontend` (:3000), `dev:backend` (:3001), `build`, `lint`, `test:backend`, `test:frontend`, `test:templates`. Собираемый `packages/shared/dist` в Git не хранится.
 
 ## backend/src (NestJS, prefix `/api`)
 
-| Модуль                     | Файлы                                                                                                                                                                                                                                                                                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app.module.ts`, `main.ts` | сборка приложения, CORS, `ThrottlerGuard`, `RequestLoggerMiddleware`                                                                                                                                                                                                                                                                  |
-| `auth/`                    | `auth.controller/service/store.ts`, `yandex-id.service.ts` (OAuth), `bearer-token.ts`, `auth.types.ts`                                                                                                                                                                                                                                |
-| `sites/`                   | `sites.controller/service.ts`, `invite-site.store.ts`, `invite-template.store.ts`, `invite-response.store.ts`, `catalog-music.controller.ts`, медиа: `media-url.ts`, `media-utils.ts`, `send-served-media.ts`, `site-image-slots.ts`, `sites-media.ts`, `excel-sanitize.ts`, `rsvp-response.parser.ts`                                |
-| `payments/`                | `payments.controller/service.ts`, `payment-order.store.ts`, `promo.service.ts` + `promo-code.store.ts` + `promo-user-usage.store.ts` + `promo-code-event.store.ts`, `robokassa-signature.ts`, `robokassa-payload.ts`, `robokassa-exception.filter.ts`. Тесты colocated (`*.spec.ts`), моки в `payments/test/mongo-collection.mock.ts` |
-| `database/`                | `mongodb.service.ts`, `database.module.ts`, `lazy-once.ts`                                                                                                                                                                                                                                                                            |
-| `storage/`                 | `s3-storage.service.ts`                                                                                                                                                                                                                                                                                                               |
-| `logging/`, `logs/`        | `request-logger.middleware.ts`, `log.store.ts`                                                                                                                                                                                                                                                                                        |
+| Модуль                     | Содержимое                                                      |
+| -------------------------- | --------------------------------------------------------------- |
+| `app.module.ts`, `main.ts` | сборка приложения, CORS, throttling, request logging            |
+| `health.controller.ts`     | `GET /api/health`: readiness с `ping` MongoDB                   |
+| `auth/`                    | Yandex OAuth + PKCE, пользователи и хешированные сессии         |
+| `sites/`                   | сайты, владельцы, RSVP, Excel, публичные медиа и каталог музыки |
+| `payments/`                | Robokassa, заказы, промокоды, партнёрская статистика, reconcile |
+| `articles/`                | статьи блога, Markdown и изображения                            |
+| `mail/`                    | SMTP и письмо об оплаченном заказе                              |
+| `database/`                | lazy MongoDB connection                                         |
+| `storage/`                 | S3-compatible object storage                                    |
+| `logging/`, `logs/`        | HTTP request ID, консольные и Mongo-логи с TTL                  |
+| `scripts/`                 | миграции и очистка медиа                                        |
+
+Тесты Jest colocated: `**/*.spec.ts`; Mongo/S3/Robokassa/SMTP мокаются. Платёжные моки — `payments/test/mongo-collection.mock.ts`.
 
 ## frontend/src
 
-### `app/` (роуты Next.js App Router)
+### `app/` — App Router
 
-- `page.tsx` — лендинг; `layout.tsx`, `globals.css`, `manifest.ts`, `sitemap.ts`, `robots.txt`, `not-found.tsx`
-- `editor/` — редактор приглашений (UI в `src/editor/`)
-- `dashboard/`, `dashboard/actions/sites/[id]/{route.ts,visibility/route.ts}` — кабинет пользователя, Route Handlers
-- `downloads/sites/[id]/responses` — экспорт откликов гостей
-- `invite/sites/[id]` — опубликованная страница приглашения (публичная)
-- `templates/`, `templates/capture/[id]` — каталог шаблонов + захват выбора
-- `auth/`, `contacts/`, `offer/`, `payment/{success,fail}/`, `payment-and-refund/`, `privacy/` — статика/сервисные страницы
-- `api/` — Route Handlers: `auth/{logout,me,yandex/{start,callback}}`, `payments/{checkout,orders/[id]/status,robokassa/result}`, `sites/[id]/responses/export`
+- `page.tsx` — лендинг; `layout.tsx`, SEO, sitemap и manifest.
+- `editor/`, `dashboard/`, `dashboard/partner/` — редактор и кабинет.
+- `invite/sites/[id]/` — публичное приглашение и social image.
+- `templates/`, `templates/capture/[id]/` — каталог и рендер для проверок.
+- `blog/` — список и страница статьи.
+- `health/route.ts` — `GET /health` для контейнерного healthcheck.
+- `api/` — auth, checkout, Robokassa и специальные BFF handlers; остальные `/api/*` проксируются в Nest через `next.config.ts`.
+- `auth/`, `contacts/`, `offer/`, `payment*/`, `privacy/`, `how-it-works/` — сервисные страницы.
 
-### `lib/` — серверный код и утилиты (много с `import "server-only"`)
+### `lib/`
 
-`auth.ts`, `payments.ts`, `backend-api.ts` (fetch к Nest), `server-api-base-url.ts`, `request-origin.ts`, `commerce.ts`, `invite-state.ts`, `invite-site-types.ts`, `invite-templates.ts`, `invite-template-contract.ts`, `invite-theme.ts`, `invite-palette-catalog.ts`, `template-palettes.ts`, `invite-date.ts`, `invite-map.ts`, `seo.ts`, `brand.ts`, `home-value-props.ts`, `yandex-oauth.ts`; `lib/api/{payments,sites}.ts` — клиентские обёртки над `/api/*`.
+Серверные API/auth/payments (`server-only`), типы и нормализация приглашения, шаблоны и палитры, дата/карта/SEO, клиентские обёртки `lib/api/`.
 
-### `editor/` — конструктор приглашений
+### `editor/`
 
-Топ-уровень: `editor-context.tsx`, `use-invitation-builder.ts`, `editor-draft.ts`, `types.ts`, `validation.ts`, `constants.ts`, `music-tracks.ts`, `template-presets.ts`, `use-compact-editor-viewport.ts`.
+Корневой shell — `invitation-builder/`; композиция — `use-invitation-builder.ts`; отдельные hooks для состояния, навигации, промокода и публикации. Локальный черновик — `editor-draft.ts`.
 
-- `invitation-builder/` — корневой компонент шелла редактора
-- `steps/` — по папке на шаг: `content-step/`, `design-step/`, `guests-step/`, `media-step/`, `publish-step/`, `schedule-step/` (каждая: `*.tsx` + `*.module.css` + `index.ts`)
-- `components/` — переиспользуемые части редактора, тоже папка-на-компонент: `color-field/`, `color-picker/`, `editor-sidebar/`, `editor-sidebar-header/`, `editor-preview-panel/`, `editor-step-panel/`, `editor-step-actions/`, `editor-toggle/`, `editor-loading/`, `editor-invite-overrides/`, `field-group/`, `fullscreen-preview/`, `mobile-preview-frame/`, `music-library/`, `payment-summary/`, `text-field/`, `text-area-field/`, `text-input/`
+- `steps/` — content, design, guests, media, publish, schedule; папка на шаг.
+- `components/` — переиспользуемые поля, sidebar, preview, музыка и оплата; папка на компонент.
+- Стили — только colocated CSS Modules.
 
-Конвенция: новые шаги/поля — в эту структуру папка-на-компонент, не плоские файлы. Стили — только CSS Modules, colocated.
+### `invitation-templates/`
 
-### `invitation-templates/` — движки шаблонов приглашений (публичный рендер)
+Движки: `alpine`, `aqua`, `chapter`, `chrome`, `cinema`, `clarity`, `crimson`, `editorial`, `electric`, `lace`, `manor`, `memoir`, `minimal`, `petal`, `ribbon`, `scribble`, `silk`, `skazka`, `sol`, `terra`, `velvet`, `villa`, `voyage`. Общие компоненты — `components/`, регистрация — `registry.ts`.
 
-Папка на "kind": `alpine/`, `aqua/`, `chrome/`, `clarity/`, `crimson/`, `editorial/`, `electric/`, `minimal/`, `silk/` — каждая обычно `index.ts` + `template.tsx` + доп. сцены/анимации (напр. `alpine/wedding-rings-scene.tsx`, `motion.ts`). Общее — `components/` (напр. `invite-intro/envelope/`).
-
-Каталог шаблонов (метаданные, привязка kind → пресеты) — `packages/shared/src/invite-template-catalog.ts`. Новый шаблон на существующем движке = запись в каталоге + скриншот в `frontend/public/images/templates/`. Новый движок = новая папка здесь + `registry.ts`.
+Каталог и пресеты — `packages/shared/src/invite-template-catalog.ts`. Браузерные layout-проверки — `frontend/tests/template-layout.test.mjs`.
 
 ### `components/`, `styles/`
 
-`components/template-card/` — карточка шаблона в каталоге. `styles/` — глобальные продуктовые листы (`product.module.css`, `page.module.css` и т.п.), НЕ для стилей редактора.
+Продуктовые страницы, dashboard, карточки шаблонов и глобальные продуктовые листы. Стили редактора сюда не складывать.
 
-## packages/shared/src (@invite/shared)
+## packages/shared/src
 
 ```
-index.ts                        публичный barrel-export
-invite-state.ts                 InviteState + логика
-invite-site-types.ts            типы сайта/payload
-invite-templates.ts             хелперы шаблонов
-invite-template-catalog.ts      каталог шаблонов (kind → presets, музыка)
-invite-field-limits.ts          реэкспорт field-limits (не путать с ↓)
-field-limits.ts                 INVITE_FIELD_LIMITS (источник правды по лимитам)
-commerce.ts, promo.ts           коммерция/промокоды
-template-kind.ts                enum/union видов шаблонов
-schemas/
-  invite-state.schema.ts        inviteStateShapeSchema / inviteStateSchema (Zod)
-  invite-site.schema.ts         payload сайта
-  invite-palette.schema.ts      палитра
-  invite-template.schema.ts     шаблон
-  invite-validators.ts          parseCreateInviteSitePayload, type guards
-  checkout.schema.ts            checkoutBodySchema, promoPreviewBodySchema
-  zod-helpers.ts
+index.ts                     публичный barrel-export
+invite-availability.ts       дата и срок доступа: событие + 10 дней по МСК
+invite-state.ts              типы InviteState
+invite-site-types.ts         типы сайта/payload
+invite-template-catalog.ts   каталог шаблонов и пресетов
+invite-templates.ts          хелперы шаблонов
+field-limits.ts              источник правды по лимитам
+invite-field-limits.ts       реэкспорт лимитов
+commerce.ts, promo.ts        коммерция и промокоды
+article-markdown.ts          Markdown блога
+schemas/                     Zod-схемы и runtime validators
 ```
 
-Правило: схемы импортируют только `field-limits.ts` (не `invite-field-limits.ts` — иначе циклический импорт). Runtime-валидация — только Zod, без ручных `isRecord`/`typeof`-цепочек. После правок: `npm run build --workspace @invite/shared`.
+Runtime-валидация — через Zod. Схемы импортируют только `field-limits.ts`, чтобы избежать циклов. После изменений: `npm run build --workspace @invite/shared`.
 
-## Точки входа при типовых задачах
+## Точки входа
 
-| Задача                         | Начать с                                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Новый шаг/поле в редакторе     | `frontend/src/editor/steps/`, `editor/types.ts`, `editor/validation.ts`, схема в `packages/shared/src/schemas/invite-state.schema.ts` |
-| Новый шаблон приглашения       | `frontend/src/invitation-templates/<kind>/`, `packages/shared/src/invite-template-catalog.ts`                                         |
-| Платежи/Robokassa              | `backend/src/payments/*`, `frontend/src/app/api/payments/*`, `frontend/src/lib/payments.ts`                                           |
-| Промокоды                      | `backend/src/payments/promo*.ts`, `packages/shared/src/promo.ts`                                                                      |
-| Auth (Yandex OAuth)            | `backend/src/auth/*`, `frontend/src/app/api/auth/*`, `frontend/src/lib/auth.ts`                                                       |
-| Медиа (S3/фото/музыка)         | `backend/src/storage/s3-storage.service.ts`, `backend/src/sites/*media*`, `frontend/src/editor/music-tracks.ts`                       |
-| Публичная страница приглашения | `frontend/src/app/invite/sites/[id]`, `invitation-templates/`                                                                         |
-| Экспорт откликов гостей        | `frontend/src/app/downloads/sites/[id]/responses`, `backend/src/sites/rsvp-response.parser.ts`, `excel-sanitize.ts`                   |
-
-## Прочая документация
-
-- `AGENTS.md` — правила кода, стиль, платежи, тесты backend (главный файл, читается автоматически)
-- `README.md` — запуск, env
-- `DEPLOYMENT.md` — VPS/Docker/Robokassa деплой
-- `docs/invite-template-ai-prompt.md` — промпт для генерации новых шаблонов
-- `.cursor/rules/*.mdc` — те же правила, короче, для Cursor
+| Задача                    | Начать с                                                                           |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| Поле редактора            | `frontend/src/editor/`, `packages/shared/src/schemas/invite-state.schema.ts`       |
+| Новый шаблон              | `frontend/src/invitation-templates/`, `invite-template-catalog.ts`                 |
+| Платежи                   | `backend/src/payments/`, `frontend/src/app/api/payments/`                          |
+| Промокоды/партнёры        | `backend/src/payments/promo*`, `partner*`, `packages/shared/src/promo.ts`          |
+| Auth                      | `backend/src/auth/`, `frontend/src/app/api/auth/`                                  |
+| Медиа                     | `backend/src/storage/`, `backend/src/sites/*media*`                                |
+| Публикация и срок доступа | `backend/src/sites/sites.service.ts`, `packages/shared/src/invite-availability.ts` |
+| Блог                      | `backend/src/articles/`, `frontend/src/app/blog/`, `docs/seo-articles.md`          |
+| Деплой                    | `.github/workflows/`, `docker-compose.*.yml`, `DEPLOYMENT.md`                      |

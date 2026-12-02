@@ -165,6 +165,13 @@
   font-size: 0.78rem;
 }
 
+.expiredMessage {
+  margin: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
 /* Действия одним рядом и всегда с подписью — иконка без текста не читается. */
 .actions {
   display: flex;
@@ -279,4 +286,13 @@
     min-height: 44px;
     align-items: center;
   }
+}
+
+.actions .danger {
+  margin-left: auto;
+  color: #b3261e;
+}
+
+.actions .danger:hover {
+  border-color: #b3261e;
 }

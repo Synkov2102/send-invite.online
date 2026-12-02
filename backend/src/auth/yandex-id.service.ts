@@ -47,7 +47,7 @@ export class YandexIdService {
       redirect_uri: params.redirectUri,
     });
 
-    const response = await fetch("https://oauth.yandex.com/token", {
+    const response = await fetch("https://oauth.yandex.ru/token", {
       body,
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",

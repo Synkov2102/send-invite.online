@@ -1,10 +1,7 @@
 import { Test } from "@nestjs/testing";
 import { MongoDbService } from "../database/mongodb.service";
 import { PaymentOrderStore } from "./payment-order.store";
-import {
-  createMongoCollectionMock,
-  createMongoDbServiceMock,
-} from "./test/mongo-collection.mock";
+import { createMongoCollectionMock, createMongoDbServiceMock } from "./test/mongo-collection.mock";
 
 describe("PaymentOrderStore", () => {
   let store: PaymentOrderStore;
@@ -95,9 +92,7 @@ describe("PaymentOrderStore", () => {
         updatedAt: "2020-01-01T00:00:00.000Z",
       };
 
-      collection.findOneAndUpdate
-        .mockResolvedValueOnce(stale)
-        .mockResolvedValueOnce(null);
+      collection.findOneAndUpdate.mockResolvedValueOnce(stale).mockResolvedValueOnce(null);
 
       const cancelled = await store.cancelExpiredPendingOrders("2026-01-01T00:00:00.000Z");
 
@@ -111,6 +106,29 @@ describe("PaymentOrderStore", () => {
         expect.any(Object),
         expect.objectContaining({ returnDocument: "before" }),
       );
+    });
+  });
+
+  describe("listSitesWithPendingOrders", () => {
+    it("asks only for pending orders of the given sites", async () => {
+      const distinct = jest.fn().mockResolvedValue(["site-2"]);
+      Object.assign(collection, { distinct });
+
+      const pending = await store.listSitesWithPendingOrders(["site-1", "site-2"]);
+
+      expect(distinct).toHaveBeenCalledWith("siteId", {
+        siteId: { $in: ["site-1", "site-2"] },
+        status: "pending",
+      });
+      expect([...pending]).toEqual(["site-2"]);
+    });
+
+    it("skips the query for no sites", async () => {
+      const distinct = jest.fn();
+      Object.assign(collection, { distinct });
+
+      expect((await store.listSitesWithPendingOrders([])).size).toBe(0);
+      expect(distinct).not.toHaveBeenCalled();
     });
   });
 
@@ -142,5 +160,52 @@ describe("PaymentOrderStore", () => {
       );
       expect(paidAt).toEqual(["2026-10-01T10:00:00.000Z", "2026-10-02T10:00:00.000Z"]);
     });
+  });
+});
+
+describe("PaymentOrderStore.rollbackUnconfirmedFreeOrder", () => {
+  it("returns only an unredeemed promo_free order to pending", async () => {
+    const collection = createMongoCollectionMock();
+    const moduleRef = await Test.createTestingModule({
+      providers: [
+        PaymentOrderStore,
+        { provide: MongoDbService, useValue: createMongoDbServiceMock(collection) },
+      ],
+    }).compile();
+    const store = moduleRef.get(PaymentOrderStore);
+    const pending = {
+      _id: "free",
+      amount: "0.00",
+      createdAt: "2026-01-01T00:00:00.000Z",
+      discountAmount: "4000.00",
+      email: null,
+      id: "free",
+      invId: 10,
+      originalAmount: "4000.00",
+      ownerId: "user-1",
+      paidAt: null,
+      paymentMethod: null,
+      promoCode: "FREE100",
+      promoCodeId: "promo-free",
+      promoRedeemedAt: null,
+      siteId: "site-1",
+      status: "pending",
+      updatedAt: "2026-01-01T01:00:00.000Z",
+    };
+    collection.findOneAndUpdate.mockResolvedValue(pending);
+
+    await expect(store.rollbackUnconfirmedFreeOrder("free")).resolves.toMatchObject({
+      paidAt: null,
+      paymentMethod: null,
+      status: "pending",
+    });
+    expect(collection.findOneAndUpdate).toHaveBeenCalledWith(
+      { id: "free", paymentMethod: "promo_free", promoRedeemedAt: null, status: "paid" },
+      {
+        $set: { status: "pending", updatedAt: expect.any(String) },
+        $unset: { paidAt: "", paymentMethod: "" },
+      },
+      { returnDocument: "after" },
+    );
   });
 });

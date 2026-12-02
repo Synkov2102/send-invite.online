@@ -34,6 +34,21 @@ export const INVITE_FIELD_LIMITS = {
   venue: 200,
 } as const;
 
+export const INVITE_GUEST_LIMITS = {
+  displayName: 120,
+  group: 80,
+  guestsPerSite: 300,
+  note: 500,
+  peopleMax: 10,
+  personName: 120,
+  tableCapacityMax: 50,
+  tableName: 40,
+  tablesPerSite: 60,
+  hallObjectsPerSite: 20,
+  hallObjectLabel: 40,
+  hallOutlinePoints: 24,
+} as const;
+
 export const ARTICLE_FIELD_LIMITS = {
   blocksPerSection: 60,
   ctaLabel: 80,
