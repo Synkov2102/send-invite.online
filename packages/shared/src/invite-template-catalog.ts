@@ -774,6 +774,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "crimson-paper",
     recommendedPaletteIds: [
       "crimson-paper",
+      "aqua-splash",
       "crimson-black-tie",
       "crimson-rosewood",
       "crimson-midnight-ruby",
@@ -805,6 +806,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "crimson-rosewood",
     recommendedPaletteIds: [
       "crimson-rosewood",
+      "aqua-splash",
       "crimson-paper",
       "crimson-black-tie",
       "crimson-midnight-ruby",
@@ -836,6 +838,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "memoir-indigo",
     recommendedPaletteIds: [
       "memoir-indigo",
+      "aqua-splash",
       "paper-midnight",
       "editorial-midnight",
       "ivory-noir",
@@ -991,6 +994,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "petal-cornflower",
     recommendedPaletteIds: [
       "petal-cornflower",
+      "aqua-splash",
       "petal-pistachio",
       "petal-lavender",
       "petal-butter",
@@ -1219,6 +1223,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "lace-slate",
     recommendedPaletteIds: [
       "lace-slate",
+      "aqua-splash",
       "lace-ivory",
       "lace-noir",
       "lace-wine",
@@ -1276,6 +1281,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "sol-yellow",
     recommendedPaletteIds: [
       "sol-yellow",
+      "aqua-splash",
       "sol-honey",
       "sol-rose",
       "sol-peach",
