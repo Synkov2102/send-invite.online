@@ -998,6 +998,20 @@ export const invitePalettePresets: InvitePalettePreset[] = [
     veil: "#f6faf7",
   },
   {
+    // Фон — точный Pantone 14-4812 Aqua Splash (цвет 2027 года); акцент темнее ради читаемости текста.
+    id: "aqua-splash",
+    label: "Aqua Splash — цвет 2027",
+    mood: "Цвет года Pantone 2027: свежая бирюза открытой воды",
+    background: "#85CED1",
+    surface: "#F4FBFB",
+    ink: "#123B40",
+    photoText: "#FFFFFF",
+    muted: "#4E7579",
+    accent: "#2E8F96",
+    line: "#C4E7E8",
+    veil: "#F4FBFB",
+  },
+  {
     id: "petal-sand",
     label: "Песок и шампань",
     mood: "Тёплая натуральная палитра без ярких акцентов",
