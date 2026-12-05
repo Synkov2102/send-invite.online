@@ -1,0 +1,16 @@
+/* Headings were sized for «гости»: a «Константиновна» in 45px capitals must wrap, not overflow. */
+.name {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Templates without a greeting line: the guest's name opens the lead as a line of its own,
+   in the lead's own font, a step larger and bolder so it reads as an address. */
+.lead {
+  display: block;
+  margin-bottom: 0.45em;
+  font-size: 1.12em;
+  font-weight: bolder;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}

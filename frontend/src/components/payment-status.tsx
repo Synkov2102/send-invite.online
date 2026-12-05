@@ -138,17 +138,25 @@ export default function PaymentStatus({ failed = false, orderId }: PaymentStatus
           <p className="payment-state__description">
             Платёж получен, а приглашение уже доступно гостям по публичной ссылке.
           </p>
+          <p className="payment-state__description">
+            Дальше — именные приглашения: вставьте список гостей, и у каждого будет своя ссылка
+            с обращением по имени, ответами и его столом.
+          </p>
           <div className="payment-actions">
+            {/* The next step after paying: without it couples send everyone the shared link. */}
+            <Link
+              className="marketing-button marketing-button--primary"
+              href={`/dashboard/sites/${encodeURIComponent(order.siteId)}/guests`}
+            >
+              Добавить гостей
+            </Link>
             {/* Full page load: the guest page must not inherit product analytics. */}
             <a
-              className="marketing-button marketing-button--primary"
+              className="marketing-button marketing-button--ghost"
               href={order.siteUrl ?? "/dashboard"}
             >
               Открыть приглашение
             </a>
-            <Link className="marketing-button marketing-button--ghost" href="/dashboard">
-              В личный кабинет
-            </Link>
           </div>
         </div>
         <div className="payment-state__visual">

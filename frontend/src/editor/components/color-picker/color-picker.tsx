@@ -1,11 +1,13 @@
 "use client";
 
 import { HexColorInput, HexColorPicker } from "react-colorful";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import styles from "./color-picker.module.css";
 
 type ColorPickerProps = {
   ariaLabel: string;
+  /** The row's caption: with it the whole row opens the picker, not only the circle. */
+  children?: ReactNode;
   className?: string;
   onChange: (value: string) => void;
   value: string;
@@ -18,7 +20,7 @@ function normalizeHex(value: string) {
   return /^#[0-9a-fA-F]{6}$/.test(withHash) ? withHash.toLowerCase() : null;
 }
 
-export function ColorPicker({ ariaLabel, className, onChange, value }: ColorPickerProps) {
+export function ColorPicker({ ariaLabel, children, className, onChange, value }: ColorPickerProps) {
   const dialogId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -45,17 +47,41 @@ export function ColorPicker({ ariaLabel, className, onChange, value }: ColorPick
   }, [isOpen]);
 
   return (
-    <div className={className ? `${styles.root} ${className}` : styles.root} ref={rootRef}>
-      <button
-        aria-controls={isOpen ? dialogId : undefined}
-        aria-expanded={isOpen}
-        aria-haspopup="dialog"
-        aria-label={ariaLabel}
-        className={styles.trigger}
-        onClick={() => setIsOpen((current) => !current)}
-        style={{ backgroundColor: normalizedValue }}
-        type="button"
-      />
+    <div
+      className={[styles.root, children ? styles.hasLabel : "", className]
+        .filter(Boolean)
+        .join(" ")}
+      ref={rootRef}
+    >
+      {children ? (
+        <button
+          aria-controls={isOpen ? dialogId : undefined}
+          aria-expanded={isOpen}
+          aria-haspopup="dialog"
+          aria-label={ariaLabel}
+          className={styles.row}
+          onClick={() => setIsOpen((current) => !current)}
+          type="button"
+        >
+          <span
+            aria-hidden
+            className={styles.trigger}
+            style={{ backgroundColor: normalizedValue }}
+          />
+          {children}
+        </button>
+      ) : (
+        <button
+          aria-controls={isOpen ? dialogId : undefined}
+          aria-expanded={isOpen}
+          aria-haspopup="dialog"
+          aria-label={ariaLabel}
+          className={styles.trigger}
+          onClick={() => setIsOpen((current) => !current)}
+          style={{ backgroundColor: normalizedValue }}
+          type="button"
+        />
+      )}
       {isOpen ? (
         <div
           aria-label={ariaLabel}

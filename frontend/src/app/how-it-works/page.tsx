@@ -4,12 +4,14 @@ import JsonLd from "@/components/json-ld";
 import PageShellProvider from "@/components/page-shell";
 import ProductPageShell from "@/components/product-page-shell";
 import SiteHeader from "@/components/site-header";
+import SeatingShowcase from "@/components/seating-showcase";
 import StickyTemplatesCta from "@/components/sticky-templates-cta";
 import TemplateCard from "@/components/template-card";
 import TrackedLink from "@/components/tracked-link";
 import { getInviteSitePricing } from "@/lib/backend-api";
 import { formatRubPrice, getSaleDiscountPercent } from "@/lib/commerce";
 import { getEditorReadyTemplates } from "@/lib/invite-templates";
+import { pluralizeRu } from "@/lib/pluralize-ru";
 import {
   buildOrganizationJsonLd,
   buildWebApplicationJsonLd,
@@ -26,6 +28,7 @@ import {
   Upload,
   Palette,
   Minus,
+  UsersRound,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -37,7 +40,7 @@ export const metadata: Metadata = createPageMetadata({
   title: "Сайт-приглашение на свадьбу онлайн за 10 минут",
   path: "/how-it-works",
   description:
-    "Дизайнерские сайты-приглашения на свадьбу. Ваши фото и любимая музыка, ответы гостей в личном кабинете и выгрузка в Excel. Создайте бесплатно — оплатите публикацию.",
+    "Дизайнерские сайты-приглашения на свадьбу. Ваши фото и музыка, общая ссылка или именные — с обращением по имени и столом на схеме зала, ответы в личном кабинете и выгрузка в Excel. Создайте бесплатно — оплатите публикацию.",
 });
 
 const steps = [
@@ -50,8 +53,12 @@ const steps = [
     text: "Заполните детали свадьбы, загрузите фотографии и подключите музыку. Посмотрите результат бесплатно.",
   },
   {
-    title: "Опубликуйте и отправьте",
-    text: "Оплатите публикацию и отправьте ссылку в мессенджере. Ответы появятся в вашем личном кабинете.",
+    title: "Добавьте гостей — по желанию",
+    text: "Хотите обратиться к каждому по имени — вставьте список гостей и рассадите их по столам. У каждого появится своя ссылка. Можно и до оплаты, а можно пропустить.",
+  },
+  {
+    title: "Опубликуйте и разошлите",
+    text: "Оплатите публикацию и отправьте общую ссылку в чат, а именные — лично. Ответы по обеим соберутся в одну таблицу.",
   },
 ];
 function getQuestions(price: string): { question: string; answer: ReactNode }[] {
@@ -69,6 +76,16 @@ function getQuestions(price: string): { question: string; answer: ReactNode }[] 
       question: "Что увидят гости и нужно ли им что-то устанавливать?",
       answer:
         "Гости открывают ссылку в браузере — на телефоне или компьютере, прямо из мессенджера. Ничего устанавливать и регистрироваться не нужно. Приглашение не попадает в поисковики: его увидят только те, кому вы отправили ссылку.",
+    },
+    {
+      question: "Можно ли обратиться к каждому гостю по имени?",
+      answer:
+        "Да. Добавьте список гостей — для каждого появится своя ссылка: «Дорогие Анна и Сергей» вместо общего приветствия. Семья ответит за всех сразу: кто придёт, а кто нет. А если включить рассадку, гость ещё и увидит свой стол на схеме зала. Список можно заполнить ещё до оплаты, именные ссылки входят в стоимость.",
+    },
+    {
+      question: "Обязательно составлять список гостей?",
+      answer:
+        "Нет. У каждого приглашения есть общая ссылка: отправьте её в чат или рассылку, и гость сам напишет имя в анкете. Именные ссылки — по желанию, и способы можно сочетать: близким — именные, всем остальным — общую. Ответы по обеим ссылкам соберутся в одну таблицу в личном кабинете.",
     },
     {
       question: "Какие вопросы можно задать гостям?",
@@ -139,8 +156,9 @@ export default async function HowItWorksPage() {
             </h1>
 
             <p className={styles.heroDescription}>
-              Дизайнерское оформление уже готово. Добавьте ваши фото и любимую музыку, отправьте
-              ссылку гостям — и собирайте их ответы в личном кабинете.
+              Дизайнерское оформление уже готово. Добавьте ваши фото и музыку, отправьте общую
+              ссылку или именные — с обращением по имени и столом на схеме зала — и собирайте ответы
+              в личном кабинете.
             </p>
             <TrackedLink className={styles.cta} goal="wedding_hero_click" href="#templates">
               Найти свой дизайн <ArrowRight aria-hidden size={18} />
@@ -172,9 +190,10 @@ export default async function HowItWorksPage() {
               </span>
             </li>
             <li>
-              <FileSpreadsheet aria-hidden size={20} />
+              <UsersRound aria-hidden size={20} />
               <span>
-                <strong>Гости — в одном списке</strong>Ответы в личном кабинете и выгрузка в Excel
+                <strong>Стол гостя на схеме зала</strong>Прямо в приглашении, а не на табличке у
+                входа
               </span>
             </li>
           </ul>
@@ -182,7 +201,10 @@ export default async function HowItWorksPage() {
         <PageShellProvider as="section" className={styles.collection} id="templates" width="wide">
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.eyebrow}>Коллекция / {templates.length} дизайнов</p>
+              <p className={styles.eyebrow}>
+                Коллекция / {templates.length}{" "}
+                {pluralizeRu(templates.length, ["дизайн", "дизайна", "дизайнов"])}
+              </p>
               <h2>
                 Найдите <em className={styles.styleAccent}>свой стиль</em>
               </h2>
@@ -289,8 +311,9 @@ export default async function HowItWorksPage() {
                 <br />в одном кабинете
               </h2>
               <p>
-                Гости отвечают на анкету прямо в приглашении. Все ответы собраны в личном кабинете —
-                список легко выгрузить в Excel и передать организатору.
+                Отправьте одну общую ссылку в чат или именные — там семья сразу отмечает, кто
+                придёт. Способы можно сочетать: все ответы соберутся в одной таблице в личном
+                кабинете.
               </p>
               <div className={styles.responses}>
                 <div className={styles.responseHeading}>
@@ -337,7 +360,7 @@ export default async function HowItWorksPage() {
           <div className={styles.sectionHeading}>
             <div>
               <p className={styles.eyebrow}>От идеи до первой отправленной ссылки</p>
-              <h2>Три шага — и можно приглашать</h2>
+              <h2>Четыре шага — и можно приглашать</h2>
             </div>
           </div>
           <ol className={styles.steps}>
@@ -349,6 +372,12 @@ export default async function HowItWorksPage() {
               </li>
             ))}
           </ol>
+        </PageShellProvider>
+        <PageShellProvider as="section" className={styles.seating} id="seating" width="wide">
+          <SeatingShowcase
+            goal="wedding_seating_click"
+            price={formatRubPrice(pricing.currentPriceRub)}
+          />
         </PageShellProvider>
         <PageShellProvider as="section" className={styles.pricingSection} id="price" width="wide">
           <div className={styles.pricingCard}>
@@ -377,6 +406,7 @@ export default async function HowItWorksPage() {
                 {[
                   "Выбранный дизайнерский шаблон",
                   "Ваши фотографии и музыка",
+                  "Именные ссылки для гостей и рассадка",
                   "Сбор ответов и выгрузка в Excel",
                 ].map((text) => (
                   <li key={text}>

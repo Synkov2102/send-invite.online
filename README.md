@@ -7,6 +7,8 @@
 
 ## Запуск
 
+Требуется Node.js 24 (версия также указана в `.nvmrc`).
+
 Установить зависимости из корня:
 
 ```bash
@@ -26,12 +28,12 @@ npm run dev:frontend
 
 Все env-файлы лежат в корне репозитория рядом с `docker-compose.*.yml`:
 
-| Файл | Назначение |
-|------|------------|
-| `.env.backend.local` | локальная разработка backend |
-| `.env.frontend.local` | локальная разработка frontend |
-| `.env.backend.production` | VPS, backend |
-| `.env.frontend.production` | VPS, frontend |
+| Файл                       | Назначение                    |
+| -------------------------- | ----------------------------- |
+| `.env.backend.local`       | локальная разработка backend  |
+| `.env.frontend.local`      | локальная разработка frontend |
+| `.env.backend.production`  | VPS, backend                  |
+| `.env.frontend.production` | VPS, frontend                 |
 
 Создайте локальные файлы из example-шаблонов:
 

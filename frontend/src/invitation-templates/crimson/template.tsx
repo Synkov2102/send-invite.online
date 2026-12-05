@@ -8,7 +8,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
-import { InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
+import { GuestGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
 import styles from "./template.module.css";
 
 type CrimsonTemplateProps = {
@@ -100,30 +100,34 @@ function GreetingSection({
   invite,
 }: Readonly<Pick<CrimsonTemplateProps, "coverImage" | "invite">>) {
   return (
-    <section className={styles.greeting} data-invite-section="greeting">
-      <div className={styles.loveWord} aria-hidden>
-        <span>LO</span>
-        <span>VE</span>
-      </div>
-      <div className={styles.greetingCopy}>
-        <p className={styles.kicker}>Дорогие родные и близкие!</p>
-        <p>{invite.lead}</p>
-      </div>
-      <p className={styles.scriptNote} aria-hidden>
-        Ради любви
-      </p>
-      <figure className={styles.greetingPhoto}>
-        <Image
-          alt=""
-          className={styles.photo}
-          fill
-          loading="eager"
-          sizes="(max-width: 760px) 100vw, 720px"
-          src={coverImage}
-          unoptimized={isRuntimeImageSource(coverImage)}
-        />
-      </figure>
-    </section>
+    <>
+      <section className={styles.greeting} data-invite-section="greeting">
+        <div className={styles.loveWord} aria-hidden>
+          <span>LO</span>
+          <span>VE</span>
+        </div>
+        <div className={styles.greetingCopy}>
+          <p className={styles.kicker}>
+            <GuestGreeting suffix="!">Дорогие родные и близкие!</GuestGreeting>
+          </p>
+          <p>{invite.lead}</p>
+        </div>
+        <p className={styles.scriptNote} aria-hidden>
+          Ради любви
+        </p>
+        <figure className={styles.greetingPhoto}>
+          <Image
+            alt=""
+            className={styles.photo}
+            fill
+            loading="eager"
+            sizes="(max-width: 760px) 100vw, 720px"
+            src={coverImage}
+            unoptimized={isRuntimeImageSource(coverImage)}
+          />
+        </figure>
+      </section>
+    </>
   );
 }
 
@@ -350,6 +354,7 @@ export default function CrimsonTemplate({
         <HeroSection coverImage={coverImage} invite={invite} />
         <GreetingSection coverImage={coverImage} invite={invite} />
         <LocationSection invite={invite} venueImage={venueImage} />
+        <InvitationGuestSeat />
         <DressCodeSection invite={invite} />
         <ProgramSection invite={invite} />
         <DetailsSection invite={invite} />

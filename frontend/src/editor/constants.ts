@@ -33,7 +33,7 @@ export const editorSteps = [
   },
   {
     title: "Гости",
-    description: "Анкета подтверждения",
+    description: "Анкета, именные ссылки, рассадка",
     icon: Users,
   },
   {

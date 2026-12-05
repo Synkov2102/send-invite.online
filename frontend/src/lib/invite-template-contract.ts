@@ -629,7 +629,9 @@ ${renderCssVarsTable()}
 2. **Общий чат** — \`InvitationGroupChatBlock\` с props \`show\`, \`url\`, \`text\`, \`variant\`. Рендерить только если \`invite.showGroupChat\`.
 3. **Доп. информация** — \`InvitationAdditionalInfoBlock\` с props \`show\`, \`text\`, \`variant\`. Рендерить только если \`invite.showAdditionalInfo\`.
 4. **RSVP** — шаблон сам рисует заголовок, текст и дедлайн, затем \`InvitationRsvpForm\` с props \`rsvpDate\`, \`questions\`, \`variant\`. Рендерить только если \`invite.showRsvp\`.
-5. **Музыка** — \`InvitationMusicPlayer\` с props \`enabled\`, \`title\`, \`url\`. **Вид плеера единый во всех шаблонах и не настраивается.** Стили лежат в \`frontend/src/styles/invitation-base.module.css\` (\`.invite-music\`, \`.invite-music__toggle\`, \`.invite-music__copy\`) — тёмная плашка с белым текстом поверх любой палитры. Не пиши для него правил \`:global(.published-site--<kind> .invite-music…)\`.
+5. **Обращение к гостю** — приветствие вроде «Дорогие гости» оборачивай в \`<GuestGreeting>Дорогие гости</GuestGreeting>\` (для заголовка из нескольких частей — проп \`render\`). Если приветствия нет, поставь \`<GuestLeadGreeting />\` в начало абзаца с \`invite.lead\`. По личной ссылке там будет «Дорогая Анна».
+6. **Стол гостя** — \`<InvitationGuestSeat />\` сразу после абзаца с \`invite.lead\`. Без пропсов: рендерится сам, только по личной ссылке и когда включена рассадка.
+7. **Музыка** — \`InvitationMusicPlayer\` с props \`enabled\`, \`title\`, \`url\`. **Вид плеера единый во всех шаблонах и не настраивается.** Стили лежат в \`frontend/src/styles/invitation-base.module.css\` (\`.invite-music\`, \`.invite-music__toggle\`, \`.invite-music__copy\`) — тёмная плашка с белым текстом поверх любой палитры. Не пиши для него правил \`:global(.published-site--<kind> .invite-music…)\`.
 
 Импорт: \`@/invitation-templates/components\`.
 
@@ -713,7 +715,7 @@ frontend/src/invitation-templates/<slug>/
 ## Обязательный чеклист секций
 
 - [ ] Hero: имена, дата, cover согласно \`coverType\`
-- [ ] Greeting: \`invite.lead\`
+- [ ] Greeting: \`invite.lead\`, приветствие через \`GuestGreeting\` / \`GuestLeadGreeting\`, после него \`InvitationGuestSeat\`
 - [ ] When: дата, время, календарь (\`calendarDays\`)
 - [ ] Where: venue, address, city, \`venueImage\`
 - [ ] Program: \`invite.schedule\` (time + title; description — по желанию), только если \`showSchedule\`

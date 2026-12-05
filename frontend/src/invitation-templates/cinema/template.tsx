@@ -6,9 +6,11 @@ import { formatDate, formatMonth, parseDate } from "@/lib/invite-date";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { SharedTemplateViewProps } from "@/invitation-templates/registry";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -80,7 +82,10 @@ export default function CinemaTemplate({
         </section>
         <section className={`${styles.section} ${styles.greeting}`} data-invite-section="greeting">
           <h2>Приглашение</h2>
-          <p className={styles.copy}>{invite.lead}</p>
+          <p className={styles.copy}>
+            <GuestLeadGreeting />
+            {invite.lead}
+          </p>
           {invite.showRsvp && (
             <>
               <span className={styles.rule} />
@@ -156,6 +161,7 @@ export default function CinemaTemplate({
         <div className={styles.venuePhoto}>
           <Photo src={venueImage} alt={`Место торжества: ${invite.venue}`} />
         </div>
+        <InvitationGuestSeat />
         {invite.showSchedule && (
           <section className={styles.section} data-invite-section="schedule program">
             <h2>Программа дня</h2>

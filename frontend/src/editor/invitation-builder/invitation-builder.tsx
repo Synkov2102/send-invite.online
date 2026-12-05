@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { Toast } from "@heroui/react";
-import { EditorProvider } from "../editor-context";
+import { EditorProvider, useEditor } from "../editor-context";
 import { EditorPreviewPanel } from "../components/editor-preview-panel";
 import { EditorSidebar } from "../components/editor-sidebar";
 import { FullscreenPreview } from "../components/fullscreen-preview";
@@ -15,9 +15,10 @@ import styles from "./invitation-builder.module.css";
 
 function EditorLayout() {
   const isCompactEditor = useCompactEditorViewport();
+  const { isLoadingDraft } = useEditor();
 
   return (
-    <div className={styles.layout}>
+    <div aria-busy={isLoadingDraft} className={styles.layout} inert={isLoadingDraft}>
       <EditorSidebar />
       <EditorPreviewPanel isCompact={isCompactEditor} />
     </div>

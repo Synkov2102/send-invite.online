@@ -45,6 +45,8 @@ export const inviteStateShapeSchema = z.object({
   showGroupChat: z.boolean().default(false),
   showRsvp: z.boolean(),
   showSchedule: z.boolean().default(true),
+  /** Personal links show the guest's table; optional so older invites stay valid. */
+  showSeating: z.boolean().optional(),
   time: z.string(),
   venue: z.string(),
   venueImageUrl: z.string(),

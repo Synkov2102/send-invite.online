@@ -12,7 +12,47 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
+  test:
+    # Playwright 1.60 installs Chromium's system packages only for Ubuntu up to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # shared/dist is a build artifact, not in git: type checks in the tests need it.
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
+      - name: Run backend tests
+        run: npm run test:backend
+
+      - name: Run frontend unit tests
+        run: npm run test:frontend
+
+      - name: Build application
+        run: npm run build
+
+      - name: Test invitation templates
+        run: npm run test:templates
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -101,11 +141,17 @@ jobs:
             echo "DEPLOY_PATH=${STAGE_DEPLOY_PATH}" >> "$GITHUB_ENV"
             echo "COMPOSE_FILE=docker-compose.stage.yml" >> "$GITHUB_ENV"
             echo "DEPLOYMENT_NAME=stage" >> "$GITHUB_ENV"
+            echo "IMAGE_TAG=dev" >> "$GITHUB_ENV"
+            echo "HEALTHCHECK_URLS=http://127.0.0.1:8093/api/health http://127.0.0.1:8092/health" >> "$GITHUB_ENV"
           else
             echo "DEPLOY_PATH=${PRODUCTION_DEPLOY_PATH}" >> "$GITHUB_ENV"
             echo "COMPOSE_FILE=docker-compose.prod.yml" >> "$GITHUB_ENV"
             echo "DEPLOYMENT_NAME=production" >> "$GITHUB_ENV"
+            echo "IMAGE_TAG=main" >> "$GITHUB_ENV"
+            echo "HEALTHCHECK_URLS=http://127.0.0.1:8091/api/health http://127.0.0.1:8090/health" >> "$GITHUB_ENV"
           fi
+          echo "BACKEND_IMAGE=ghcr.io/synkov2102/send-invite.online-backend:${IMAGE_TAG}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=ghcr.io/synkov2102/send-invite.online-frontend:${IMAGE_TAG}" >> "$GITHUB_ENV"
 
       - name: Validate deployment secrets
         run: |
@@ -146,6 +192,11 @@ jobs:
           ssh $SSH_OPTS "${SSH_USER}@${SSH_HOST}" << EOF
           set -e
           cd "$DEPLOY_PATH"
+          BACKEND_IMAGE="$BACKEND_IMAGE"
+          FRONTEND_IMAGE="$FRONTEND_IMAGE"
+          PREVIOUS_BACKEND=\$(docker image inspect --format '{{.Id}}' "\$BACKEND_IMAGE" 2>/dev/null || true)
+          PREVIOUS_FRONTEND=\$(docker image inspect --format '{{.Id}}' "\$FRONTEND_IMAGE" 2>/dev/null || true)
+
           echo "Pulling images and restarting stack..."
           if docker compose version >/dev/null 2>&1; then
             docker compose -f "$COMPOSE_FILE" pull
@@ -154,6 +205,32 @@ jobs:
             docker-compose -f "$COMPOSE_FILE" pull
             docker-compose -f "$COMPOSE_FILE" up -d --remove-orphans
           fi
+
+          for url in $HEALTHCHECK_URLS; do
+            healthy=false
+            for i in {1..18}; do
+              if curl -fsS "\$url" >/dev/null; then
+                healthy=true
+                break
+              fi
+              sleep 5
+            done
+            if [ "\$healthy" != true ]; then
+              echo "Healthcheck failed: \$url"
+              if [ -n "\$PREVIOUS_BACKEND" ] && [ -n "\$PREVIOUS_FRONTEND" ]; then
+                echo "Restoring previous images..."
+                docker tag "\$PREVIOUS_BACKEND" "\$BACKEND_IMAGE"
+                docker tag "\$PREVIOUS_FRONTEND" "\$FRONTEND_IMAGE"
+                if docker compose version >/dev/null 2>&1; then
+                  docker compose -f "$COMPOSE_FILE" up -d --remove-orphans
+                else
+                  docker-compose -f "$COMPOSE_FILE" up -d --remove-orphans
+                fi
+              fi
+              exit 1
+            fi
+          done
+
           docker image prune -f
-          echo "Deployment completed"
+          echo "Deployment and healthchecks completed"
           EOF

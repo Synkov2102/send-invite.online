@@ -37,10 +37,7 @@ function formatDate(value: string) {
 }
 
 export default async function DashboardPage() {
-  const [user, sessionToken] = await Promise.all([
-    getCurrentUser(),
-    getAuthSessionToken(),
-  ]);
+  const [user, sessionToken] = await Promise.all([getCurrentUser(), getAuthSessionToken()]);
 
   if (!user || !sessionToken) {
     redirect("/auth?mode=login&returnTo=%2Fdashboard");
@@ -60,8 +57,10 @@ export default async function DashboardPage() {
   const hasPartnerCodes = (await partnerCodesPromise).length > 0;
 
   const totalResponses = sites.reduce((total, site) => total + site.responseCount, 0);
-  const publishedSites = sites.filter((site) => site.isPublished).length;
-  const activeRsvpSites = sites.filter((site) => site.rsvpEnabled).length;
+  const publishedSites = sites.filter((site) => site.isPublished && !site.accessExpired).length;
+  const activeRsvpSites = sites.filter(
+    (site) => site.rsvpEnabled && site.isPublished && !site.accessExpired,
+  ).length;
   const nextEvent = sites
     .filter((site) => site.date && new Date(site.date) >= new Date())
     .sort((left, right) => new Date(left.date).getTime() - new Date(right.date).getTime())[0];
@@ -107,13 +106,13 @@ export default async function DashboardPage() {
             <section className="dashboard-stats" aria-label="Сводка">
               <article>
                 <Globe2 aria-hidden size={18} />
-                <span>Сайтов</span>
+                <span>Опубликовано</span>
                 <strong>{publishedSites}</strong>
-                <small>Опубликовано</small>
+                <small>из {sites.length}</small>
               </article>
               <article>
                 <CheckCircle2 aria-hidden size={18} />
-                <span>RSVP активно</span>
+                <span>Анкета открыта</span>
                 <strong>{activeRsvpSites}</strong>
                 <small>Собирают ответы</small>
               </article>
@@ -121,7 +120,7 @@ export default async function DashboardPage() {
                 <MessageSquareText aria-hidden size={18} />
                 <span>Ответов</span>
                 <strong>{totalResponses}</strong>
-                <small>Загружаются по запросу</small>
+                <small>По всем приглашениям</small>
               </article>
               <article>
                 <CalendarClock aria-hidden size={18} />

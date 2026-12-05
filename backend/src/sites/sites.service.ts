@@ -9,6 +9,9 @@ import {
 } from "@nestjs/common";
 import ExcelJS from "exceljs";
 import {
+  isInviteAccessExpired,
+  isIsoDate,
+  isSiteAccessExpired,
   parseCreateInviteSitePayload,
   type CreateInviteSitePayload,
   type PublishedInviteSite,
@@ -16,6 +19,9 @@ import {
 import { InviteSiteStore } from "./invite-site.store";
 import { InviteResponseStore } from "./invite-response.store";
 import { InviteTemplateStore } from "./invite-template.store";
+import { InviteGuestStore } from "../guests/invite-guest.store";
+import { InviteSeatingStore } from "../guests/invite-seating.store";
+import { PaymentOrderStore } from "../payments/payment-order.store";
 import { parseDataMusicUrl, parseDataUrl } from "./media-utils";
 import { parseRsvpResponse } from "./rsvp-response.parser";
 import {
@@ -62,7 +68,47 @@ export class SitesService {
     private readonly inviteSites: InviteSiteStore,
     private readonly inviteTemplates: InviteTemplateStore,
     private readonly s3Storage: S3StorageService,
+    private readonly paymentOrders: PaymentOrderStore,
+    private readonly inviteGuests: InviteGuestStore,
+    private readonly inviteSeating: InviteSeatingStore,
   ) {}
+
+  /**
+   * Removes an unpaid draft with its guests, seating, answers and uploaded media.
+   * A paid site, or one with a payment on its way, is never removed.
+   */
+  async deleteDraft(ownerId: string, siteId: string) {
+    const site = await this.getOwnedSite(ownerId, siteId);
+
+    if (site.isPaid) {
+      throw new BadRequestException({ error: "Оплаченный сайт удалить нельзя." });
+    }
+
+    if ((await this.paymentOrders.listSitesWithPendingOrders([siteId])).has(siteId)) {
+      throw new BadRequestException({
+        error: "Оплата этого приглашения ещё идёт. Подождите несколько минут.",
+      });
+    }
+
+    if (!(await this.inviteSites.deleteUnpaidSite(siteId, ownerId))) {
+      throw new ConflictException({ error: "Сайт уже изменился. Обновите страницу." });
+    }
+
+    await Promise.all([
+      this.inviteGuests.deleteGuestsBySite(siteId),
+      this.inviteSeating.deleteSeating(siteId),
+      this.inviteResponses.deleteResponsesBySite(siteId),
+    ]);
+    await this.deleteUnusedMedia(site.invite, {
+      ...site.invite,
+      coverImageUrl: "",
+      musicUrl: "",
+      portraitImageUrl: "",
+      venueImageUrl: "",
+    });
+
+    return { id: siteId };
+  }
 
   async createSite(body: unknown, ownerId: string) {
     const site = await this.createDraftForCheckout(body, ownerId);
@@ -99,7 +145,7 @@ export class SitesService {
   async getPublishedSiteForClient(id: string) {
     const site = await this.inviteSites.getInviteSite(id);
 
-    if (!site || !site.isPublished) {
+    if (!site || !site.isPublished || isInviteAccessExpired(site.invite.date)) {
       return null;
     }
 
@@ -112,6 +158,7 @@ export class SitesService {
 
     return {
       ...publicSite,
+      accessExpired: isSiteAccessExpired(site),
       isPaid: site.isPaid,
       isPublished: site.isPublished,
     };
@@ -122,12 +169,18 @@ export class SitesService {
 
     if (existingSite.isPaid) {
       throw new BadRequestException({
+        // The code lets the editor tell a draft paid in another tab from other errors.
+        code: "already_paid",
         error: "Этот сайт уже оплачен.",
       });
     }
 
     await this.updateSite(ownerId, siteId, body);
     return this.getOwnedSite(ownerId, siteId);
+  }
+
+  async siteExists(siteId: string) {
+    return Boolean(await this.inviteSites.getInviteSite(siteId));
   }
 
   async publishAfterPayment(siteId: string) {
@@ -146,6 +199,12 @@ export class SitesService {
 
     if (!parsed.ok) {
       throw new BadRequestException({ error: parsed.error });
+    }
+
+    if (isSiteAccessExpired(existingSite)) {
+      throw new BadRequestException({
+        error: "Срок доступа истёк. Изменение приглашения и даты события недоступно.",
+      });
     }
 
     await this.assertKnownTemplate(parsed.payload.templateId);
@@ -195,6 +254,12 @@ export class SitesService {
       });
     }
 
+    if (isPublished && isInviteAccessExpired(existingSite.invite.date)) {
+      throw new BadRequestException({
+        error: "Срок доступа истёк. Повторная публикация недоступна.",
+      });
+    }
+
     const site = await this.inviteSites.setInviteSitePublished(
       siteId,
       ownerId,
@@ -214,7 +279,7 @@ export class SitesService {
   async saveResponse(siteId: string, body: unknown) {
     const site = await this.inviteSites.getInviteSite(siteId);
 
-    if (!site || !site.isPublished) {
+    if (!site || !site.isPublished || isInviteAccessExpired(site.invite.date)) {
       throw new NotFoundException({ error: "Сайт не найден." });
     }
 
@@ -243,12 +308,17 @@ export class SitesService {
 
   async getOwnedSites(ownerId: string) {
     const sites = await this.inviteSites.listInviteSitesByOwner(ownerId);
-    const counts = await this.inviteResponses.countResponsesBySites(
-      sites.map((site) => site.id),
-    );
+    const [counts, pendingPayments] = await Promise.all([
+      this.inviteResponses.countResponsesBySites(sites.map((site) => site.id)),
+      this.paymentOrders.listSitesWithPendingOrders(
+        sites.filter((site) => !site.isPaid).map((site) => site.id),
+      ),
+    ]);
 
     return {
       sites: sites.map((site) => ({
+        accessExpired: isSiteAccessExpired(site),
+        isPaymentPending: pendingPayments.has(site.id),
         bride: site.invite.bride,
         createdAt: site.createdAt,
         date: site.invite.date,
@@ -274,6 +344,7 @@ export class SitesService {
       questions: site.invite.rsvpQuestions.map((question) => question.title),
       responses: responses.map((response) => ({
         answers: response.answers,
+        ...(response.attendance ? { attendance: response.attendance } : {}),
         createdAt: response.createdAt,
         guestName: response.guestName,
         id: response.id,
@@ -295,9 +366,13 @@ export class SitesService {
       views: [{ state: "frozen", ySplit: 1 }],
     });
 
+    const hasAttendance = data.responses.some((response) => response.attendance);
+
     worksheet.columns = [
       { header: "Дата ответа", key: "updatedAt", width: 22 },
       { header: "Имя гостя", key: "guestName", width: 30 },
+      // Families on personal links: who of them comes.
+      ...(hasAttendance ? [{ header: "Кто придёт", key: "attendance", width: 30 }] : []),
       ...data.questions.map((question, index) => ({
         header: question,
         key: `question-${index}`,
@@ -309,6 +384,7 @@ export class SitesService {
       const row: Record<string, Date | string> = {
         guestName: sanitizeExcelCell(response.guestName),
         updatedAt: new Date(response.updatedAt),
+        ...(response.attendance ? { attendance: sanitizeExcelCell(response.attendance) } : {}),
       };
 
       for (const answer of response.answers) {
@@ -388,10 +464,10 @@ export class SitesService {
   }
 
   private assertMediaAccess(
-    site: { isPublished: boolean; ownerId: string | null },
+    site: { invite: { date: string }; isPublished: boolean; ownerId: string | null },
     requesterId: string | null,
   ) {
-    if (site.isPublished) {
+    if (site.isPublished && !isInviteAccessExpired(site.invite.date)) {
       return;
     }
 
@@ -406,6 +482,16 @@ export class SitesService {
     payload: CreateInviteSitePayload,
     existingInvite?: PublishedInviteSite["invite"],
   ) {
+    if (!isIsoDate(payload.invite.date)) {
+      throw new BadRequestException({ error: "Укажите корректную дату события." });
+    }
+
+    if (isInviteAccessExpired(payload.invite.date)) {
+      throw new BadRequestException({
+        error: "Срок доступа для этой даты уже истёк.",
+      });
+    }
+
     this.assertStoredMediaUrls(payload, existingInvite);
     const payloadWithImages = await this.uploadInviteImagesIfNeeded(payload);
 
@@ -533,7 +619,7 @@ export class SitesService {
     }
   }
 
-  private async getOwnedSite(ownerId: string, siteId: string) {
+  async getOwnedSite(ownerId: string, siteId: string) {
     const site = await this.inviteSites.getInviteSite(siteId);
 
     if (!site) {

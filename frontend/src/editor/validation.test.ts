@@ -1,7 +1,28 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { defaultEditorInvite } from "./template-presets";
+import { defaultEditorInvite as storedSample, withFutureSampleDate } from "./template-presets";
 import { getEditorStepErrors } from "./validation";
+
+// The sample as a fresh editor gets it: dates moved past today.
+const defaultEditorInvite = withFutureSampleDate(storedSample);
+
+describe("withFutureSampleDate", () => {
+  it("moves a reached sample date forward by whole years, with the rsvp date", () => {
+    const moved = withFutureSampleDate(
+      { ...storedSample, date: "2026-05-05", rsvpDate: "2026-04-20" },
+      new Date("2026-11-28T12:00:00Z"),
+    );
+
+    assert.equal(moved.date, "2027-05-05");
+    assert.equal(moved.rsvpDate, "2027-04-20");
+  });
+
+  it("keeps a future date as it is", () => {
+    const invite = { ...storedSample, date: "2027-07-17" };
+
+    assert.equal(withFutureSampleDate(invite, new Date("2026-11-28T12:00:00Z")), invite);
+  });
+});
 
 describe("getEditorStepErrors", () => {
   it("has no errors for the default valid invite", () => {
@@ -11,6 +32,16 @@ describe("getEditorStepErrors", () => {
   it("flags a missing groom name", () => {
     const [basicErrors] = getEditorStepErrors({ ...defaultEditorInvite, groom: "  " });
     assert.ok(basicErrors.includes("Укажите имя жениха"));
+  });
+
+  it("flags a date whose access has already run out", () => {
+    const [basicErrors] = getEditorStepErrors({ ...defaultEditorInvite, date: "2020-09-14" });
+    assert.ok(basicErrors.includes("Дата уже прошла — укажите дату свадьбы"));
+  });
+
+  it("requires a real calendar date", () => {
+    const [basicErrors] = getEditorStepErrors({ ...defaultEditorInvite, date: "2027-02-30" });
+    assert.ok(basicErrors.includes("Укажите корректную дату события"));
   });
 
   it("flags a map link that isn't a Yandex Maps link", () => {

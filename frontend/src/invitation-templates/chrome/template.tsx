@@ -9,7 +9,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
-import { InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
+import { GuestLeadGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
 import {
   heroItem,
   heroSequence,
@@ -132,40 +132,45 @@ function StorySection({
   portraitImage,
 }: Readonly<Pick<ChromeTemplateProps, "invite" | "portraitImage">>) {
   return (
-    <motion.section
-      className={styles.story} data-invite-section="greeting portrait"
-      id="story"
-      initial="hidden"
-      variants={sectionReveal}
-      viewport={revealViewport}
-      whileInView="visible"
-    >
-      <div className={styles.storyCopy}>
-        <span className={styles.sectionTag}>01 · Наша история</span>
-        <h2>
-          Мы же
-          <br />
-          женимся!
-        </h2>
-        <p>{invite.lead}</p>
-        <div className={styles.storyNames}>
-          <span>{invite.bride}</span>
-          <i>&amp;</i>
-          <span>{invite.groom}</span>
+    <>
+      <motion.section
+        className={styles.story} data-invite-section="greeting portrait"
+        id="story"
+        initial="hidden"
+        variants={sectionReveal}
+        viewport={revealViewport}
+        whileInView="visible"
+      >
+        <div className={styles.storyCopy}>
+          <span className={styles.sectionTag}>01 · Наша история</span>
+          <h2>
+            Мы же
+            <br />
+            женимся!
+          </h2>
+          <p>
+            <GuestLeadGreeting />
+            {invite.lead}
+          </p>
+          <div className={styles.storyNames}>
+            <span>{invite.bride}</span>
+            <i>&amp;</i>
+            <span>{invite.groom}</span>
+          </div>
         </div>
-      </div>
-      <figure className={styles.storyPhoto}>
-        <Image
-          alt={`Портрет ${invite.bride} и ${invite.groom}`}
-          className={styles.photo}
-          fill
-          sizes="(max-width: 760px) 100vw, 50vw"
-          src={portraitImage}
-          unoptimized={isRuntimeImageSource(portraitImage)}
-        />
-        <figcaption>{formatNumericDate(invite.date)}</figcaption>
-      </figure>
-    </motion.section>
+        <figure className={styles.storyPhoto}>
+          <Image
+            alt={`Портрет ${invite.bride} и ${invite.groom}`}
+            className={styles.photo}
+            fill
+            sizes="(max-width: 760px) 100vw, 50vw"
+            src={portraitImage}
+            unoptimized={isRuntimeImageSource(portraitImage)}
+          />
+          <figcaption>{formatNumericDate(invite.date)}</figcaption>
+        </figure>
+      </motion.section>
+    </>
   );
 }
 
@@ -438,6 +443,7 @@ export default function ChromeTemplate({
         <StorySection invite={invite} portraitImage={portraitImage} />
         <ProgramSection invite={invite} />
         <VenueSection invite={invite} venueImage={venueImage} />
+        <InvitationGuestSeat />
         <DressCodeSection invite={invite} />
         <DetailsSection invite={invite} />
         <RsvpSection invite={invite} siteId={siteId} />

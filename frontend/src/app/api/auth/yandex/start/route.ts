@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
   const codeChallenge = base64Url(createHash("sha256").update(codeVerifier).digest());
   const returnToParam = request.nextUrl.searchParams.get("returnTo");
   const returnTo = isSafeReturnPath(returnToParam) && returnToParam ? returnToParam : "/";
-  const authorizeUrl = new URL("https://oauth.yandex.com/authorize");
+  const authorizeUrl = new URL("https://oauth.yandex.ru/authorize");
 
   authorizeUrl.searchParams.set("response_type", "code");
   authorizeUrl.searchParams.set("client_id", clientId);

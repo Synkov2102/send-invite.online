@@ -5,9 +5,11 @@ import { formatDate, formatInviteDate } from "@/lib/invite-date";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -98,7 +100,9 @@ export default function SolTemplate({
             data-reveal
             data-invite-section="greeting"
           >
-            <h2>Дорогие и любимые!</h2>
+            <h2>
+              <GuestGreeting suffix="!">Дорогие и любимые!</GuestGreeting>
+            </h2>
             <p>{invite.lead}</p>
             <div className={styles.arrow} aria-hidden />
           </section>
@@ -141,6 +145,7 @@ export default function SolTemplate({
               </a>
             ) : null}
           </section>
+          <InvitationGuestSeat />
           {invite.showSchedule ? (
             <section className={styles.sunny} data-reveal data-invite-section="schedule">
               <h2>Этот день</h2>

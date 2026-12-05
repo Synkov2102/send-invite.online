@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -192,7 +194,10 @@ export default function RibbonTemplate({
           <h2 data-reveal>
             <em>М</em>ы женимся!
           </h2>
-          <p data-reveal>{invite.lead}</p>
+          <p data-reveal>
+            <GuestLeadGreeting />
+            {invite.lead}
+          </p>
         </section>
         <section className={styles.when} data-reveal data-invite-section="when">
           <h2>наш день</h2>
@@ -267,6 +272,7 @@ export default function RibbonTemplate({
             </a>
           )}
         </section>
+        <InvitationGuestSeat />
         {invite.showDressCode && (
           <section
             className={styles.dress}

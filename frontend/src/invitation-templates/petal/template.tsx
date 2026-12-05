@@ -6,9 +6,11 @@ import { formatDate, formatInviteDate } from "@/lib/invite-date";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -127,9 +129,19 @@ export default function PetalTemplate({
         <section className={styles.greeting} data-reveal data-invite-section="greeting">
           <p className={styles.eyebrow}>Вместе — самое важное</p>
           <h2>
-            Дорогие
-            <br />
-            друзья!
+            <GuestGreeting
+              render={(salutation, name) => (
+                <>
+                  {salutation}
+                  <br />
+                  {name}!
+                </>
+              )}
+            >
+              Дорогие
+              <br />
+              друзья!
+            </GuestGreeting>
           </h2>
 
           <p>{invite.lead}</p>
@@ -179,6 +191,7 @@ export default function PetalTemplate({
             <Photo src={venueImage} alt={`Место проведения — ${invite.venue}`} />
           </figure>
         </section>
+        <InvitationGuestSeat />
 
         {invite.showSchedule ? (
           <section className={styles.program} data-reveal data-invite-section="schedule">

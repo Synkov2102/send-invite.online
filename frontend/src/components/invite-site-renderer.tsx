@@ -11,6 +11,8 @@ import type { InviteState } from "@/lib/invite-state";
 import { normalizeInviteState } from "@/lib/invite-state";
 import { getCalendarDays } from "@/lib/invite-date";
 import { alpineRenderer as AlpineRenderer, sharedTemplateRenderers } from "@/invitation-templates/registry";
+import { InviteGuestProvider } from "@/invitation-templates/components/guest-context";
+import type { PersonalInviteGuest } from "@/lib/invite-guest-types";
 import { createInviteVars, createRingColor, inviteImages, templateImagesByKind } from "@/lib/invite-theme";
 import baseStyles from "@/styles/invitation-base.module.css";
 import responsiveStyles from "@/styles/responsive-shells.module.css";
@@ -18,6 +20,9 @@ import responsiveStyles from "@/styles/responsive-shells.module.css";
 export type InviteSiteRendererProps = {
   asMain?: boolean;
   className?: string;
+  /** Personal-link guest; templates read it through `useInviteGuest`. */
+  guest?: PersonalInviteGuest;
+  guestToken?: string;
   invite: InviteState;
   palette: InviteSitePalette;
   siteId?: string;
@@ -27,6 +32,8 @@ export type InviteSiteRendererProps = {
 export function InviteSiteRenderer({
   asMain = true,
   className,
+  guest,
+  guestToken,
   invite,
   palette,
   siteId,
@@ -61,15 +68,17 @@ export function InviteSiteRenderer({
 
   return (
     <Wrapper className={rootClassName} style={inviteVars}>
-      {templateKind === "alpine" ? (
-        <AlpineRenderer
-          {...sharedProps}
-          coverType={template.coverType}
-          ringColor={ringColor}
-        />
-      ) : SharedRenderer ? (
-        <SharedRenderer {...sharedProps} />
-      ) : null}
+      <InviteGuestProvider guest={guest} palette={palette} token={guestToken}>
+        {templateKind === "alpine" ? (
+          <AlpineRenderer
+            {...sharedProps}
+            coverType={template.coverType}
+            ringColor={ringColor}
+          />
+        ) : SharedRenderer ? (
+          <SharedRenderer {...sharedProps} />
+        ) : null}
+      </InviteGuestProvider>
     </Wrapper>
   );
 }

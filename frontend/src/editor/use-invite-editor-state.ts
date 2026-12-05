@@ -25,6 +25,7 @@ import { themeFields } from "./constants";
 import {
   isLocalMusicSource,
   readEditorDraft,
+  readEditorDraftSiteId,
   readLocalMusic,
   saveEditorDraft,
   saveLocalMusic,
@@ -37,14 +38,25 @@ type UseInviteEditorStateArgs = {
   initialInvite?: InviteState;
   initialPalette?: InvitePalette;
   initialPaletteId?: string;
+  /** A paid site is edited from the server only, never from the browser draft. */
+  isPaid?: boolean;
   siteId?: string;
   template: InviteTemplate;
 };
+
+/**
+ * A new invitation keeps its draft in the browser. So does the unpaid site this
+ * browser saved for the guest list: opened by its link, it shows the newest edits.
+ */
+function usesBrowserDraft(siteId: string | undefined, isPaid: boolean) {
+  return !siteId || (!isPaid && readEditorDraftSiteId() === siteId);
+}
 
 export function useInviteEditorState({
   initialInvite,
   initialPalette,
   initialPaletteId,
+  isPaid = false,
   siteId,
   template,
 }: UseInviteEditorStateArgs) {
@@ -67,7 +79,10 @@ export function useInviteEditorState({
   const [hasLocalMusic, setHasLocalMusic] = useState(false);
   const [paletteMode, setPaletteMode] = useState<"custom" | "presets">("presets");
   const [photoError, setPhotoError] = useState<string | null>(null);
-  const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>(siteId ? "manual" : "saved");
+  // An unpaid site may be this browser's draft: its newer edits replace the server
+  // copy right after mount, so the form waits instead of flashing the old one.
+  const [isLoadingDraft, setIsLoadingDraft] = useState(Boolean(siteId) && !isPaid);
 
   const templateKind = getTemplateKind(template.id);
   const palettes = useMemo(() => getTemplatePalettes(template.id), [template.id]);
@@ -109,6 +124,18 @@ export function useInviteEditorState({
 
     if (field === "musicUrl") {
       setHasLocalMusic(typeof value === "string" && isLocalMusicSource(value));
+    }
+  }
+
+  /** The server took this state: leaving the editor needs no warning for it. */
+  function markSaved(snapshot: string) {
+    setLastSafeEditorSnapshot(snapshot);
+  }
+
+  /** Writes the browser draft at once: the editor is about to be left. */
+  function saveDraftNow() {
+    if (usesBrowserDraft(siteId, isPaid)) {
+      saveEditorDraft({ customPalette, hasLocalMusic, invite: effectiveInvite, version: 2 });
     }
   }
 
@@ -329,14 +356,12 @@ export function useInviteEditorState({
   }
 
   useEffect(() => {
-    if (siteId) {
-      return;
-    }
-
-    const draft = readEditorDraft();
+    const draft = usesBrowserDraft(siteId, isPaid) ? readEditorDraft() : null;
 
     if (!draft) {
-      return;
+      const timeout = window.setTimeout(() => setIsLoadingDraft(false), 0);
+
+      return () => window.clearTimeout(timeout);
     }
 
     const timeout = window.setTimeout(() => {
@@ -371,13 +396,14 @@ export function useInviteEditorState({
           invite: inviteFromDraft,
         }),
       );
+      setIsLoadingDraft(false);
     }, 0);
 
     return () => window.clearTimeout(timeout);
-  }, [initialPaletteId, siteId, template]);
+  }, [initialPaletteId, isPaid, siteId, template]);
 
   useEffect(() => {
-    if (siteId) {
+    if (!usesBrowserDraft(siteId, isPaid)) {
       return;
     }
 
@@ -400,7 +426,7 @@ export function useInviteEditorState({
       window.clearTimeout(savingTimeout);
       window.clearTimeout(timeout);
     };
-  }, [customPalette, currentEditorSnapshot, effectiveInvite, hasLocalMusic, siteId]);
+  }, [customPalette, currentEditorSnapshot, effectiveInvite, hasLocalMusic, isPaid, siteId]);
 
   useEffect(() => {
     if (!initialDraft?.hasLocalMusic || initialDraft.invite.musicUrl) {
@@ -435,8 +461,11 @@ export function useInviteEditorState({
     customPalette,
     customizeSelectedPalette,
     effectiveInvite,
+    editorSnapshot: currentEditorSnapshot,
     hasUnsavedChanges,
     invite,
+    isLoadingDraft,
+    markSaved,
     palette,
     paletteMode,
     palettes,
@@ -449,6 +478,7 @@ export function useInviteEditorState({
     resetImage,
     resolvedPaletteId,
     ringColor,
+    saveDraftNow,
     saveStatus,
     selectImageFile,
     selectMusicFile,

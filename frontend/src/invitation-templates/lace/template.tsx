@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "@/invitation-templates/registry";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -133,9 +135,19 @@ export default function LaceTemplate({
             <Monogram bride={invite.bride} groom={invite.groom} />
             <p className={styles.eyebrow}>Нашим любимым людям</p>
             <h2 className={styles.heading}>
-              Дорогие друзья
-              <br />
-              <em>и родные!</em>
+              <GuestGreeting
+                render={(salutation, name) => (
+                  <>
+                    {salutation}
+                    <br />
+                    <em>{name}!</em>
+                  </>
+                )}
+              >
+                Дорогие друзья
+                <br />
+                <em>и родные!</em>
+              </GuestGreeting>
             </h2>
             <p className={styles.bodyCopy}>{invite.lead}</p>
             <Ornament />
@@ -233,6 +245,7 @@ export default function LaceTemplate({
             </div>
           </div>
         </section>
+        <InvitationGuestSeat />
 
         {invite.showSchedule || invite.showDressCode ? (
           <div className={styles.capsule} data-reveal>

@@ -30,8 +30,39 @@ jobs:
           HUSKY: 0
         run: npm ci
 
+      # tsc in the lint step reads @invite/shared types from its dist.
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
       - name: Run linter
         run: npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
+      - name: Run backend tests
+        run: npm run test:backend
+
+      - name: Run frontend unit tests
+        run: npm run test:frontend
 
   build:
     runs-on: ubuntu-latest
@@ -62,7 +93,36 @@ jobs:
           fi
           echo "Build successful"
 
+  template-tests:
+    # Playwright 1.60 installs Chromium's system packages only for Ubuntu up to 24.04.
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build application
+        run: npm run build
+
+      - name: Test invitation templates
+        run: npm run test:templates
+
   docker-build:
+    needs: [lint, test, build, template-tests]
     runs-on: ubuntu-latest
 
     steps:

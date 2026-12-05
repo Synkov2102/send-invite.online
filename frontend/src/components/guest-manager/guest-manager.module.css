@@ -1,0 +1,999 @@
+/* Список гостей с личными ссылками. Палитра — продуктовые токены кабинета. */
+
+.manager {
+  display: grid;
+  gap: 18px;
+}
+
+/* Desktop: the list on the left, link, adding and seating in a column beside it. */
+.content {
+  display: grid;
+  grid-template-areas:
+    "summary"
+    "aside"
+    "main";
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .content {
+    grid-template-areas:
+      "summary summary"
+      "main aside";
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    gap: 18px 22px;
+  }
+
+  .aside {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.main {
+  display: grid;
+  grid-area: main;
+  gap: 12px;
+  min-width: 0;
+}
+
+.aside {
+  display: grid;
+  grid-area: aside;
+  gap: 12px;
+}
+
+.content[hidden] {
+  display: none;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: var(--product-soft, #f6f1f3);
+  color: var(--product-ink, #231e22);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.notice a {
+  color: var(--product-ink, #231e22);
+  font-weight: 650;
+}
+
+.notice svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--product-accent, #ff4f72);
+}
+
+/* One strip of figures, each with its progress bar. */
+.summary {
+  display: grid;
+  grid-area: summary;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  background: var(--product-paper, #fffdfa);
+}
+
+.summary > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px 18px;
+}
+
+.summary > div + div {
+  border-left: 1px solid var(--product-line, #e7e0e4);
+}
+
+.summary span {
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.summary strong {
+  font-size: 1.6rem;
+  font-weight: 720;
+  line-height: 1.1;
+}
+
+.summary small {
+  color: var(--product-muted, #756c72);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.summary .progress {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--product-soft, #f6f1f3);
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--product-accent, #ff4f72);
+}
+
+.empty,
+.list,
+.import,
+.sharedLink {
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  background: var(--product-paper, #fffdfa);
+}
+
+/* Adding guests folds away once the list has people: the list is the work. */
+.import {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.import:not([open]) {
+  gap: 0;
+}
+
+.importHead,
+.sharedHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.importHead {
+  cursor: pointer;
+  list-style: none;
+}
+
+.importHead::-webkit-details-marker {
+  display: none;
+}
+
+.importHead > svg:first-child,
+.sharedHead > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--product-accent, #ff4f72);
+}
+
+.importHead > span,
+.sharedHead > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.importHead strong,
+.sharedHead strong {
+  font-size: 0.95rem;
+  font-weight: 720;
+}
+
+.importHead small,
+.sharedHead small {
+  color: var(--product-muted, #756c72);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--product-muted, #756c72);
+  transition: transform 140ms ease;
+}
+
+.import[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.importHint,
+.empty p {
+  margin: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.sharedLink {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.content .sharedLink button {
+  justify-content: center;
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 720;
+}
+
+.textarea,
+.editForm input,
+.editForm select {
+  width: 100%;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--product-ink, #231e22);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.textarea:focus,
+.editForm input:focus,
+.editForm select:focus {
+  border-color: var(--product-accent, #ff4f72);
+  outline: 2px solid var(--product-accent-soft, #ffe6eb);
+}
+
+.importFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--product-muted, #756c72);
+  font-size: 0.8rem;
+}
+
+.content button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 8px;
+  padding: 7px 11px;
+  background: #fff;
+  color: var(--product-ink, #231e22);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.content button:hover:not(:disabled) {
+  border-color: var(--product-ink, #231e22);
+}
+
+.content button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.content .primary {
+  border-color: var(--product-ink, #231e22);
+  padding: 9px 16px;
+  background: var(--product-ink, #231e22);
+  color: #fff;
+}
+
+.content .danger:hover:not(:disabled) {
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 0.82rem;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.empty svg {
+  color: var(--product-accent, #ff4f72);
+}
+
+/* One card per group, guests divided by hairlines like a table. */
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: visible;
+}
+
+.group {
+  display: grid;
+  gap: 8px;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.groupTitle span {
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: var(--product-soft, #f6f1f3);
+  letter-spacing: 0;
+}
+
+/* A guest in one line: initials, who and where they sit, status, actions. */
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  transition: background-color 120ms ease;
+}
+
+.row + .row {
+  border-top: 1px solid var(--product-line, #e7e0e4);
+}
+
+.row:hover {
+  background: #fff;
+}
+
+.row:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.row:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.row:only-child {
+  border-radius: 12px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--product-accent-soft, #ffe6eb);
+  color: #a52f4d;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.row > form,
+.row > .error {
+  grid-column: 1 / -1;
+}
+
+/* The edit form replaces the whole row: no initials column for it. */
+.row:has(> form) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.who {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.who strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.who strong small {
+  color: var(--product-muted, #756c72);
+  font-weight: 500;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.meta:empty {
+  display: none;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--product-soft, #f6f1f3);
+  color: var(--product-muted, #756c72);
+  font-size: 0.74rem;
+}
+
+.meta .attending {
+  background: #e8f3ec;
+  color: #2f7048;
+}
+
+.meta .table {
+  box-shadow: inset 0 0 0 1px var(--product-line, #e7e0e4);
+  background: transparent;
+  color: var(--product-ink, #231e22);
+  font-weight: 600;
+}
+
+.meta .table svg {
+  color: var(--product-accent, #ff4f72);
+}
+
+.meta em {
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.answers {
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 14px;
+}
+
+/* Statuses read as labels, not buttons: a coloured dot and text. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.isAnswered {
+  color: #2f7048;
+}
+
+.isDeclined {
+  color: #6f6771;
+}
+
+.isWaiting {
+  color: #a52f4d;
+}
+
+.content .iconButton {
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .statuses,
+  .rowActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* One height for the whole row of actions: the dark «Скопировать» included. */
+.content .rowActions > button,
+.content .rowActions > .more > button {
+  height: 34px;
+}
+
+.content .rowActions > .primary {
+  padding: 0 14px;
+}
+
+.editForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px;
+}
+
+.editForm label {
+  display: grid;
+  gap: 5px;
+}
+
+.editForm label span {
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.editForm .full,
+.editActions,
+.editForm .error {
+  grid-column: 1 / -1;
+}
+
+/* One row per person: the name and a cross to remove them. */
+.people {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.people legend {
+  margin-bottom: 5px;
+  padding: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+.person button,
+.addPerson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--product-ink, #231e22);
+  font: inherit;
+  cursor: pointer;
+}
+
+.person button {
+  width: 40px;
+}
+
+.person button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.addPerson {
+  justify-self: start;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 720px) {
+  .summary {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary > div + div {
+    border-left: 0;
+  }
+
+  .summary > div:nth-child(even) {
+    border-left: 1px solid var(--product-line, #e7e0e4);
+  }
+
+  .summary > div:nth-child(n + 3) {
+    border-top: 1px solid var(--product-line, #e7e0e4);
+  }
+
+  .editForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Вход в редактор рассадки */
+
+.seatingCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--product-paper, #fffdfa);
+  color: var(--product-ink, #231e22);
+  text-decoration: none;
+  transition: border-color 140ms ease;
+}
+
+.seatingCard:hover {
+  border-color: var(--product-ink, #231e22);
+}
+
+.seatingCard > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--product-accent, #ff4f72);
+}
+
+.seatingCard > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.seatingCard strong {
+  font-size: 0.95rem;
+}
+
+.seatingCard small {
+  color: var(--product-muted, #756c72);
+  font-size: 0.78rem;
+}
+
+/* Отправлено / не отправлено — рядом со статусом ответа */
+.isSent {
+  color: #46506b;
+}
+
+.isNotSent {
+  color: var(--product-muted, #756c72);
+}
+
+.isNotSent::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* Редкие действия — в меню «⋯», чтобы не спорили с «Скопировать приглашение» */
+.more {
+  position: relative;
+}
+
+.moreMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  display: grid;
+  min-width: 230px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(35, 30, 34, 0.14);
+}
+
+.content .moreMenu button {
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.content .moreMenu button:hover:not(:disabled) {
+  background: var(--product-soft, #f6f1f3);
+}
+
+/* Поиск и фильтры над длинным списком */
+.listSection {
+  display: grid;
+  gap: 12px;
+}
+
+.listTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--product-muted, #756c72);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--product-ink, #282126);
+  font: inherit;
+}
+
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border: 1px solid var(--product-line, #e7e0e4);
+  border-radius: 12px;
+  padding: 3px;
+  background: #fff;
+}
+
+.content .filters button {
+  min-height: 34px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--product-muted, #756c72);
+}
+
+.content .filters button:hover:not(:disabled) {
+  border-color: transparent;
+  color: var(--product-ink, #282126);
+}
+
+.filters b {
+  min-width: 18px;
+  border-radius: 999px;
+  padding: 1px 6px;
+  background: var(--product-soft, #f6f1f3);
+  color: var(--product-muted, #756c72);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.content .filters button[aria-pressed="true"] {
+  background: var(--product-ink, #282126);
+  color: #fff;
+}
+
+.filters button[aria-pressed="true"] b {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+/* Phones: the filters fill the width in equal parts instead of wrapping. */
+@media (max-width: 720px) {
+  .filters {
+    display: grid;
+    flex: 1 1 100%;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+
+  .content .filters button {
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 2px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+}
+
+.nothingFound {
+  margin: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.9rem;
+}
+
+/* Phones and tablets: finger-sized targets, 16 px text so iPhone does not zoom in. */
+@media (pointer: coarse) {
+  .textarea,
+  .editForm input,
+  .editForm select,
+  .search input {
+    font-size: 16px;
+  }
+
+  .content .rowActions > button,
+  .content .rowActions > .more > button,
+  .content .filters button {
+    height: 40px;
+  }
+
+  .content .iconButton {
+    width: 40px;
+  }
+
+  .content .moreMenu button {
+    min-height: 44px;
+  }
+}
+
+.moreMenu button {
+  white-space: nowrap;
+}
+
+/* Narrow screens with a filled list: the list first, the side cards after it
+   («Добавить» in the toolbar jumps down to the form). */
+@media (max-width: 1023px) {
+  .content.hasGuests {
+    grid-template-areas:
+      "summary"
+      "main"
+      "aside";
+  }
+}
+
+.blockReason {
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.summaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--product-ink, #231e22);
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.summaryLink:hover {
+  text-decoration: underline;
+}
+
+/* Actions on the whole list: add, copy every unsent invitation, export. */
+.bulkBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bulkNote {
+  margin: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.8rem;
+}
+
+/* Desktop keeps the form in the side column; the jump is for phones. */
+@media (min-width: 1024px) {
+  .quickAdd {
+    display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .content .bulkBar button {
+    min-height: 40px;
+  }
+}
+
+.sharedNote {
+  color: var(--product-muted, #756c72);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.sharedNote a {
+  color: var(--product-ink, #231e22);
+  font-weight: 650;
+}
+
+/* «Отмечено как отправленное» after a copy: under the row, for a few seconds. */
+.rowHint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--product-muted, #756c72);
+  font-size: 0.76rem;
+}
+
+.menuText {
+  display: grid;
+  gap: 1px;
+  white-space: normal;
+}
+
+.menuText small {
+  color: var(--product-muted, #756c72);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.messagePreview {
+  display: grid;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--product-soft, #f6f1f3);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.messagePreview span {
+  color: #3b5bdb;
+  font-size: 0.76rem;
+}
+
+.moreMenu {
+  max-width: min(300px, calc(100vw - 32px));
+}
+
+/* A link among the menu buttons, looking like them. */
+.moreMenu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: var(--product-ink, #231e22);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.moreMenu a:hover {
+  background: var(--product-soft, #f6f1f3);
+}
+
+@media (pointer: coarse) {
+  .moreMenu a {
+    min-height: 44px;
+  }
+}

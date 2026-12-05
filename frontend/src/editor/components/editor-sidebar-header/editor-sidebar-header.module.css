@@ -128,6 +128,24 @@
   font-weight: 700;
 }
 
+/* An unpaid draft opened away from its browser: saved on request, not by itself. */
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 11px;
+  background: var(--product-accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.saveButton:hover {
+  background: var(--product-accent-hover, #e8435f);
+}
+
 .saveError {
   color: #a3453b;
 }

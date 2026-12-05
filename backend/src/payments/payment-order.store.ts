@@ -104,6 +104,8 @@ export class PaymentOrderStore {
       ...order,
       discountAmount: order.discountAmount ?? "0.00",
       originalAmount: order.originalAmount ?? order.amount,
+      paidAt: order.paidAt ?? null,
+      paymentMethod: order.paymentMethod ?? null,
       promoCode: order.promoCode ?? null,
       promoCodeId: order.promoCodeId ?? null,
       promoRedeemedAt: order.promoRedeemedAt ?? null,
@@ -158,6 +160,19 @@ export class PaymentOrderStore {
       orders.findOne({ id, ownerId }),
     );
     return order ? this.normalizeOrder(order) : null;
+  }
+
+  /** Of these sites, the ones with a payment still on its way (SBP can take minutes). */
+  async listSitesWithPendingOrders(siteIds: string[]) {
+    if (siteIds.length === 0) {
+      return new Set<string>();
+    }
+
+    await this.ensureIndexes();
+    const orders = await this.getOrdersCollection();
+    const ids = await orders.distinct("siteId", { siteId: { $in: siteIds }, status: "pending" });
+
+    return new Set(ids.map(String));
   }
 
   async getLatestPendingOrderForSite(siteId: string) {
@@ -304,6 +319,27 @@ export class PaymentOrderStore {
       },
       { returnDocument: "after" },
     );
+    return updated ? this.normalizeOrder(updated) : null;
+  }
+
+  async rollbackUnconfirmedFreeOrder(id: string) {
+    await this.ensureIndexes();
+    const orders = await this.getOrdersCollection();
+    const updated = await orders.findOneAndUpdate(
+      { id, paymentMethod: "promo_free", promoRedeemedAt: null, status: "paid" },
+      {
+        $set: {
+          status: "pending",
+          updatedAt: new Date().toISOString(),
+        },
+        $unset: {
+          paidAt: "",
+          paymentMethod: "",
+        },
+      },
+      { returnDocument: "after" },
+    );
+
     return updated ? this.normalizeOrder(updated) : null;
   }
 

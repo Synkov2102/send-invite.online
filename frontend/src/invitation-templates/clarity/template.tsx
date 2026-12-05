@@ -7,9 +7,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -96,7 +98,10 @@ function HeroSection({
         </time>
       </div>
       <div className={styles.heroFooter}>
-        <p>{invite.lead}</p>
+        <p>
+          <GuestLeadGreeting />
+          {invite.lead}
+        </p>
         <span>wedding day</span>
       </div>
     </section>
@@ -111,43 +116,46 @@ function DateSection({
   const mapUrl = getYandexMapsUrl(invite.mapUrl);
 
   return (
-    <section className={styles.dateSection} data-invite-section="date location">
-      <div className={styles.dateLockup}>
-        <time dateTime={invite.date}>
-          <span>{date.day}</span>
-          <span>{date.month}</span>
-        </time>
-        <span>{date.year}</span>
-      </div>
-      <p className={styles.dateNote}>
-        Надеемся, что этот день станет для вас таким же памятным, как и для нас.
-      </p>
-      <div className={styles.locationCopy}>
-        <span>площадка</span>
-        <h2>«{invite.venue}»</h2>
-        <p>
-          {invite.address}, {invite.city}
+    <>
+      <section className={styles.dateSection} data-invite-section="date location">
+        <div className={styles.dateLockup}>
+          <time dateTime={invite.date}>
+            <span>{date.day}</span>
+            <span>{date.month}</span>
+          </time>
+          <span>{date.year}</span>
+        </div>
+        <p className={styles.dateNote}>
+          Надеемся, что этот день станет для вас таким же памятным, как и для нас.
         </p>
-      </div>
-      <div className={styles.venuePhoto}>
-        <Image
-          alt={`Площадка ${invite.venue}`}
-          className={styles.photo}
-          fill
-          sizes="(max-width: 760px) 100vw, 52vw"
-          src={venueImage}
-          unoptimized={isRuntimeImageSource(venueImage)}
-        />
-      </div>
-      <div className={styles.locationLinks}>
-        <span>{invite.time}</span>
-        {mapUrl ? (
-          <a href={mapUrl} rel="noreferrer" target="_blank">
-            посмотреть карту
-          </a>
-        ) : null}
-      </div>
-    </section>
+        <div className={styles.locationCopy}>
+          <span>площадка</span>
+          <h2>«{invite.venue}»</h2>
+          <p>
+            {invite.address}, {invite.city}
+          </p>
+        </div>
+        <div className={styles.venuePhoto}>
+          <Image
+            alt={`Площадка ${invite.venue}`}
+            className={styles.photo}
+            fill
+            sizes="(max-width: 760px) 100vw, 52vw"
+            src={venueImage}
+            unoptimized={isRuntimeImageSource(venueImage)}
+          />
+        </div>
+        <div className={styles.locationLinks}>
+          <span>{invite.time}</span>
+          {mapUrl ? (
+            <a href={mapUrl} rel="noreferrer" target="_blank">
+              посмотреть карту
+            </a>
+          ) : null}
+        </div>
+      </section>
+      <InvitationGuestSeat />
+    </>
   );
 }
 

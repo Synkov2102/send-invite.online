@@ -1,0 +1,24 @@
+/* A thin bar over the guest's page: whose view this is and the way back. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 16px;
+  background: var(--product-ink, #231e22);
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}

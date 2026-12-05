@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -146,25 +148,39 @@ function Greeting({
   const images = [coverImage, portraitImage, venueImage];
 
   return (
-    <section className={styles.greeting} data-invite-section="greeting" id="greeting">
-      <p className={styles.script} aria-hidden>for love forever</p>
-      <h2>Дорогие родные<br />и близкие</h2>
-      <div className={styles.collage}>
-        {images.map((src, index) => (
-          <figure key={`${src}-${index}`}>
-            <Image
-              alt=""
-              className={styles.userPhoto}
-              fill
-              sizes="(max-width: 760px) 34vw, 230px"
-              src={src}
-              unoptimized={isRuntimeImageSource(src)}
-            />
-          </figure>
-        ))}
-      </div>
-      <p className={styles.lead}>{invite.lead}</p>
-    </section>
+    <>
+      <section className={styles.greeting} data-invite-section="greeting" id="greeting">
+        <p className={styles.script} aria-hidden>for love forever</p>
+        <h2>
+          <GuestGreeting
+            render={(salutation, name) => (
+              <>
+                {salutation}
+                <br />
+                {name}
+              </>
+            )}
+          >
+            Дорогие родные<br />и близкие
+          </GuestGreeting>
+        </h2>
+        <div className={styles.collage}>
+          {images.map((src, index) => (
+            <figure key={`${src}-${index}`}>
+              <Image
+                alt=""
+                className={styles.userPhoto}
+                fill
+                sizes="(max-width: 760px) 34vw, 230px"
+                src={src}
+                unoptimized={isRuntimeImageSource(src)}
+              />
+            </figure>
+          ))}
+        </div>
+        <p className={styles.lead}>{invite.lead}</p>
+      </section>
+    </>
   );
 }
 
@@ -178,69 +194,72 @@ function DateAndPlace({
   const weeks = getMonthCalendar(invite.date);
 
   return (
-    <section className={styles.datePlace} data-invite-section="date location">
-      <header className={styles.dateHeading}>
-        <p>тот самый день</p>
-        <h2>Дата свадьбы</h2>
-      </header>
-      <div className={styles.dateStationery}>
-        <div className={styles.dateCard}>
-          <p className={styles.dateWeekday}>{formatInviteDate(invite.date, { weekday: "long" })}</p>
-          <time className={styles.dateDisplay} dateTime={invite.date}>
-            <strong>{date.getDate()}</strong>
-            <span>{month}</span>
-            <small>{date.getFullYear()}</small>
-          </time>
-          <table className={styles.monthCalendar} aria-label={`Календарь: ${formatInviteDate(invite.date, { month: "long", year: "numeric" })}`}>
-            <thead>
-              <tr>
-                {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((label) => <th key={label} scope="col">{label}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {weeks.map((week, index) => (
-                <tr key={index}>
-                  {week.map((day, weekday) => (
-                    <td key={weekday}>
-                      {day !== null ? (
-                        <span
-                          aria-label={day === date.getDate() ? `${day} — день свадьбы` : undefined}
-                          className={day === date.getDate() ? styles.selectedDay : undefined}
-                        >{day}</span>
-                      ) : null}
-                    </td>
-                  ))}
+    <>
+      <section className={styles.datePlace} data-invite-section="date location">
+        <header className={styles.dateHeading}>
+          <p>тот самый день</p>
+          <h2>Дата свадьбы</h2>
+        </header>
+        <div className={styles.dateStationery}>
+          <div className={styles.dateCard}>
+            <p className={styles.dateWeekday}>{formatInviteDate(invite.date, { weekday: "long" })}</p>
+            <time className={styles.dateDisplay} dateTime={invite.date}>
+              <strong>{date.getDate()}</strong>
+              <span>{month}</span>
+              <small>{date.getFullYear()}</small>
+            </time>
+            <table className={styles.monthCalendar} aria-label={`Календарь: ${formatInviteDate(invite.date, { month: "long", year: "numeric" })}`}>
+              <thead>
+                <tr>
+                  {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((label) => <th key={label} scope="col">{label}</th>)}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className={styles.dateNote}>Начало в <time>{invite.time}</time></p>
+              </thead>
+              <tbody>
+                {weeks.map((week, index) => (
+                  <tr key={index}>
+                    {week.map((day, weekday) => (
+                      <td key={weekday}>
+                        {day !== null ? (
+                          <span
+                            aria-label={day === date.getDate() ? `${day} — день свадьбы` : undefined}
+                            className={day === date.getDate() ? styles.selectedDay : undefined}
+                          >{day}</span>
+                        ) : null}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className={styles.dateNote}>Начало в <time>{invite.time}</time></p>
+          </div>
+          <span className={styles.dateSeal} aria-hidden>
+            <Image alt="" fill sizes="(max-width: 640px) 22vw, 140px" src="/images/velvet-ticket/rose-seal.webp" />
+          </span>
         </div>
-        <span className={styles.dateSeal} aria-hidden>
-          <Image alt="" fill sizes="(max-width: 640px) 22vw, 140px" src="/images/velvet-ticket/rose-seal.webp" />
-        </span>
-      </div>
-      <figure className={styles.venuePhoto}>
-        <Image
-          alt={`Место проведения — ${invite.venue}`}
-          className={styles.userPhoto}
-          fill
-          sizes="(max-width: 760px) 82vw, 560px"
-          src={venueImage}
-          unoptimized={isRuntimeImageSource(venueImage)}
-        />
-      </figure>
-      <div className={styles.placeCopy}>
-        <p>Место встречи</p>
-        <h2>{invite.venue}</h2>
-        <address>{invite.city}, {invite.address}</address>
-        {mapUrl ? (
-          <a href={mapUrl} rel="noreferrer" target="_blank">
-            <MapPin aria-hidden size={14} /> открыть карту
-          </a>
-        ) : null}
-      </div>
-    </section>
+        <figure className={styles.venuePhoto}>
+          <Image
+            alt={`Место проведения — ${invite.venue}`}
+            className={styles.userPhoto}
+            fill
+            sizes="(max-width: 760px) 82vw, 560px"
+            src={venueImage}
+            unoptimized={isRuntimeImageSource(venueImage)}
+          />
+        </figure>
+        <div className={styles.placeCopy}>
+          <p>Место встречи</p>
+          <h2>{invite.venue}</h2>
+          <address>{invite.city}, {invite.address}</address>
+          {mapUrl ? (
+            <a href={mapUrl} rel="noreferrer" target="_blank">
+              <MapPin aria-hidden size={14} /> открыть карту
+            </a>
+          ) : null}
+        </div>
+      </section>
+      <InvitationGuestSeat />
+    </>
   );
 }
 

@@ -441,6 +441,18 @@ export class PaymentsService implements OnModuleInit, OnModuleDestroy {
       }
     }
 
+    // Черновик могли удалить в кабинете, пока шёл этот checkout: заказ на
+    // несуществующий сайт оплатился бы впустую — отменяем его до формы оплаты.
+    if (!(await this.sites.siteExists(site.id))) {
+      const cancelled = await this.orders.cancelOrderIfPending(order.id);
+
+      if (cancelled) {
+        await this.promoService.releaseReservations([cancelled]);
+      }
+
+      throw new NotFoundException({ error: "Приглашение удалено. Обновите страницу." });
+    }
+
     if (Number(order.amount) <= 0) {
       await this.completeFreeOrder(order);
       const paidOrder = (await this.orders.getOrderById(order.id)) ?? {
@@ -708,6 +720,12 @@ export class PaymentsService implements OnModuleInit, OnModuleDestroy {
     const confirmed = await this.promoService.confirmReservationForPaidOrder(paidOrder);
 
     if (!confirmed.ok && options.requirePromoConfirmation) {
+      const rolledBack = await this.orders.rollbackUnconfirmedFreeOrder(paidOrder.id);
+
+      if (!rolledBack) {
+        this.logger.error(`Failed to roll back unconfirmed free order ${paidOrder.id}`);
+      }
+
       return null;
     }
 

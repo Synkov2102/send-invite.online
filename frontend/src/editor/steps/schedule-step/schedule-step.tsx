@@ -166,8 +166,9 @@ export function ScheduleStep({ isActive }: StepPanelProps) {
                       className={styles.dressCodePicker}
                       onChange={(value) => updateDressCodeColor(index, value)}
                       value={color}
-                    />
-                    <code>{color}</code>
+                    >
+                      <code>{color}</code>
+                    </ColorPicker>
                     <Button
                       aria-label={`Удалить цвет ${index + 1}`}
                       className={styles.dressCodeRemove}

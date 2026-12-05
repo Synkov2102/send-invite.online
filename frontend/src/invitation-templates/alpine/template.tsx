@@ -13,9 +13,11 @@ import type { InviteVars } from "@/lib/invite-theme";
 import { getCalendarDays } from "@/lib/invite-date";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   InvitationSectionEyebrow,
@@ -142,7 +144,9 @@ export default function AlpineTemplate({
         whileInView="visible"
       >
         <InvitationSectionEyebrow>Приглашение</InvitationSectionEyebrow>
-        <p className={styles.small}>Дорогие гости</p>
+        <p className={styles.small}>
+          <GuestGreeting>Дорогие гости</GuestGreeting>
+        </p>
         <p className={styles.lead}>
           {invite.lead}
         </p>
@@ -265,6 +269,7 @@ export default function AlpineTemplate({
           ) : null}
         </motion.div>
       </motion.section>
+      <InvitationGuestSeat />
 
       {invite.showDressCode ? (
         <motion.section

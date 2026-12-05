@@ -21,4 +21,5 @@ export type InvitationBuilderProps = {
   template: InviteTemplate;
 };
 
-export type SaveStatus = "error" | "saved" | "saving";
+/** "manual": a saved site changes only on «Сохранить изменения»; drafts save themselves. */
+export type SaveStatus = "error" | "manual" | "saved" | "saving";

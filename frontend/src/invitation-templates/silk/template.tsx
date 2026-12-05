@@ -7,9 +7,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
 } from "@/invitation-templates/components";
@@ -134,10 +136,14 @@ function HeroSection({
 
 function GreetingSection({ invite }: Readonly<{ invite: InviteState }>) {
   return (
-    <section className={styles.section} data-invite-section="greeting">
-      <h2>Дорогие гости!</h2>
-      <p>{invite.lead}</p>
-    </section>
+    <>
+      <section className={styles.section} data-invite-section="greeting">
+        <h2>
+          <GuestGreeting suffix="!">Дорогие гости!</GuestGreeting>
+        </h2>
+        <p>{invite.lead}</p>
+      </section>
+    </>
   );
 }
 
@@ -377,6 +383,7 @@ export default function SilkTemplate({
           <GreetingSection invite={invite} />
           <CalendarSection calendarDays={calendarDays} invite={invite} />
           <LocationSection invite={invite} />
+          <InvitationGuestSeat />
           <GalleryStrip
             coverImage={coverImage}
             portraitImage={portraitImage}

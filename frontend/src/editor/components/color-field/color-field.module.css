@@ -1,6 +1,6 @@
 .root {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   min-height: 54px;
@@ -10,6 +10,7 @@
 
 .copy {
   display: grid;
+  min-width: 0;
   gap: 2px;
 }
 
@@ -38,21 +39,20 @@
 
 @media (max-width: 899px) {
   .root {
-    grid-template-columns: 48px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: 8px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     min-height: auto;
     padding: 10px 0;
   }
 
   .picker {
     --color-picker-trigger-size: 48px;
-    grid-row: 1 / 3;
   }
 
+  /* Lined up under the caption, past the 48px circle and its gap. */
   .hex {
-    grid-column: 2;
-    width: 100%;
+    width: calc(100% - 58px);
+    margin-left: 58px;
     min-height: 44px;
     font-size: 0.72rem;
   }

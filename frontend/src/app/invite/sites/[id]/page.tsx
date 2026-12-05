@@ -1,33 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PublishedInviteSiteView from "@/components/published-invite-site";
-import { getInviteSocialImagePath } from "@/lib/invite-social-image";
 import { getPublishedInviteSite } from "@/lib/backend-api";
+import { createInviteSiteMetadata } from "@/lib/invite-metadata";
 import { getInviteTemplate } from "@/lib/invite-templates";
-import { formatDate } from "@/lib/invite-date";
-import {
-  createPageMetadata,
-  privateRobots,
-} from "@/lib/seo";
+import { createPageMetadata, privateRobots } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 type InviteSitePageProps = {
   params: Promise<{ id: string }>;
 };
-
-function buildInviteDescription(invite: {
-  groom: string;
-  bride: string;
-  date: string;
-  venue: string;
-  city: string;
-}) {
-  const dateLabel = formatDate(invite.date);
-  const venueLabel = [invite.venue, invite.city].filter(Boolean).join(", ");
-
-  return `Свадебное приглашение ${invite.groom} и ${invite.bride}. ${dateLabel}${venueLabel ? ` · ${venueLabel}` : ""}.`;
-}
 
 export async function generateMetadata({ params }: InviteSitePageProps): Promise<Metadata> {
   const { id } = await params;
@@ -42,17 +25,7 @@ export async function generateMetadata({ params }: InviteSitePageProps): Promise
     });
   }
 
-  const title = `${site.invite.groom} & ${site.invite.bride}`;
-  const description = buildInviteDescription(site.invite);
-
-  return createPageMetadata({
-    title,
-    description,
-    path: `/invite/sites/${id}`,
-    images: [getInviteSocialImagePath(site)],
-    robots: privateRobots,
-    type: "article",
-  });
+  return createInviteSiteMetadata(site);
 }
 
 export default async function InviteSitePage({ params }: InviteSitePageProps) {

@@ -6,6 +6,7 @@ export { EditorSidebarHeader, EditorStepNav } from "./editor-sidebar-header";
 export { EditorStepActions } from "./editor-step-actions";
 export { FieldGroup } from "./field-group";
 export { FullscreenPreview } from "./fullscreen-preview";
+export { GuestPreviewField } from "./guest-preview-field";
 export { MobilePreviewFrame } from "./mobile-preview-frame";
 export { MusicLibrary } from "./music-library";
 export { PaymentSummary } from "./payment-summary";

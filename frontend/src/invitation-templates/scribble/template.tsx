@@ -8,9 +8,11 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -158,7 +160,10 @@ export default function ScribbleTemplate({
           </div>
           <p className={styles.heroBanner}>Мы женимся!</p>
           <DoodleTitle>Узнали?</DoodleTitle>
-          <p className={styles.lead}>{invite.lead}</p>
+          <p className={styles.lead}>
+            <GuestLeadGreeting />
+            {invite.lead}
+          </p>
         </section>
 
         <section className={styles.story} data-reveal data-invite-section="portrait">
@@ -220,6 +225,7 @@ export default function ScribbleTemplate({
             </a>
           ) : null}
         </section>
+        <InvitationGuestSeat />
 
         {invite.showSchedule ? (
           <section className={styles.program} data-reveal data-invite-section="schedule">

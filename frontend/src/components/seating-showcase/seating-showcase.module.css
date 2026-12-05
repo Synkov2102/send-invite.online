@@ -1,0 +1,274 @@
+/* A dark band so the one unique feature stands apart from the light page. */
+.showcase {
+  display: grid;
+  grid-template-areas:
+    "intro phones"
+    "details phones";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  column-gap: 48px;
+  border-radius: 28px;
+  padding: 56px 56px 56px 60px;
+  background:
+    radial-gradient(circle at 85% 30%, rgba(255, 79, 114, 0.28), transparent 22rem),
+    var(--product-ink);
+  color: #fff;
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-flex;
+  margin: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: var(--product-accent);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro {
+  grid-area: intro;
+  align-self: end;
+}
+
+.details {
+  grid-area: details;
+  align-self: start;
+}
+
+.intro h2 {
+  margin: 18px 0 0;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.intro h2 em {
+  color: #ff9db1;
+  font-style: normal;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.points {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.pointIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ff9db1;
+}
+
+.points strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.94rem;
+}
+
+.points li > span:last-child {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 30px;
+  border-radius: 999px;
+  padding: 13px 22px;
+  background: #fff;
+  color: var(--product-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #ffe6eb;
+}
+
+.note {
+  display: inline-flex;
+  margin: 14px 0 0;
+  border-radius: 12px;
+  padding: 7px 12px;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.phones {
+  grid-area: phones;
+  align-self: center;
+  position: relative;
+  min-height: 560px;
+}
+
+.phone {
+  position: absolute;
+  margin: 0;
+  border: 8px solid #141114;
+  border-radius: 34px;
+  background: #141114;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 26px;
+}
+
+.phone figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: rgba(20, 17, 20, 0.82);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 650;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Left to right, the guest's path: the invitation, their table, the whole hall. */
+.side {
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 220px;
+  transform: rotate(-4deg);
+}
+
+.front {
+  top: 56px;
+  left: 37%;
+  z-index: 2;
+  width: 260px;
+}
+
+.back {
+  top: 8px;
+  right: 0;
+  width: 210px;
+  opacity: 0.92;
+  transform: rotate(5deg);
+}
+
+/* Too narrow for three: the hall goes, the greeting stays readable. */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .back {
+    display: none;
+  }
+
+  .side {
+    width: 50%;
+  }
+
+  .front {
+    right: 0;
+    left: auto;
+    width: 52%;
+  }
+}
+
+@media (max-width: 960px) {
+  .showcase {
+    grid-template-areas:
+      "intro"
+      "phones"
+      "details";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 28px;
+    padding: 40px 28px;
+  }
+
+  .intro,
+  .details {
+    align-self: auto;
+  }
+
+  /* A swipe row of readable screenshots, the next one peeking in from the edge. */
+  .phones {
+    min-height: 0;
+    display: flex;
+    gap: 14px;
+    margin: 0 -28px;
+    padding: 4px 28px 8px;
+    overflow-x: auto;
+    scroll-padding-inline: 28px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .phones::-webkit-scrollbar {
+    display: none;
+  }
+
+  .phone {
+    position: relative;
+    inset: auto;
+    flex: 0 0 min(68%, 280px);
+    width: auto;
+    border-width: 6px;
+    border-radius: 26px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+    opacity: 1;
+    scroll-snap-align: start;
+    transform: none;
+  }
+
+  .phone img {
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .showcase {
+    border-radius: 22px;
+    padding: 32px 18px;
+  }
+
+  .phones {
+    margin: 0 -18px;
+    padding-inline: 18px;
+    scroll-padding-inline: 18px;
+  }
+}

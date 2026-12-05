@@ -555,12 +555,16 @@
   font-size: 12px;
   line-height: 1.5;
 }
+/* The unique feature: the guest's own table on a hall map. */
+.seating {
+  padding-bottom: 80px;
+}
 .process {
   padding-block: 0 80px;
 }
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 36px;
   margin: 0;
   padding: 0;
@@ -739,6 +743,9 @@
   margin-top: 26px;
 }
 @media (max-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .hero {
     gap: 32px;
   }

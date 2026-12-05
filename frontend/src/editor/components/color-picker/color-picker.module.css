@@ -5,7 +5,39 @@
   width: fit-content;
 }
 
+/* With a caption the picker fills its row, and the whole row is the button. */
+.hasLabel {
+  width: 100%;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover .trigger {
+  border-color: rgba(40, 33, 38, 0.32);
+}
+
+.row:focus-visible {
+  outline: 3px solid rgba(255, 79, 114, 0.22);
+  outline-offset: 2px;
+}
+
 .trigger {
+  flex: 0 0 auto;
   width: var(--color-picker-trigger-size);
   height: var(--color-picker-trigger-size);
   border: 1px solid rgba(40, 33, 38, 0.12);

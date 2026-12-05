@@ -9,9 +9,11 @@ import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
+  GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -171,12 +173,16 @@ function StorySection({
   invite,
 }: Readonly<Pick<SkazkaTemplateProps, "invite">>) {
   return (
-    <section className={styles.story} data-reveal data-invite-section="greeting">
-      <HohlomaSprig />
-      <p className={styles.storyKicker}>Дорогие гости!</p>
-      <p className={styles.storyDrop}>{invite.lead}</p>
-      <HohlomaSprig side="right" />
-    </section>
+    <>
+      <section className={styles.story} data-reveal data-invite-section="greeting">
+        <HohlomaSprig />
+        <p className={styles.storyKicker}>
+          <GuestGreeting suffix="!">Дорогие гости!</GuestGreeting>
+        </p>
+        <p className={styles.storyDrop}>{invite.lead}</p>
+        <HohlomaSprig side="right" />
+      </section>
+    </>
   );
 }
 
@@ -436,6 +442,7 @@ export default function SkazkaTemplate({
           <StorySection invite={invite} />
           <WhenSection calendarDays={calendarDays} invite={invite} />
           <WhereSection invite={invite} venueImage={venueImage} />
+          <InvitationGuestSeat />
           <ProgramSection invite={invite} />
           <DressCodeSection invite={invite} />
           <DetailsSection invite={invite} />

@@ -9,9 +9,11 @@ import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
+  GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
   InvitationGroupChatBlock,
+  InvitationGuestSeat,
   InvitationMusicPlayer,
   InvitationRsvpForm,
   useScrollReveal,
@@ -257,33 +259,38 @@ function StorySection({
   portraitImage,
 }: Readonly<Pick<ManorTemplateProps, "coverImage" | "invite" | "portraitImage">>) {
   return (
-    <section className={styles.story} data-reveal data-invite-section="greeting portrait">
-      <SectionTitle lead="Наша" tail="история" />
-      <EstateSketch />
-      <p>{invite.lead}</p>
-      <div className={styles.storyPhotos}>
-        <figure>
-          <Image
-            alt={`${invite.groom} и ${invite.bride}`}
-            className={styles.photoMono}
-            fill
-            sizes="210px"
-            src={coverImage}
-            unoptimized={isRuntimeImageSource(coverImage)}
-          />
-        </figure>
-        <figure>
-          <Image
-            alt={`${invite.groom} и ${invite.bride}`}
-            className={styles.photoMono}
-            fill
-            sizes="190px"
-            src={portraitImage}
-            unoptimized={isRuntimeImageSource(portraitImage)}
-          />
-        </figure>
-      </div>
-    </section>
+    <>
+      <section className={styles.story} data-reveal data-invite-section="greeting portrait">
+        <SectionTitle lead="Наша" tail="история" />
+        <EstateSketch />
+        <p>
+          <GuestLeadGreeting />
+          {invite.lead}
+        </p>
+        <div className={styles.storyPhotos}>
+          <figure>
+            <Image
+              alt={`${invite.groom} и ${invite.bride}`}
+              className={styles.photoMono}
+              fill
+              sizes="210px"
+              src={coverImage}
+              unoptimized={isRuntimeImageSource(coverImage)}
+            />
+          </figure>
+          <figure>
+            <Image
+              alt={`${invite.groom} и ${invite.bride}`}
+              className={styles.photoMono}
+              fill
+              sizes="190px"
+              src={portraitImage}
+              unoptimized={isRuntimeImageSource(portraitImage)}
+            />
+          </figure>
+        </div>
+      </section>
+    </>
   );
 }
 
@@ -583,6 +590,7 @@ export default function ManorTemplate({
           <WhenSection calendarDays={calendarDays} coverImage={coverImage} invite={invite} />
           <ProgramSection invite={invite} />
           <WhereSection invite={invite} venueImage={venueImage} />
+          <InvitationGuestSeat />
           <DressCodeSection invite={invite} venueImage={venueImage} />
           <DetailsSection invite={invite} />
           <RsvpSection invite={invite} portraitImage={portraitImage} siteId={siteId} />

@@ -32,11 +32,12 @@ export function ColorField({ description, label, onChange, value }: ColorFieldPr
         className={styles.picker}
         onChange={onChange}
         value={value}
-      />
-      <span className={styles.copy}>
-        <strong>{label}</strong>
-        <small>{description}</small>
-      </span>
+      >
+        <span className={styles.copy}>
+          <strong>{label}</strong>
+          <small>{description}</small>
+        </span>
+      </ColorPicker>
       <input
         aria-label={`${label}, hex-код`}
         className={styles.hex}

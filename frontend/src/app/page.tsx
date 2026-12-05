@@ -3,12 +3,14 @@ import JsonLd from "@/components/json-ld";
 import PageShellProvider from "@/components/page-shell";
 import ProductPageShell from "@/components/product-page-shell";
 import SiteHeader from "@/components/site-header";
+import SeatingShowcase from "@/components/seating-showcase";
 import StickyTemplatesCta from "@/components/sticky-templates-cta";
 import TemplateCard from "@/components/template-card";
 import TrackedLink from "@/components/tracked-link";
 import { getInviteSitePricing } from "@/lib/backend-api";
 import { formatRubPrice, getSaleDiscountPercent } from "@/lib/commerce";
 import { getEditorReadyTemplates } from "@/lib/invite-templates";
+import { pluralizeRu } from "@/lib/pluralize-ru";
 import {
   buildOrganizationJsonLd,
   buildWebApplicationJsonLd,
@@ -26,14 +28,9 @@ export const metadata: Metadata = createPageMetadata({
   title: "Сайт-приглашение на свадьбу онлайн за 10 минут",
   path: "/",
   description:
-    "Создайте сайт-приглашение на свадьбу за 10 минут: выберите шаблон, добавьте детали и соберите ответы гостей через RSVP. Разовая оплата.",
+    "Создайте сайт-приглашение на свадьбу за 10 минут: выберите шаблон, добавьте детали, отправьте общую ссылку или именные — с обращением по имени и столом — и соберите ответы. Разовая оплата.",
 });
 
-/** Формы для 1 / 2–4 / 5+ (шаблон, шаблона, шаблонов). */
-function pluralizeRu(count: number, [one, few, many]: readonly [string, string, string]) {
-  const rule = new Intl.PluralRules("ru").select(count);
-  return rule === "one" ? one : rule === "few" ? few : many;
-}
 
 function getHeroStats(templateCount: number) {
   return [
@@ -69,8 +66,8 @@ const benefits: Benefit[] = [
   {
     icon: ClipboardCheck,
     imageSrc: "/images/brand/benefit-rsvp-v3.webp",
-    title: "Ответы гостей — в одной таблице",
-    text: "Кто придёт, с кем — и ответы на ваши вопросы. Без переписок и напоминаний.",
+    title: "Лично каждому гостю",
+    text: "«Дорогие Анна и Сергей» вместо «Дорогие гости», а семья одной ссылкой отвечает, кто придёт.",
   },
 ];
 
@@ -108,8 +105,8 @@ export default async function HomePage() {
                 </span>
               </h1>
               <p className={styles.heroLead}>
-                Программа дня, место на карте, дресс-код и анкета для гостей — одной ссылкой,
-                которую удобно отправить в любой мессенджер.
+                Программа дня, место на карте, дресс-код и анкета — одной ссылкой для всех или
+                именными: с обращением по имени и столом гостя на схеме зала.
               </p>
 
               <div className={styles.heroRow}>
@@ -208,6 +205,13 @@ export default async function HomePage() {
               </article>
             ))}
           </div>
+        </PageShellProvider>
+
+        <PageShellProvider as="section" className={styles.seating} id="seating" width="wide">
+          <SeatingShowcase
+            goal="homepage_seating_click"
+            price={formatRubPrice(pricing.currentPriceRub)}
+          />
         </PageShellProvider>
 
         <PageShellProvider as="section" className={styles.templates} id="templates" width="wide">
