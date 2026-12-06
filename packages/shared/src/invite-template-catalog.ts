@@ -901,6 +901,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "crimson-paper",
     recommendedPaletteIds: [
       "crimson-paper",
+      "aqua-splash",
       "scribble-cherry",
       "scribble-ink-linen",
       "scribble-pine",
