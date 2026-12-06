@@ -681,6 +681,7 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
     defaultPaletteId: "porcelain",
     recommendedPaletteIds: [
       "porcelain",
+      "aqua-splash",
       "paper-herbarium",
       "paper-terracotta",
       "paper-burgundy",
