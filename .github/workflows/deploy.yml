@@ -12,8 +12,39 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
+  # Проверки и сборка образов идут параллельно: деплой стартует, когда готовы все три.
   test:
     # Playwright 1.60 installs Chromium's system packages only for Ubuntu up to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      # shared/dist is a build artifact, not in git: type checks in the tests need it.
+      - name: Build shared package
+        run: npm run build --workspace @invite/shared
+
+      - name: Run backend tests
+        run: npm run test:backend
+
+      - name: Run frontend unit tests
+        run: npm run test:frontend
+
+  # Самый долгий набор тестов — отдельной задачей, чтобы не задерживать остальные проверки.
+  templates:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
 
@@ -35,29 +66,29 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      # shared/dist is a build artifact, not in git: type checks in the tests need it.
       - name: Build shared package
         run: npm run build --workspace @invite/shared
 
-      - name: Run backend tests
-        run: npm run test:backend
-
-      - name: Run frontend unit tests
-        run: npm run test:frontend
-
-      - name: Build application
-        run: npm run build
+      # The template tests start `next start`, so they need the frontend build.
+      - name: Build frontend
+        run: npm run build --workspace frontend
 
       - name: Test invitation templates
         run: npm run test:templates
 
-  build:
-    needs: test
+  images:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
       contents: read
       packages: write
+    strategy:
+      matrix:
+        include:
+          - name: backend
+            file: backend/Dockerfile
+          - name: frontend
+            file: frontend/Dockerfile
 
     steps:
       - name: Checkout code
@@ -78,51 +109,35 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract metadata (backend)
-        id: meta_backend
+      # Образ уходит в реестр до окончания тестов, поэтому только под тегом коммита.
+      # Теги dev/main и latest ставит задача deploy после прохождения всех проверок.
+      - name: Extract metadata
+        id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-backend
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.name }}
           tags: |
-            type=ref,event=branch
-            type=sha,prefix={{branch}}-
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,format=long,prefix=sha-
 
-      - name: Extract metadata (frontend)
-        id: meta_frontend
-        uses: docker/metadata-action@v6
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
-          tags: |
-            type=ref,event=branch
-            type=sha,prefix={{branch}}-
-            type=raw,value=latest,enable={{is_default_branch}}
-
-      - name: Build and push backend image
+      # Кэш слоёв лежит в самом реестре: у GitHub Actions cache лимит 10 ГБ на весь репозиторий,
+      # он был забит, и слои вытеснялись.
+      - name: Build and push image
         uses: docker/build-push-action@v7
         with:
           context: .
-          file: backend/Dockerfile
+          file: ${{ matrix.file }}
           push: true
-          tags: ${{ steps.meta_backend.outputs.tags }}
-          labels: ${{ steps.meta_backend.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Build and push frontend image
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: frontend/Dockerfile
-          push: true
-          tags: ${{ steps.meta_frontend.outputs.tags }}
-          labels: ${{ steps.meta_frontend.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.name }}:buildcache
+          cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.name }}:buildcache,mode=max,image-manifest=true,oci-mediatypes=true
 
   deploy:
-    needs: build
+    needs: [test, templates, images]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev'
     env:
       SSH_KEY: ${{ secrets.VPS_SSH_KEY_B64 }}
@@ -158,6 +173,25 @@ jobs:
           test -n "$SSH_KEY" || (echo "VPS_SSH_KEY_B64 is not configured" && exit 1)
           test -n "$SSH_HOST" || (echo "VPS_SSH_HOST is not configured" && exit 1)
           test -n "$SSH_USER" || (echo "VPS_SSH_USER is not configured" && exit 1)
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Тесты прошли: ставим образам рабочие теги, которые тянет сервер. Копируется только манифест.
+      - name: Promote tested images
+        run: |
+          for image in "$BACKEND_IMAGE" "$FRONTEND_IMAGE"; do
+            repo="${image%:*}"
+            tags="--tag ${repo}:${IMAGE_TAG}"
+            if [ "${GITHUB_REF_NAME}" = "main" ]; then
+              tags="$tags --tag ${repo}:latest"
+            fi
+            docker buildx imagetools create $tags "${repo}:sha-${GITHUB_SHA}"
+          done
 
       - name: Setup SSH key
         run: |
