@@ -4,6 +4,7 @@ import type { TemplateKind } from "@/lib/invite-templates";
 export const socialImageFonts = {
   serif: { file: "cormorant-garamond.ttf", weight: 500 },
   script: { file: "great-vibes.ttf", weight: 400 },
+  display: { file: "playfair-display-italic.ttf", weight: 500 },
   condensed: { file: "oswald.ttf", weight: 500 },
   slavic: { file: "ponomar.ttf", weight: 400 },
 } as const;
@@ -30,7 +31,7 @@ export const socialImageStyles: Record<TemplateKind, { font: Font; size: number 
   memoir: { font: "serif", size: 100 },
   chapter: { font: "serif", size: 102 },
   scribble: { font: "script", size: 112 },
-  thread: { font: "script", size: 112 },
+  thread: { font: "display", size: 108 },
   manor: { font: "serif", size: 104 },
   skazka: { font: "slavic", size: 86 },
   petal: { font: "serif", size: 104 },
