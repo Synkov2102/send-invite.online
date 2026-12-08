@@ -8,6 +8,7 @@ import { formatDate, formatInviteDate, getMonthCalendar, parseDate } from "@/lib
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
+import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
   GuestGreeting,
   InvitationAdditionalInfoBlock,
@@ -57,20 +58,34 @@ const linen = "#f8f6f1";
 
 const weekdays = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"];
 
-/* Исходные размеры вырезанных предметов: по ним next/image держит пропорции. */
+/* Исходные размеры вырезанных предметов (по ним next/image держит пропорции) и ширина на странице. */
 const decor = {
-  brooch: { height: 243, width: 240 },
-  chandelier: { height: 810, width: 800 },
-  flower: { height: 889, width: 560 },
-  frame: { height: 1220, width: 800 },
-  pearls: { height: 612, width: 640 },
-  tray: { height: 1352, width: 900 },
-  watch: { height: 1051, width: 560 },
+  brooch: { height: 243, sizes: "62px", width: 240 },
+  chandelier: { height: 810, sizes: "(max-width: 640px) 56vw, 360px", width: 800 },
+  flower: { height: 889, sizes: "(max-width: 640px) 34vw, 218px", width: 560 },
+  frame: { height: 1220, sizes: "(max-width: 640px) 72vw, 420px", width: 800 },
+  pearls: { height: 612, sizes: "(max-width: 480px) 48vw, 230px", width: 640 },
+  tray: { height: 1352, sizes: "(max-width: 640px) 100vw, 640px", width: 900 },
+  watch: { height: 1051, sizes: "(max-width: 640px) 40vw, 256px", width: 560 },
 } as const;
 
 /* В крупном наборе «г.» после года лишнее. */
 function formatLongDate(value: string) {
   return formatDate(value).replace(/\s?г\.$/, "");
+}
+
+/* Снимки у подноса мельче портретов в рамах. */
+const snapshotSizes = "(max-width: 640px) 60vw, 380px";
+
+/* Самое длинное неразрывное слово в именах: по нему уменьшается кегль обложки.
+   Заглавные после первой буквы шире строчных, поэтому весят больше. */
+function getLongestNamePart(...names: string[]) {
+  const parts = names.join(" ").match(/[^\s-]+-?/g) ?? [];
+
+  return Math.max(
+    1,
+    ...parts.map((part) => part.length + (part.slice(1).match(/\p{Lu}/gu)?.length ?? 0) * 0.4),
+  );
 }
 
 function isRuntimeImageSource(src: string) {
@@ -111,7 +126,7 @@ function Decor({
       height={decor[name].height}
       loading={priority ? "eager" : "lazy"}
       priority={priority}
-      sizes="(max-width: 640px) 100vw, 640px"
+      sizes={decor[name].sizes}
       src={`/images/heirloom-silver/${name}.webp`}
       width={decor[name].width}
     />
@@ -121,15 +136,16 @@ function Decor({
 function Photo({
   alt,
   priority = false,
+  sizes = "(max-width: 640px) 80vw, 480px",
   src,
-}: Readonly<{ alt: string; priority?: boolean; src: string }>) {
+}: Readonly<{ alt: string; priority?: boolean; sizes?: string; src: string }>) {
   return (
     <Image
       alt={alt}
       fill
       loading={priority ? "eager" : "lazy"}
       priority={priority}
-      sizes="(max-width: 640px) 80vw, 480px"
+      sizes={sizes}
       src={src}
       unoptimized={isRuntimeImageSource(src)}
     />
@@ -167,6 +183,8 @@ export default function HeirloomTemplate({
   const calendar = getMonthCalendar(invite.date);
   const eventDateTime = invite.time ? `${invite.date}T${invite.time}` : invite.date;
   const eventDay = parseDate(invite.date).getDate();
+  const hasInfo = invite.showAdditionalInfo && Boolean(invite.additionalInfo.trim());
+  const hasChat = invite.showGroupChat && Boolean(getSafeHttpUrl(invite.groupChatUrl));
   const shellRef = useScrollReveal(invite);
 
   return (
@@ -196,7 +214,12 @@ export default function HeirloomTemplate({
               />
             ))}
           </div>
-          <h1 className={styles.names}>
+          <h1
+            className={styles.names}
+            style={
+              { "--name-length": getLongestNamePart(invite.groom, invite.bride) } as CSSProperties
+            }
+          >
             <span>{invite.groom}</span>
             <span>{invite.bride}</span>
           </h1>
@@ -252,7 +275,7 @@ export default function HeirloomTemplate({
             <time className={styles.eventDate} dateTime={eventDateTime}>
               <span>{formatInviteDate(invite.date, { weekday: "long" })}</span> <b>{eventDay}</b>{" "}
               <i>{formatLongDate(invite.date).replace(/^\d+\s/, "")}</i>{" "}
-              <strong>{invite.time}</strong>
+              {invite.time ? <strong>{invite.time}</strong> : null}
             </time>
           ) : null}
         </section>
@@ -305,12 +328,16 @@ export default function HeirloomTemplate({
           <div className={styles.snapshots}>
             <figure className={styles.couplePhoto}>
               <div>
-                <Photo alt={couple} src={coverImage} />
+                <Photo alt={couple} sizes={snapshotSizes} src={coverImage} />
               </div>
             </figure>
             <figure className={styles.venuePhoto}>
               <div>
-                <Photo alt={`Место проведения — ${invite.venue}`} src={venueImage} />
+                <Photo
+                  alt={`Место проведения — ${invite.venue}`}
+                  sizes={snapshotSizes}
+                  src={venueImage}
+                />
               </div>
             </figure>
           </div>
@@ -332,7 +359,7 @@ export default function HeirloomTemplate({
           </section>
         ) : null}
 
-        {invite.showAdditionalInfo || invite.showGroupChat ? (
+        {hasInfo || hasChat ? (
           <section
             className={`${styles.details} ${styles.dark}`}
             data-reveal
@@ -342,14 +369,14 @@ export default function HeirloomTemplate({
               <Decor className={styles.noteBrooch} name="brooch" />
               <InvitationAdditionalInfoBlock
                 className={styles.sharedBlock}
-                show={invite.showAdditionalInfo}
+                show={hasInfo}
                 text={invite.additionalInfo}
                 title="Пожелания"
                 variant="aqua"
               />
               <InvitationGroupChatBlock
                 className={styles.sharedBlock}
-                show={invite.showGroupChat}
+                show={hasChat}
                 text={invite.groupChatText}
                 url={invite.groupChatUrl}
                 variant="aqua"

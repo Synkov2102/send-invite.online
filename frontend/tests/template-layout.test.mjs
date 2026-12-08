@@ -103,11 +103,14 @@ const collectLayoutProblems = () => {
     return `${node.tagName.toLowerCase()}${className}${text ? ` «${text}…»` : ""}`;
   };
 
+  // Если край обрезает сама карточка, декор может выходить за него намеренно, а текст — нет.
+  const cardClips = getComputedStyle(card).overflowX !== "visible";
+
   // Элемент внутри overflow:hidden обрезан осознанно — такие поддеревья пропускаем.
   const isInsideClippingBox = (node) => {
     let parent = node.parentElement;
 
-    while (parent && parent !== root && parent !== card.parentElement) {
+    while (parent && parent !== root && parent !== card) {
       if (getComputedStyle(parent).overflowX !== "visible") {
         return true;
       }
@@ -131,15 +134,17 @@ const collectLayoutProblems = () => {
       continue;
     }
 
+    const isLeafText =
+      node.children.length === 0 && (node.textContent ?? "").trim().length > 0;
+
     if (
       (rect.right > cardRect.right + 1 || rect.left < cardRect.left - 1) &&
+      (!cardClips || (isLeafText && !node.closest("[aria-hidden='true']"))) &&
       !isInsideClippingBox(node)
     ) {
       escaping.push(describeNode(node));
     }
 
-    const isLeafText =
-      node.children.length === 0 && (node.textContent ?? "").trim().length > 0;
     const wraps = !["nowrap", "pre"].includes(style.whiteSpace);
 
     if (isLeafText && wraps && node.scrollWidth > node.clientWidth + 1) {

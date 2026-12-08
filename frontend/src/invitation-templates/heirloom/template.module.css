@@ -230,10 +230,14 @@
   z-index: 1;
   display: grid;
   width: 100%;
-  max-width: 440px;
+  max-width: 520px;
   gap: 0.3em;
   padding-top: 14px;
-  font-size: clamp(48px, 14.6cqw, 84px);
+  /* Буква занимает до 0.615em: имена от девяти букв уменьшаются, чтобы не рваться посреди слова. */
+  font-size: max(
+    30px,
+    min(clamp(48px, 14.6cqw, 84px), min(80cqw, 478px) / (var(--name-length) * 0.615))
+  );
 }
 .names span {
   display: block;
@@ -507,6 +511,7 @@
   font-weight: 600;
   line-height: 1.15;
   hyphens: auto;
+  hyphenate-limit-chars: 10 4 3;
 }
 .program li p {
   margin-top: 6px;
@@ -571,6 +576,8 @@
   padding: 15cqw 12.6cqw;
   color: var(--heirloom-linen-ink);
   text-align: center;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 3;
   filter: drop-shadow(0 5px 6px rgb(0 0 0 / 0.36));
 }
 .venueCard h3 {
@@ -579,10 +586,11 @@
   font-style: italic;
   font-weight: 500;
   line-height: 1.1;
-  hyphens: auto;
 }
 .venueCard address {
   margin-top: 12px;
+  /* В адресе переносятся только слова, которые не помещаются в строку целиком. */
+  hyphenate-limit-chars: 15 5 4;
   font-size: clamp(18px, 4.8cqw, 28px);
   font-style: normal;
   font-weight: 600;
@@ -716,7 +724,7 @@
 .dress .sharedBlock li {
   position: relative;
   display: grid;
-  width: clamp(54px, 15.4cqw, 78px);
+  width: clamp(46px, 15cqw, 78px);
   min-width: 0;
   aspect-ratio: 2 / 3;
   place-items: center;
