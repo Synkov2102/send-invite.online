@@ -190,6 +190,15 @@
   padding-block: 0 !important;
 }
 
+/* «Красная нить»: высоту обложки задаёт фото, заходящее на белую часть; justify-content: center
+ * общего правила схлопывает колонку grid до max-content (имена переносятся по буквам, фото сжимается). */
+.canvasWide:not(.canvasMobile) :global(.published-site--thread) [class$="__hero"],
+.canvasMobile :global(.published-site--thread) [class$="__hero"] {
+  min-height: 0 !important;
+  justify-content: normal;
+  padding-block: 64px 0 !important;
+}
+
 /*
  * Мобильный сплит: верхняя половина экрана (media query, а не класс — чтобы SSR-кадр
  * уже был разложен правильно). Скроллится .inner, а transform на .root

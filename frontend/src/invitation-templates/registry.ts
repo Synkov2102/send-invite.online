@@ -78,6 +78,9 @@ export const sharedTemplateRenderers: Record<
   skazka: dynamic(() => import("./skazka").then((module) => module.SkazkaTemplate), {
     ssr: true,
   }),
+  thread: dynamic(() => import("./thread").then((module) => module.ThreadTemplate), {
+    ssr: true,
+  }),
   velvet: dynamic(() => import("./velvet").then((module) => module.VelvetTemplate), {
     ssr: true,
   }),

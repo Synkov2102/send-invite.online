@@ -1,0 +1,688 @@
+.shell {
+  --thread-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --thread-script: var(--font-invite-script), "Segoe Script", cursive;
+  --thread-serif: var(--font-invite-serif), Georgia, serif;
+  --thread-sans: var(--font-geist-sans), Arial, sans-serif;
+  /* Один масштаб заголовков и один ритм секций на всю страницу. */
+  --thread-h2: clamp(34px, 9.4cqw, 50px);
+  --thread-h3: clamp(28px, 7.6cqw, 38px);
+  --thread-section: clamp(52px, 15cqw, 72px);
+  --thread-radius: 18px;
+  container-type: inline-size;
+  width: min(100%, 640px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--thread-paper);
+  color: var(--thread-ink);
+  font-family: var(--thread-sans);
+  /* Имена и площадка — произвольный ввод: без переноса длинное слово раздувает секцию. */
+  overflow-wrap: anywhere;
+}
+
+:global(.published-site):global(.published-site--thread) .shell {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.shell * {
+  box-sizing: border-box;
+}
+.shell section {
+  position: relative;
+}
+.shell h1,
+.shell h2,
+.shell h3,
+.shell p {
+  margin: 0;
+}
+
+/* ───────── Нить ───────── */
+
+.thread {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1536 / 158;
+  background: var(--thread-accent);
+  -webkit-mask: url("/images/red-thread/thread-divider.webp") center / 100% 100% no-repeat;
+  mask: url("/images/red-thread/thread-divider.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ───────── Обложка ───────── */
+
+.hero {
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 64px 24px 0;
+  background: var(--thread-bg);
+  color: var(--thread-on-bg);
+  text-align: center;
+}
+
+.heroCurl {
+  top: 10px;
+  left: -8%;
+  width: 62%;
+  background: var(--thread-on-bg);
+  opacity: 0.8;
+  transform: rotate(-9deg);
+}
+
+.names {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  font-family: var(--thread-script);
+  font-size: clamp(38px, 12cqw, 66px);
+  font-weight: 400;
+  line-height: 1.02;
+}
+.names span {
+  max-width: 78%;
+}
+.names span:first-child {
+  justify-self: start;
+  margin-left: 6%;
+  text-align: left;
+}
+.names span:last-child {
+  justify-self: end;
+  margin-right: 6%;
+  text-align: right;
+}
+
+/* Фото заходит на белую часть: красный блок кончается на середине снимка. */
+.heroPhoto {
+  position: relative;
+  z-index: 2;
+  width: min(68%, 380px);
+  aspect-ratio: 4 / 5;
+  margin: 30px 0 -26cqw;
+}
+.heroPhoto > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 6px solid var(--thread-paper);
+  border-radius: 24px;
+  background: var(--thread-paper);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--thread-ink) 12%, transparent);
+}
+/* Тонкая рамка со сдвигом, как в макете: на красном видна, на белом растворяется. */
+.heroPhoto::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--thread-on-bg) 70%, transparent);
+  border-radius: 24px;
+  content: "";
+  transform: translate(10px, 10px);
+}
+.heroPhoto img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
+}
+
+/* ───────── Приветствие ───────── */
+
+.greeting {
+  display: grid;
+  justify-items: center;
+  padding: calc(26cqw + 44px) 28px var(--thread-section);
+  text-align: center;
+}
+.greetingThread {
+  top: 6cqw;
+  left: -4%;
+  width: 108%;
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  transform: rotate(-1.2deg);
+}
+.greeting h2 {
+  position: relative;
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h2);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.greeting p {
+  position: relative;
+  max-width: 30ch;
+  margin-top: 22px;
+  font-size: clamp(15px, 4cqw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+/* ───────── Дата ───────── */
+
+.when {
+  display: grid;
+  padding: calc(var(--thread-section) + 14px) 24px var(--thread-section);
+}
+.whenThread {
+  top: 0;
+  left: -4%;
+  width: 108%;
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-position: right center;
+  mask-position: right center;
+  transform: rotate(1deg);
+}
+
+.month {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h3);
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 420px);
+  margin: 10px auto 0;
+  border-bottom: 1px solid var(--thread-line);
+}
+.strip > div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--thread-line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.strip span {
+  width: 100%;
+  border-bottom: 1px solid var(--thread-line);
+  padding: 7px 0 6px;
+  color: var(--thread-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+.strip strong {
+  padding: 14px 0 12px;
+  font-family: var(--thread-serif);
+  font-size: clamp(44px, 13cqw, 68px);
+  font-weight: 300;
+  line-height: 1;
+}
+.stripSelected {
+  z-index: 1;
+  background: var(--thread-paper);
+}
+.stripSelected strong {
+  color: var(--thread-accent);
+}
+.stripSelected span {
+  color: var(--thread-ink);
+  font-weight: 600;
+}
+.circle {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  z-index: 2;
+  width: 126%;
+  aspect-ratio: 700 / 433;
+  background: var(--thread-accent);
+  -webkit-mask: url("/images/red-thread/date-circle.webp") center / 100% 100% no-repeat;
+  mask: url("/images/red-thread/date-circle.webp") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.when time {
+  position: relative;
+  margin-top: 28px;
+  color: var(--thread-ink);
+  font-size: clamp(14px, 3.9cqw, 17px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ───────── Программа вдоль нити ───────── */
+
+.program {
+  min-height: 760px;
+  padding: 12px 22px var(--thread-section);
+}
+.program::before {
+  position: absolute;
+  inset: 0;
+  background: var(--thread-accent);
+  /* Плитка фиксированной высоты: внизу у неё дорисован плавный переход к началу, поэтому на длинной
+     программе нить повторяется без стыка, а не растягивается вместе с секцией. */
+  -webkit-mask: url("/images/red-thread/timeline-curve.webp") center top / auto 990px repeat-y;
+  mask: url("/images/red-thread/timeline-curve.webp") center top / auto 990px repeat-y;
+  content: "";
+  pointer-events: none;
+}
+
+.program ol {
+  position: relative;
+  display: grid;
+  gap: 54px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Матовое стекло: нить просвечивает сквозь размытие и не рвётся, а буквы остаются читаемыми. */
+.program li {
+  justify-self: start;
+  width: fit-content;
+  max-width: 64%;
+  border: 1px solid color-mix(in srgb, var(--thread-paper) 55%, var(--thread-line));
+  border-radius: var(--thread-radius);
+  background: color-mix(in srgb, var(--thread-paper) 62%, transparent);
+  padding: 12px 16px 14px;
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--thread-ink) 5%, transparent);
+}
+.program li:nth-child(even) {
+  justify-self: end;
+}
+.program time {
+  display: block;
+  color: var(--thread-ink);
+  font-family: var(--thread-serif);
+  font-size: clamp(26px, 7.4cqw, 38px);
+  font-weight: 300;
+  line-height: 1;
+}
+.program h3 {
+  margin-top: 6px;
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h3);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.program li p {
+  margin-top: 8px;
+  color: var(--thread-muted);
+  font-size: clamp(13px, 3.5cqw, 14.5px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ───────── Локация ───────── */
+
+/* Карточка выступает за красный блок на 60px — отступ снизу не даёт ей лечь на следующую секцию
+   (например, блок «Стол» персонального приглашения). */
+.where {
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  margin-bottom: 84px;
+  padding: 36px 22px 0;
+  background: var(--thread-bg);
+}
+.venuePhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--thread-radius);
+}
+.venuePhoto img {
+  object-fit: cover;
+}
+.venueCard {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  width: min(80%, 360px);
+  margin: -14cqw 0 -60px;
+  border: 1px solid var(--thread-line);
+  border-radius: var(--thread-radius);
+  background: var(--thread-paper);
+  padding: 20px 20px 22px;
+  color: var(--thread-ink);
+  text-align: center;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--thread-ink) 14%, transparent);
+}
+.venueCard h2 {
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h3);
+  font-weight: 400;
+  line-height: 1;
+}
+.venueCard h3 {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.venueCard address {
+  margin-top: 6px;
+  color: var(--thread-muted);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.venueCard a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--thread-accent-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ───────── Дресс-код и заметки ───────── */
+
+.dress {
+  padding: 96px 26px 44px;
+}
+.dressThread {
+  top: 24px;
+  left: -4%;
+  width: 108%;
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  transform: scaleY(-1) rotate(1.4deg);
+}
+.details {
+  display: grid;
+  gap: 40px;
+  padding: 0 26px var(--thread-section);
+}
+
+.sharedBlock.sharedBlock {
+  --dress-accent: var(--thread-accent);
+  --dress-ink: var(--thread-ink);
+  --dress-muted: var(--thread-muted);
+  --info-accent: var(--thread-accent);
+  --info-ink: var(--thread-ink);
+  --info-muted: var(--thread-muted);
+  position: relative;
+  gap: 16px;
+  width: 100%;
+}
+.sharedBlock :global(.invite-section-eyebrow) {
+  display: none;
+}
+.sharedBlock.sharedBlock h2 {
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h3);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.dress .sharedBlock.sharedBlock h2 {
+  font-size: var(--thread-h2);
+}
+.sharedBlock p {
+  color: var(--thread-muted);
+  font-size: clamp(14px, 3.8cqw, 16px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.dress li > span:last-child {
+  display: none;
+}
+/* Плоские кружки с тонким кантом, как в макете, без глянца и теней общего компонента. */
+.dress ul {
+  gap: 16px;
+}
+.dress ul li > span:first-child {
+  width: clamp(40px, 11cqw, 52px);
+  border: 1px solid color-mix(in srgb, var(--thread-ink) 14%, transparent);
+  box-shadow: none;
+}
+.sharedBlock.sharedBlock a {
+  border: 1px solid var(--thread-accent);
+  background: transparent;
+  padding: 11px 24px;
+  color: var(--thread-accent-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sharedBlock.sharedBlock a:hover {
+  background: color-mix(in srgb, var(--thread-accent) 8%, transparent);
+}
+
+/* ───────── Анкета ───────── */
+
+.rsvp {
+  display: grid;
+  justify-items: center;
+  margin-top: 8px;
+  padding: 52px 22px 56px;
+  background: var(--thread-bg);
+  color: var(--thread-on-bg);
+  text-align: center;
+}
+.rsvp h2 {
+  font-family: var(--thread-script);
+  font-size: var(--thread-h2);
+  font-weight: 400;
+  line-height: 1.06;
+}
+.rsvp > p {
+  max-width: 28ch;
+  margin-top: 16px;
+  font-size: clamp(14px, 3.8cqw, 16px);
+  font-weight: 400;
+  line-height: 1.55;
+}
+.rsvp > time {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.rsvpPanel {
+  width: 100%;
+  margin-top: 26px;
+  border-radius: 22px;
+  background: var(--thread-paper);
+  padding: 20px 14px 24px;
+  color: var(--thread-ink);
+  text-align: left;
+}
+.rsvpForm.rsvpForm {
+  --invite-accent: var(--thread-accent);
+  --invite-ink: var(--thread-ink);
+  --invite-muted: var(--thread-muted);
+  --invite-line: var(--thread-line);
+  --invite-surface: var(--thread-paper);
+  --invite-photo-text: var(--thread-paper);
+  --rsvp-control-radius: 12px;
+  --rsvp-radius: var(--thread-radius);
+  --rsvp-section: transparent;
+  --rsvp-shadow: none;
+  width: 100%;
+}
+
+/* ───────── Финал ───────── */
+
+.closing {
+  display: grid;
+  justify-items: center;
+  padding: 120px 28px 70px;
+  text-align: center;
+}
+.closingThread {
+  top: 30px;
+  left: -4%;
+  width: 108%;
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-position: right center;
+  mask-position: right center;
+  transform: scaleX(-1) rotate(-1deg);
+}
+.closingNote {
+  position: relative;
+  max-width: 14ch;
+  color: var(--thread-accent);
+  font-family: var(--thread-script);
+  font-size: var(--thread-h2);
+  line-height: 1.12;
+}
+.closingPhoto {
+  position: relative;
+  width: min(64%, 330px);
+  aspect-ratio: 4 / 5;
+  margin: 34px 0 0;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.closingPhoto img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
+}
+.closing h2 {
+  margin-top: 26px;
+  font-family: var(--thread-script);
+  font-size: var(--thread-h3);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.closing h2 i {
+  margin: 0 0.12em;
+  color: var(--thread-accent);
+  font-style: normal;
+}
+.closing time {
+  margin-top: 10px;
+  color: var(--thread-muted);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 30px;
+  color: var(--thread-accent-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* ───────── Анимации ─────────
+   Скрытое состояние включает только data-animate на корне — без скрипта и при
+   prefers-reduced-motion приглашение остаётся полностью видимым. */
+
+@keyframes threadDraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes threadRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes threadFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes threadCircle {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCurl {
+    animation: threadDraw 1500ms ease-out both 200ms;
+  }
+  .names span:first-child {
+    animation: threadRise 700ms var(--thread-ease) both 120ms;
+  }
+  .names span:last-child {
+    animation: threadRise 700ms var(--thread-ease) both 280ms;
+  }
+  .heroPhoto {
+    animation: threadRise 800ms var(--thread-ease) both 360ms;
+  }
+}
+
+.shell[data-animate="on"] [data-reveal] {
+  opacity: 0;
+}
+.shell[data-animate="on"] [data-reveal][data-revealed] {
+  animation: threadFade 560ms ease both;
+}
+[data-revealed] .thread {
+  animation: threadDraw 1400ms ease-out both 120ms;
+}
+[data-revealed] .circle {
+  animation: threadCircle 900ms ease-out both 500ms;
+}
+.program[data-revealed] li {
+  animation: threadRise 640ms var(--thread-ease) both;
+}
+.program[data-revealed] li:nth-child(2) {
+  animation-delay: 140ms;
+}
+.program[data-revealed] li:nth-child(3) {
+  animation-delay: 280ms;
+}
+.program[data-revealed] li:nth-child(n + 4) {
+  animation-delay: 400ms;
+}
+.program[data-revealed]::before {
+  animation: threadDraw 1800ms ease-out both;
+}
+
+@media (min-width: 760px) {
+  .shell {
+    box-shadow: 0 0 90px color-mix(in srgb, var(--thread-bg) 34%, transparent);
+  }
+}

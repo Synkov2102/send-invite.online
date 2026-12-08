@@ -30,6 +30,7 @@ export const socialImageStyles: Record<TemplateKind, { font: Font; size: number 
   memoir: { font: "serif", size: 100 },
   chapter: { font: "serif", size: 102 },
   scribble: { font: "script", size: 112 },
+  thread: { font: "script", size: 112 },
   manor: { font: "serif", size: 104 },
   skazka: { font: "slavic", size: 86 },
   petal: { font: "serif", size: 104 },
@@ -259,6 +260,18 @@ function renderDecoration({
           ))}
           <path
             d="M545 125Q575 110 600 125Q625 110 655 125V165Q625 150 600 165Q575 150 545 165ZM600 125V165"
+            fill="none"
+            stroke={p.accent}
+            strokeWidth="2"
+          />
+        </g>
+      );
+    case "thread":
+      return (
+        <g>
+          {paper}
+          <path
+            d="M52 118C230 78 330 150 470 112S690 70 790 110 940 150 1148 100M52 520C220 560 340 486 520 524S760 570 900 520 1060 490 1148 530"
             fill="none"
             stroke={p.accent}
             strokeWidth="2"
