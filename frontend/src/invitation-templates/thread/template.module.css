@@ -1,6 +1,6 @@
 .shell {
   --thread-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --thread-script: var(--font-invite-script), "Segoe Script", cursive;
+  --thread-script: var(--font-invite-display), Georgia, serif;
   --thread-serif: var(--font-invite-serif), Georgia, serif;
   --thread-sans: var(--font-geist-sans), Arial, sans-serif;
   /* Один масштаб заголовков и один ритм секций на всю страницу. */
@@ -77,12 +77,12 @@
   width: 100%;
   gap: 2px;
   font-family: var(--thread-script);
-  font-size: clamp(38px, 12cqw, 66px);
+  font-size: clamp(36px, 10.8cqw, 60px);
   font-weight: 400;
   line-height: 1.02;
 }
 .names span {
-  max-width: 78%;
+  max-width: 86%;
 }
 .names span:first-child {
   justify-self: start;
@@ -313,8 +313,10 @@
   margin-top: 6px;
   color: var(--thread-accent);
   font-family: var(--thread-script);
-  font-size: var(--thread-h3);
+  /* Карточка занимает 64% ширины, а курсив шире рукописного: «Праздничный» иначе рвётся посреди слова. */
+  font-size: clamp(24px, 6.4cqw, 34px);
   font-weight: 400;
+  hyphens: auto;
   line-height: 1.05;
 }
 .program li p {

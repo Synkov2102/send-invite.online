@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Geist, Geist_Mono, Great_Vibes, Oswald } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Geist,
+  Geist_Mono,
+  Great_Vibes,
+  Oswald,
+  Playfair_Display,
+} from "next/font/google";
 import localFont from "next/font/local";
 import { AnalyticsGate } from "@/components/analytics-gate";
 import CookieConsent from "@/components/cookie-consent";
@@ -34,6 +41,15 @@ const inviteScript = Great_Vibes({
   weight: "400",
 });
 
+/** Контрастный курсив для имён и заголовков шаблона «Красная нить». */
+const inviteDisplay = Playfair_Display({
+  preload: false,
+  style: "italic",
+  variable: "--font-invite-display",
+  subsets: ["cyrillic", "latin"],
+  weight: "500",
+});
+
 const inviteCondensed = Oswald({
   preload: false,
   variable: "--font-invite-condensed",
@@ -59,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteDisplay.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
     >
       <body className={`${headerBaseStyles.scope} min-h-full flex flex-col`}>
         <SmoothScroll />
