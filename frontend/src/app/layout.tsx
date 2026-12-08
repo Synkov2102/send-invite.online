@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Cormorant,
   Cormorant_Garamond,
   Geist,
   Geist_Mono,
@@ -50,6 +51,15 @@ const inviteDisplay = Playfair_Display({
   weight: "500",
 });
 
+/** Тонкий курсив шаблона «Фамильное серебро»: продолжает наклон рукописных инициалов Great Vibes. */
+const inviteItalic = Cormorant({
+  preload: false,
+  style: "italic",
+  variable: "--font-invite-italic",
+  subsets: ["cyrillic", "latin"],
+  weight: "500",
+});
+
 const inviteCondensed = Oswald({
   preload: false,
   variable: "--font-invite-condensed",
@@ -75,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteDisplay.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteDisplay.variable} ${inviteItalic.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
     >
       <body className={`${headerBaseStyles.scope} min-h-full flex flex-col`}>
         <SmoothScroll />
