@@ -265,6 +265,15 @@ export const editorMusicTracks: readonly EditorMusicTrack[] = [
     audioUrl: "/api/catalog-music/reading-soft-piano-clavier-221781",
     sourceUrl: "https://pixabay.com/music/modern-classical-reading-soft-piano-221781/",
   },
+  {
+    id: "retro-electro-aries-beats-263360",
+    title: "Дискотека 90-х",
+    author: "Aries_Beats",
+    duration: "4:29",
+    audioUrl: "/api/catalog-music/retro-electro-aries-beats-263360",
+    sourceUrl:
+      "https://pixabay.com/music/upbeat-aries-beats-90s-retro-electro-90s-eurodance-techno-euro-pop-edm-263360/",
+  },
 ] as const;
 
 const musicTrackById = new Map(editorMusicTracks.map((track) => [track.id, track]));
@@ -295,6 +304,7 @@ const templateMusicTrackIds: Record<string, string> = {
   "velvet-ticket": "wedding-romantic-paulyudin-155785",
   "red-thread": "romantic-wedding-paulyudin-157981",
   "heirloom-silver": "wedding-music-andriig-568195",
+  "nineties-carpet": "retro-electro-aries-beats-263360",
 };
 
 export function getEditorMusicTrackByUrl(audioUrl: string) {

@@ -62,6 +62,9 @@ export const sharedTemplateRenderers: Record<
   heirloom: dynamic(() => import("./heirloom").then((module) => module.HeirloomTemplate), {
     ssr: true,
   }),
+  nineties: dynamic(() => import("./nineties").then((module) => module.NinetiesTemplate), {
+    ssr: true,
+  }),
   editorial: dynamic(() => import("./editorial").then((module) => module.EditorialTemplate), {
     ssr: true,
   }),

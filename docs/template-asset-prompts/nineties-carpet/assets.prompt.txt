@@ -1,0 +1,68 @@
+Шаблон «Девяностые» (nineties-carpet). Каждая генерация — отдельная.
+Предметы просим на ровном пурпурном фоне (#FF00FF) и вырезаем хромакеем. Ковёр и его кайма
+переводятся в оттенки серого и перекрашиваются палитрой (градиентная карта); обои — серый рельеф, умножаются на бумагу палитры.
+Файлы декора: frontend/public/images/nineties-carpet/<имя>.webp.
+
+=== carpet ===
+Flat high-resolution top-down photograph of a vintage Soviet wool wall carpet from the 1980s, the kind that hung over the sofa in every flat. Classic Persian-style design: a deep red field, one large central medallion in cream, navy and dark red, smaller rosettes and stylised flowers around it, corner quarter-medallions, and a wide border of several bands with a repeating floral motif. Real wool pile texture, slightly faded, soft even light, no folds, no perspective. The carpet fills the entire canvas edge to edge, no wall, no fringe, no background visible. Perfectly symmetrical around the vertical axis. No text, no watermark. Portrait 1024x1536.
+
+=== carpet-edge (attach the finished carpet image) ===
+Flat high-resolution top-down photograph of the bottom end of the same Soviet wool carpet as the attached one: identical colours, identical wool texture, identical border motif. One continuous straight horizontal band touching the left and the right edge of the canvas: the outer border of the carpet, band height exactly one fifth of the canvas height, placed in the upper half. From the lower edge of the band hangs a dense even fringe of straight cream wool tassels, about the same height as the band, all tassels of equal length, slightly loose and natural. The border motif repeats exactly four times across the width, so the left and right edges join seamlessly. Everything above the band and below the fringe, and between the tassels: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow. No perspective, no folds, no text, no watermark. Landscape 1536x1024.
+
+=== tv ===
+Photorealistic studio product photograph of a generic early 1990s CRT colour television set, isolated cutout asset. Boxy dark grey-black plastic body with a slightly curved glass screen and rounded corners, a narrow control panel under the screen with a row of small square buttons, a round power button and a small red standby light, a speaker grille on the right side of the panel, two short antenna rods in a V on top. Seen exactly straight-on at eye level, perfectly frontal, the whole set visible and filling 90% of the canvas width. The SCREEN area inside the bezel is perfectly flat uniform pure magenta #FF00FF, and so is everything around the television; no gradient, no shadow, no reflections on the screen. No brand name, no logo, no text, no watermark. Square 1024x1024.
+
+=== disco ===
+Photorealistic studio product photograph of a mirrored disco ball hanging on a thin silver chain, isolated cutout asset. Hundreds of small square mirror tiles, crisp highlights and warm and cool reflections, the chain goes straight up from the top of the ball to the upper edge of the canvas. Straight-on view, the ball in the lower two thirds, razor-sharp detail. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, the mirrors reflect only neutral grey, warm amber and soft blue, never magenta. No text, no watermark. Portrait 1024x1536.
+
+=== carnations ===
+Photorealistic top-down product photograph of three long-stemmed red carnations tied with a thin cream ribbon, isolated cutout asset. Ruffled crimson petals with fine serrated edges, grey-green stems and narrow leaves, the stems gathered at the bottom, the flowers fanning slightly to the upper left. Razor-sharp petal texture, soft neutral light. The entire bouquet visible and filling 90% of the canvas height. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no pink reflections on the petals or stems. No text, no watermark. Portrait 1024x1536.
+
+=== cassette ===
+Photorealistic studio product photograph of a generic blank compact audio cassette, isolated cutout asset. Smoky translucent grey plastic shell with five small screws, a large blank cream paper label with a few thin ruled lines and nothing written on it, a clear window in the middle showing two white toothed reel hubs and dark brown tape wound on them, the open tape edge at the bottom. Seen exactly straight-on from the front, perfectly flat, the entire cassette visible and filling 92% of the canvas width. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no magenta reflections on the plastic. No brand name, no logo, no text, no watermark. Landscape 1536x1024.
+
+=== pencil ===
+Photorealistic studio product photograph of one ordinary hexagonal wooden pencil, isolated cutout asset. Glossy dark green paint, natural wood at the sharpened cone, a graphite point, a small gold metal end without eraser. Lying perfectly horizontal across the canvas, seen from the side, the whole pencil visible and filling 92% of the canvas width. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no magenta reflections. No lettering, no brand, no text, no watermark. Landscape 1536x1024.
+
+=== phone ===
+Photorealistic studio product photograph of a vintage rotary dial desk telephone from the 1980s, isolated cutout asset. Glossy plastic in plain white with soft neutral grey shading, a clear rotary dial with ten finger holes and white number ring without any digits, the handset resting on the cradle, a coiled cord curling from the handset down and to the right. Seen from the front and slightly above, the entire telephone and cord visible and filling 88% of the canvas. Background: perfectly flat uniform pure magenta #FF00FF, also inside the dial holes and the cord loops, no gradient, no shadow, the plastic reflects only neutral grey, never magenta. No text, no watermark. Square 1024x1024.
+
+=== cover (frontend/public/images/nineties-carpet-cover.webp) ===
+Wedding photograph styled like a real 1990s family snapshot, vertical 2:3 format. A young couple in a Soviet flat sits close together on an old sofa in front of a red patterned wall carpet: the groom has short dark hair, a slightly oversized double-breasted grey suit and a burgundy tie; the bride has light brown hair with a soft fringe, a simple white satin dress with puffed sleeves and a small bouquet of red carnations. They laugh, the bride leans her head on his shoulder, waist-up, centred. Direct on-camera flash, warm film colours, consumer colour film grain, slightly soft focus. No text, no date stamp, no logos, no watermark.
+
+=== portrait (frontend/public/images/nineties-carpet-portrait.webp) ===
+Wedding photograph styled like a real 1990s film snapshot, vertical 2:3 format, the same couple as in the first couple photograph (same faces, hair, suit and dress). They slow-dance in a dim living room, a mirrored disco ball sparkles above, the groom holds the bride by the waist, she smiles with closed eyes, knee-up shot, centred. Warm lamp light and on-camera flash, film grain, light motion blur at the edges. No other people, no text, no date stamp, no logos, no watermark.
+
+=== venue (frontend/public/images/nineties-carpet-venue.webp) ===
+Photorealistic photograph of a 1990s-style wedding banquet hall, horizontal 3:2 format. Long tables with white tablecloths and frilled skirting, cut-crystal glasses, bowls of olivier salad, plates of herring under a fur coat, bottles of champagne, vases of red carnations; white tulle drapes and bunches of red and white balloons on the walls, a small stage with a mirror ball. Symmetrical eye-level shot along the tables, warm light, colour film look. No people, no text, no logos, no watermark.
+
+=== Вторая итерация: взрослее (тетрадь, телефон и гвоздики заменены) ===
+
+=== wallpaper ===
+Flat high-resolution scan of a piece of 1990s embossed vinyl wallpaper, the kind used in a good living room of that decade. Warm cream colour, a refined tone-on-tone damask pattern: elegant symmetric floral medallions arranged in soft vertical stripes, visible only as a slight sheen and relief, very low contrast, subtle paper texture. Even soft light, no shadows, no perspective, no folds. The pattern fills the entire canvas edge to edge. No text, no watermark. Square 1024x1024.
+
+=== roses ===
+Photorealistic studio product photograph of a classic 1990s bouquet: five long-stemmed deep red roses with a few green leaves and white gypsophila, wrapped in clear crinkled cellophane folded into a tall cone, tied with a curly glossy gold ribbon with long spiralled ends. Vertical, the flowers at the top, the stems at the bottom, slightly tilted to the right. Razor-sharp detail of the velvet petals and the cellophane highlights. The entire bouquet visible and filling 90% of the canvas height. Background: perfectly flat uniform pure magenta #FF00FF, also seen through the cellophane, no gradient, no shadow, no magenta reflections on the petals or the ribbon. No text, no watermark. Portrait 1024x1536.
+
+=== pager ===
+Photorealistic studio product photograph of a generic black 1990s pocket pager, isolated cutout asset. Matte black plastic body with rounded corners, a wide rectangular monochrome LCD screen that is completely blank and evenly lit pale yellow-green, three small rubber buttons below the screen and a metal belt clip at the back peeking out on top. Seen exactly straight-on from the front, perfectly frontal, the pager filling 90% of the canvas width. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no magenta reflections. No brand name, no logo, no characters on the screen, no text, no watermark. Landscape 1536x1024.
+
+=== Третья итерация: календарь и вкладыш детальнее ===
+
+=== calendar ===
+Photorealistic studio product photograph of a classic Soviet-era tear-off wall calendar, isolated cutout asset. A stiff deep-red cardboard backing board with a thin gold printed ornamental border and a small brass eyelet for hanging at the top centre, no text on it. On the lower part of the board a thick block of thin newsprint pages is fixed with two metal staples at its top edge; along that top edge there are small ragged torn remnants of previously torn-off pages. The top page is completely blank, plain slightly off-white newsprint with fine paper grain, nothing printed on it. The side and bottom edges of the stacked pages are visible as fine layered lines. Seen exactly straight-on from the front, perfectly frontal and upright, the whole calendar visible and filling 90% of the canvas height. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no magenta reflections. No letters, no numbers, no logo, no watermark. Portrait 1024x1536.
+
+=== paper ===
+Flat high-resolution scan of a sheet of slightly aged cream offset paper from the early 1990s, like the card stock of a cassette insert. Very subtle fibres, faint uneven yellowing, a few tiny specks, very light warm foxing near the edges. Even soft light, no folds, no creases, no shadows, no perspective, nothing printed. The paper fills the entire canvas edge to edge. No text, no watermark. Square 1024x1024.
+
+=== Четвёртая итерация: дресс-код крышками от стеклянных бутылок ===
+Крышка хранится в серых тонах: цвет дресс-кода умножается на неё, форма — маской.
+
+=== cap ===
+Photorealistic top-down studio macro photograph of one used metal crown bottle cap from a glass lemonade bottle, lying flat with its top facing up. The cap is painted plain glossy white with no print at all, the crimped fluted edge with 21 crisp folds catching soft highlights, a slight dent from the bottle opener on one side, a few tiny scratches in the paint. Seen exactly from above, perfectly round, filling 86% of the canvas. Background: perfectly flat uniform pure magenta #FF00FF, no gradient, no shadow, no magenta reflections on the metal or paint. No text, no logo, no watermark. Square 1024x1024.
+
+=== Пятая итерация: схема зала в экране телевизора ===
+Экран и фон — один пурпурный ключ: после вырезания в кинескопе остаётся окно, в нём живёт 3D-схема зала.
+
+=== tv-modern ===
+Photorealistic studio product photograph, exact straight-on front view, of a premium top-of-the-line television from 1998: a large flat-screen CRT with a glossy black cabinet and a thin bezel, a brushed silver control strip along the bottom with a row of small round buttons, a tiny green power LED and fine speaker grilles at both lower corners, short black feet. No brand name, no logo, no text anywhere. The 4:3 screen area is filled with perfectly flat uniform pure magenta #FF00FF, edge to edge inside the bezel. Background: the same perfectly flat pure magenta #FF00FF, no shadow, no floor, no magenta reflections on the cabinet. The TV fills 92% of the canvas width. Square 1024x1024.
