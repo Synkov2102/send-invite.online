@@ -1,0 +1,23 @@
+Шаблон «Красная нить» (red-thread). Каждая генерация — отдельная. Линейные ассеты просим чёрными на белом:
+скриптом превращаем яркость в альфа-канал, а цвет задаётся палитрой через CSS mask.
+
+=== thread-divider (frontend/public/images/red-thread/thread-divider.webp) ===
+Hand-drawn ink line illustration for a wedding invitation website. One single continuous thin calligraphic line drawn with a fine brush pen, flowing horizontally across the whole canvas in a gentle wave with two small elegant loops, like a loose thread. The line starts at the left edge and ends at the right edge at exactly the same vertical level (the middle of the image), so copies can connect end to end. Delicate pressure variation, thin and elegant, a slightly shaky organic hand. Pure black ink on a pure white background, no shading, no texture, no paper grain, no other objects, no text, no watermark. Wide 3:1 format, 1536x512.
+
+=== date-circle (frontend/public/images/red-thread/date-circle.webp) ===
+Hand-drawn ink scribble of a loose oval circled around something, as if a person circled a date on a calendar with a pen: two overlapping imperfect elliptical strokes slightly wider than tall, one stroke slightly offset from the other, the line crossing itself near the top with a tiny tail. Thin pen line with gentle pressure variation. The inside of the oval is completely empty and white. Pure black ink on a pure white background, centred with an 8% margin, no shading, no texture, no other objects, no text, no watermark. Square 1024x1024.
+
+=== timeline-curve (frontend/public/images/red-thread/timeline-curve.webp) ===
+Hand-drawn ink line illustration for a wedding invitation timeline. One single continuous thin calligraphic line meandering from the top edge to the bottom edge of a tall canvas in wide, soft S-curves that swing from the left third to the right third of the image, with two large loose loops (like a ribbon of thread) on the way. The line enters at the top centre and leaves at the bottom centre. Thin brush-pen stroke with delicate pressure variation, organic and slightly imperfect. Pure black ink on a pure white background, no shading, no texture, no paper grain, no other objects, no text, no watermark. Tall portrait format, 1024x1536.
+
+=== cover (frontend/public/images/red-thread-cover.webp) ===
+Black-and-white wedding editorial photograph, vertical 2:3 format. A young couple in a green meadow on a hillside with soft forested mountains far behind: the groom has short dark hair and a neat beard and wears a classic black suit with a white shirt and a black bow tie; the bride has light brown hair in a soft low updo, a delicate lace long-sleeve wedding dress, and holds a lush bouquet of white and pale roses with greenery. They stand close, the bride leaning her head toward the groom, both smiling warmly and looking at the camera. Their faces sit in the upper-middle third of the frame, the bouquet in the lower third. Soft overcast daylight, gentle contrast, fine film grain, shallow depth of field with a softly blurred background. Monochrome black and white, rich tonal range. No text, no logos, no watermark.
+
+=== portrait (frontend/public/images/red-thread-portrait.webp) ===
+Black-and-white wedding editorial photograph, vertical 2:3 format, the same couple as in the reference image (same faces, hair, suit, lace dress and bouquet). They walk hand in hand along a narrow path through the same meadow, the groom looks at the bride and she laughs, looking slightly down. Medium-full shot, the couple centred and the whole figures visible, natural candid movement, soft overcast light, fine film grain, monochrome black and white. No other people, no text, no logos, no watermark.
+
+=== venue (frontend/public/images/red-thread-venue.webp) ===
+Photorealistic photograph of a wedding banquet hall, horizontal 3:2 format. A grand classical hall with a high ornamented ceiling in cream and gold, tall arched windows with soft daylight, a crystal chandelier in the centre, deep red velvet curtains pulled back at the far end. Round banquet tables with deep red linen, white chairs, and tall glass vases with large arrangements of red roses on every table, a clean aisle of light parquet floor in the middle. Wide symmetrical eye-level shot, the whole room visible, elegant and festive, warm natural light. Shot on 24mm at f/5.6, rich saturated reds against cream and white. No people, no text, no logos, no watermark.
+
+Чтобы лица в portrait совпали, к генерации приложите готовую обложку:
+"Use the attached image as the reference for the couple's faces, hair and clothing".

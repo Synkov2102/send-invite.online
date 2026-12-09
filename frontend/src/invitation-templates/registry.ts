@@ -59,6 +59,9 @@ export const sharedTemplateRenderers: Record<
   electric: dynamic(() => import("./electric").then((module) => module.ElectricTemplate), {
     ssr: true,
   }),
+  heirloom: dynamic(() => import("./heirloom").then((module) => module.HeirloomTemplate), {
+    ssr: true,
+  }),
   editorial: dynamic(() => import("./editorial").then((module) => module.EditorialTemplate), {
     ssr: true,
   }),
@@ -76,6 +79,9 @@ export const sharedTemplateRenderers: Record<
   }),
   silk: dynamic(() => import("./silk").then((module) => module.SilkTemplate), { ssr: true }),
   skazka: dynamic(() => import("./skazka").then((module) => module.SkazkaTemplate), {
+    ssr: true,
+  }),
+  thread: dynamic(() => import("./thread").then((module) => module.ThreadTemplate), {
     ssr: true,
   }),
   velvet: dynamic(() => import("./velvet").then((module) => module.VelvetTemplate), {

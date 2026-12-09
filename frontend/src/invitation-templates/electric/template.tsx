@@ -8,6 +8,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  getNameFitStyle,
   GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -83,7 +84,11 @@ function HeroSection({ coverImage, invite }: Readonly<{ coverImage: string; invi
 
   return (
     <motion.header animate="visible" className={styles.hero} data-invite-section="hero" initial="hidden" variants={heroSequence}>
-      <motion.div className={styles.heroNames} variants={heroSequence}>
+      <motion.div
+        className={styles.heroNames}
+        style={getNameFitStyle([invite.bride, invite.groom], 0)}
+        variants={heroSequence}
+      >
         <motion.span variants={nameFromLeft}>{invite.bride}</motion.span>
         <motion.span className={styles.plus} variants={plusReveal}>+</motion.span>
         <motion.span variants={nameFromRight}>{invite.groom}</motion.span>
@@ -318,7 +323,11 @@ function ClosingSection({ invite, portraitImage }: Readonly<Pick<ElectricTemplat
           unoptimized={isRuntimeImageSource(portraitImage)}
         />
       </motion.div>
-      <motion.div className={styles.closingCopy} variants={copyFromRight}>
+      <motion.div
+        className={styles.closingCopy}
+        style={getNameFitStyle([invite.bride, invite.groom], 0)}
+        variants={copyFromRight}
+      >
         <span>До встречи!</span>
         <p>{invite.bride}</p>
         <b>+</b>

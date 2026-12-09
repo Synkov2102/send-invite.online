@@ -943,3 +943,12 @@
     transform: scale(1.1);
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.hero h1 {
+  container-type: inline-size;
+}
+
+.nameLine {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.64));
+}

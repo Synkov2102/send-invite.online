@@ -73,6 +73,30 @@ const overflow: Partial<InviteState> = {
   })),
 };
 
+/** Длинные, но настоящие данные: так заполняют редактор живые пары. */
+const realistic: Partial<InviteState> = {
+  bride: "Александрина",
+  groom: "Константин",
+  city: "Санкт-Петербург",
+  venue: "Загородный клуб «Усадьба Архангельское»",
+  address: "Красногорский район, посёлок Архангельское, 5-й километр Ильинского шоссе, строение 12",
+  lead: "Мы будем счастливы разделить с вами самый важный день нашей жизни. Приходите с хорошим настроением — будет музыка, танцы и много поводов улыбнуться.",
+  dressCode: "Будем признательны, если вы поддержите цветовую гамму праздника: пастельные и природные оттенки.",
+  schedule: [
+    { time: "13:30", title: "Сбор гостей и приветственный фуршет", description: "Встречаем у главного входа" },
+    { time: "14:30", title: "Торжественная регистрация брака", description: "Выездная церемония у пруда" },
+    { time: "16:00", title: "Фотографирование с гостями", description: "" },
+    { time: "17:00", title: "Праздничный банкет", description: "Ресторан на втором этаже" },
+  ],
+  showGroupChat: true,
+  groupChatUrl: "https://t.me/+wedding-guests",
+  groupChatText: "Присоединяйтесь к чату гостей: там маршрут, трансфер и фотографии после праздника.",
+  showAdditionalInfo: true,
+  additionalInfo: "Вместо цветов подарите нам бутылку любимого вина. Детская комната работает весь вечер.",
+  showRsvp: true,
+  rsvpText: "Пожалуйста, подтвердите своё присутствие, чтобы мы успели всё подготовить.",
+};
+
 /** Верхняя граница схемы: столько данных ещё примет бэкенд. */
 const limits: Partial<InviteState> = {
   bride: repeatWords("Александрина", 120),
@@ -108,6 +132,7 @@ const limits: Partial<InviteState> = {
 export const captureFixtures = {
   limits,
   minimal,
+  realistic,
   overflow,
   "date-descenders": { date: "2026-09-19" },
 } satisfies Record<string, Partial<InviteState>>;

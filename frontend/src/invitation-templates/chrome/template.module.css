@@ -1103,3 +1103,38 @@
     gap: 11px;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.heroCopy,
+.closingCopy {
+  container-type: inline-size;
+}
+
+.heroCopy h1 span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.75));
+}
+
+.closingCopy h2 {
+  font-size: min(clamp(53px, 15vw, 92px), 100cqw / (var(--name-letters) * 0.75));
+}
+
+@media (min-width: 760px) {
+  .closingCopy h2 {
+    font-size: min(clamp(76px, 9vw, 138px), 100cqw / (var(--name-letters) * 0.75));
+  }
+}
+
+/* «Встретимся» — десять букв: в половине планшетной ширины крупный кегль за край колонки. */
+.venueCopy {
+  container-type: inline-size;
+}
+
+.venueCopy h2 {
+  font-size: min(clamp(50px, 14vw, 84px), 100cqw / 6);
+}
+
+@media (min-width: 760px) {
+  .venueCopy h2 {
+    font-size: min(clamp(64px, 7vw, 104px), 100cqw / 6);
+  }
+}

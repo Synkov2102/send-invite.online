@@ -9,6 +9,7 @@ import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
+  getNameFitStyle,
   GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -134,7 +135,10 @@ function HeroSection({
 }: Readonly<Pick<SkazkaTemplateProps, "coverImage" | "invite">>) {
   return (
     <section className={styles.hero} data-invite-section="hero">
-      <div className={styles.heroIntro}>
+      <div
+        className={styles.heroIntro}
+        style={getNameFitStyle([invite.groom, invite.bride])}
+      >
         <div className={styles.heroStack}>
           <p className={styles.heroKicker}>Жили-были</p>
           <h1

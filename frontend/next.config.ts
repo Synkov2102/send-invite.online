@@ -70,6 +70,10 @@ const nextConfig: NextConfig = {
         pathname: "/images/templates/**",
         search: "?v=20261102-1",
       },
+      {
+        pathname: "/images/templates/**",
+        search: "?v=20261208-1",
+      },
     ],
     remotePatterns: [
       {

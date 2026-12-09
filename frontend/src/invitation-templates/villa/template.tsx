@@ -7,6 +7,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "@/invitation-templates/registry";
 import {
+  getNameFitStyle,
   GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -71,7 +72,7 @@ export default function VillaTemplate({
       <article className={styles.shell} style={inviteVars} ref={shellRef}>
         <section className={styles.hero} data-invite-section="hero">
           <p className={styles.eyebrow}>Приглашение на свадьбу</p>
-          <h1 className={styles.names}>
+          <h1 className={styles.names} style={getNameFitStyle([invite.groom, invite.bride], 0)}>
             <span>{invite.groom}</span>
             <i>&</i>
             <span>{invite.bride}</span>

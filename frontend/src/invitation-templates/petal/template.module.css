@@ -665,3 +665,17 @@
     transition: none;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.heroTitle h1 {
+  container-type: inline-size;
+}
+
+.heroTitle h1 span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.6));
+}
+
+/* min-height через aspect-ratio растягивал финал шире узкого экрана. */
+.closing {
+  max-width: 100%;
+}

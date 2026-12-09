@@ -103,11 +103,22 @@ const collectLayoutProblems = () => {
     return `${node.tagName.toLowerCase()}${className}${text ? ` «${text}…»` : ""}`;
   };
 
+  // Если край обрезает сама карточка, декор может выходить за него намеренно, а текст — нет.
+  const cardClips = getComputedStyle(card).overflowX !== "visible";
+
+  const textRange = (node) => {
+    const range = document.createRange();
+
+    range.selectNodeContents(node);
+
+    return range;
+  };
+
   // Элемент внутри overflow:hidden обрезан осознанно — такие поддеревья пропускаем.
   const isInsideClippingBox = (node) => {
     let parent = node.parentElement;
 
-    while (parent && parent !== root && parent !== card.parentElement) {
+    while (parent && parent !== root && parent !== card) {
       if (getComputedStyle(parent).overflowX !== "visible") {
         return true;
       }
@@ -131,15 +142,27 @@ const collectLayoutProblems = () => {
       continue;
     }
 
+    const isLeafText =
+      node.children.length === 0 && (node.textContent ?? "").trim().length > 0;
+
+    // Блок текста бывает шире строк в нём: по обрезающей карточке судим о самих строках,
+    // если блок не обрезает их сам (многоточие).
+    const measured =
+      cardClips && isLeafText && getComputedStyle(node).overflowX === "visible"
+        ? [...textRange(node).getClientRects()]
+        : [rect];
+    const leavesCard = measured.some(
+      (box) => box.width > 0 && (box.right > cardRect.right + 1 || box.left < cardRect.left - 1),
+    );
+
     if (
-      (rect.right > cardRect.right + 1 || rect.left < cardRect.left - 1) &&
+      leavesCard &&
+      (!cardClips || (isLeafText && !node.closest("[aria-hidden='true']"))) &&
       !isInsideClippingBox(node)
     ) {
       escaping.push(describeNode(node));
     }
 
-    const isLeafText =
-      node.children.length === 0 && (node.textContent ?? "").trim().length > 0;
     const wraps = !["nowrap", "pre"].includes(style.whiteSpace);
 
     if (isLeafText && wraps && node.scrollWidth > node.clientWidth + 1) {

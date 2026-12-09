@@ -293,6 +293,8 @@ const templateMusicTrackIds: Record<string, string> = {
   "silk-monogram": "invitation-wedding-leberch-375839",
   "skazka-lubok": "slavic-folk-soulfuljamtracks-308126",
   "velvet-ticket": "wedding-romantic-paulyudin-155785",
+  "red-thread": "romantic-wedding-paulyudin-157981",
+  "heirloom-silver": "wedding-music-andriig-568195",
 };
 
 export function getEditorMusicTrackByUrl(audioUrl: string) {

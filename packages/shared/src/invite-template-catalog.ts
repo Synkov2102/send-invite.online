@@ -21,6 +21,7 @@ export type TemplateKind =
   | "terra"
   | "ribbon"
   | "sol"
+  | "heirloom"
   | "lace"
   | "alpine"
   | "aqua"
@@ -38,6 +39,7 @@ export type TemplateKind =
   | "scribble"
   | "silk"
   | "skazka"
+  | "thread"
   | "voyage"
   | "velvet"
   | "villa";
@@ -297,6 +299,62 @@ const velvetEditorPreset: Partial<InviteState> = {
   rsvpText: "Пожалуйста, подтвердите присутствие — ваш ответ поможет нам сохранить для вас место за общим столом.",
   rsvpDate: "2027-06-11",
   paletteId: "crimson-rosewood",
+};
+
+const threadEditorPreset: Partial<InviteState> = {
+  bride: "Ирина",
+  groom: "Михаил",
+  date: "2027-06-18",
+  time: "12:00",
+  city: "Москва",
+  venue: "Ресторан Royal",
+  address: "ул. Октябрьская, 18",
+  mapUrl: "https://yandex.ru/maps/?text=%D0%A0%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20Royal%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+  lead: "Приглашаем вас разделить с нами радостный день, в который мы станем семьёй!",
+  dressCode: "Мы очень долго готовились к свадьбе и будем рады, если вы поддержите наше цветовое решение в своих образах.",
+  dressCodeColors: ["#8a1117", "#e2b08f", "#6f8a2f", "#666666"],
+  schedule: [
+    { time: "12:00", title: "Сбор гостей", description: "Время пролетит незаметно за играми и общением с другими гостями" },
+    { time: "14:00", title: "Церемония", description: "Будет много танцев, веселья, поздравлений и, конечно, любви" },
+    { time: "18:00", title: "Праздничный ужин", description: "Тёплые тосты, живая музыка и любимые блюда" },
+    { time: "21:00", title: "Окончание", description: "Вы станете свидетелями создания новой семьи — нашей семьи" },
+  ],
+  showGroupChat: true,
+  groupChatUrl: "https://t.me/+thread-guests",
+  groupChatText: "В чате гостей появятся новости дня, детали маршрута и фотографии после праздника.",
+  showAdditionalInfo: true,
+  additionalInfo: "Главное для нас — ваше присутствие. Если захочется сделать подарок, мы будем рады конверту на мечту о путешествии.",
+  rsvpText: "Подтвердите, пожалуйста, своё участие в торжестве.",
+  rsvpDate: "2027-05-18",
+  paletteId: "thread-garnet",
+};
+
+const heirloomEditorPreset: Partial<InviteState> = {
+  bride: "Валерия",
+  groom: "Георгий",
+  date: "2027-09-18",
+  time: "16:00",
+  city: "Московская область",
+  venue: "Усадьба Середниково",
+  address: "деревня Лигачёво, 1",
+  mapUrl: "https://yandex.ru/maps/?text=%D0%A3%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0%20%D0%A1%D0%B5%D1%80%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%BE",
+  lead: "Приглашаем вас разделить с нами самый важный день — день, с которого начнётся история нашей семьи.",
+  dressCode: "Будем признательны, если вы поддержите настроение вечера и выберете наряд в этих оттенках.",
+  dressCodeColors: ["#f3ebde", "#cdbba3", "#a39a8d", "#7c8069", "#4d4036"],
+  schedule: [
+    { time: "16:00", title: "Сбор гостей", description: "Игристое, лёгкие закуски и прогулка по парку" },
+    { time: "17:00", title: "Церемония", description: "Скажем друг другу «да» в парадном зале" },
+    { time: "18:00", title: "Ужин при свечах", description: "Тосты, живая музыка и семейные истории" },
+    { time: "22:00", title: "Торт и салют", description: "Последний танец под огнями" },
+  ],
+  showGroupChat: true,
+  groupChatUrl: "https://t.me/+heirloom-guests",
+  groupChatText: "В чате гостей — маршрут, новости дня и фотографии после праздника.",
+  showAdditionalInfo: true,
+  additionalInfo: "Вместо букета подарите нам бутылку любимого вина — откроем её вместе на первую годовщину.",
+  rsvpText: "Подтвердите, пожалуйста, своё присутствие.",
+  rsvpDate: "2027-08-18",
+  paletteId: "heirloom-linen",
 };
 
 const chromeEditorPreset: Partial<InviteState> = {
@@ -1433,6 +1491,68 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
       additionalInfo:
         "Пожалуйста, не ломайте голову над подарком — мы будем рады вашему вкладу в наше свадебное путешествие.",
       showRsvp: true,
+    },
+  },
+  {
+    id: "red-thread",
+    name: "Красная нить",
+    description:
+      "Бордовая обложка с чёрно-белым снимком, одна рукописная нить через всю страницу, обведённая от руки дата и программа вдоль извилистой линии.",
+    coverType: "arch",
+    kind: "thread",
+    editorReady: true,
+    editorPreset: threadEditorPreset,
+    defaultPaletteId: "thread-garnet",
+    recommendedPaletteIds: [
+      "thread-garnet",
+      "crimson-paper",
+      "scribble-cherry",
+      "aqua-splash",
+      "crimson-black-tie",
+      "crimson-plum-orchid",
+      "scribble-pine",
+      "scribble-graphite",
+      "scribble-petrol",
+      "scribble-terracotta",
+    ],
+    tags: ["рукописный", "минимализм"],
+    screenshot: "/images/templates/red-thread-mobile.webp?v=20261208-1",
+    preview: {
+      background: "#8a1117",
+      surface: "#ffffff",
+      ink: "#3a1a1c",
+      accent: "#8a1117",
+    },
+  },
+  {
+    id: "heirloom-silver",
+    name: "Фамильное серебро",
+    description:
+      "Хрустальная люстра и портрет в старинной овальной раме, живое кружево, адрес на серебряном подносе, жемчуг и карманные часы у программы дня.",
+    coverType: "arch",
+    kind: "heirloom",
+    editorReady: true,
+    editorPreset: heirloomEditorPreset,
+    defaultPaletteId: "heirloom-linen",
+    recommendedPaletteIds: [
+      "heirloom-linen",
+      "heirloom-pearl",
+      "heirloom-chocolate",
+      "heirloom-emerald",
+      "heirloom-sage",
+      "heirloom-wine",
+      "heirloom-powder",
+      "heirloom-midnight",
+      "heirloom-mist",
+      "heirloom-noir",
+    ],
+    tags: ["винтаж", "кружево"],
+    screenshot: "/images/templates/heirloom-silver-mobile.webp",
+    preview: {
+      background: "#c6b8a6",
+      surface: "#fffcf5",
+      ink: "#3d342a",
+      accent: "#7d664b",
     },
   },
 ];

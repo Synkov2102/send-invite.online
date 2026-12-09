@@ -8,6 +8,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import {
+  getNameFitStyle,
   GuestLeadGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -153,7 +154,11 @@ export default function ScribbleTemplate({
           <figure className={styles.cutout}>
             <Photo alt={`${invite.groom} и ${invite.bride}`} priority src={coverImage} />
           </figure>
-          <div className={styles.nameNotes} aria-label={`${invite.groom} и ${invite.bride}`}>
+          <div
+            aria-label={`${invite.groom} и ${invite.bride}`}
+            className={styles.nameNotes}
+            style={getNameFitStyle([invite.groom, invite.bride])}
+          >
             <span>{invite.groom}</span>
             <Heart />
             <span>{invite.bride}</span>

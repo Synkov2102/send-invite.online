@@ -4,6 +4,7 @@ import type { TemplateKind } from "@/lib/invite-templates";
 export const socialImageFonts = {
   serif: { file: "cormorant-garamond.ttf", weight: 500 },
   script: { file: "great-vibes.ttf", weight: 400 },
+  display: { file: "playfair-display-italic.ttf", weight: 500 },
   condensed: { file: "oswald.ttf", weight: 500 },
   slavic: { file: "ponomar.ttf", weight: 400 },
 } as const;
@@ -30,6 +31,8 @@ export const socialImageStyles: Record<TemplateKind, { font: Font; size: number 
   memoir: { font: "serif", size: 100 },
   chapter: { font: "serif", size: 102 },
   scribble: { font: "script", size: 112 },
+  thread: { font: "display", size: 108 },
+  heirloom: { font: "script", size: 112 },
   manor: { font: "serif", size: 104 },
   skazka: { font: "slavic", size: 86 },
   petal: { font: "serif", size: 104 },
@@ -259,6 +262,48 @@ function renderDecoration({
           ))}
           <path
             d="M545 125Q575 110 600 125Q625 110 655 125V165Q625 150 600 165Q575 150 545 165ZM600 125V165"
+            fill="none"
+            stroke={p.accent}
+            strokeWidth="2"
+          />
+        </g>
+      );
+    case "heirloom":
+      return (
+        <g>
+          {paper}
+          <path
+            d="M122 74H1078A34 34 0 0 0 1112 108V522A34 34 0 0 0 1078 556H122A34 34 0 0 0 88 522V108A34 34 0 0 0 122 74Z"
+            fill="none"
+            stroke={p.accent}
+            strokeWidth="2"
+          />
+          <ellipse
+            cx="600"
+            cy="74"
+            rx="20"
+            ry="26"
+            fill={p.surface}
+            stroke={p.accent}
+            strokeWidth="3"
+          />
+          <ellipse
+            cx="600"
+            cy="556"
+            rx="20"
+            ry="26"
+            fill={p.surface}
+            stroke={p.accent}
+            strokeWidth="3"
+          />
+        </g>
+      );
+    case "thread":
+      return (
+        <g>
+          {paper}
+          <path
+            d="M52 118C230 78 330 150 470 112S690 70 790 110 940 150 1148 100M52 520C220 560 340 486 520 524S760 570 900 520 1060 490 1148 530"
             fill="none"
             stroke={p.accent}
             strokeWidth="2"
