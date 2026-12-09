@@ -607,3 +607,16 @@
 .names span {
   font-size: min(1em, 100cqw / (var(--name-letters) * 0.82));
 }
+
+/* На узком экране длинное слово программы («Фотографирование») переносится по слогам, а не по буквам. */
+.timeline h3 {
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 3;
+}
+
+/* «13:30» шире 50px и рвался по буквам. */
+@media (max-width: 359px) {
+  .timeline li {
+    grid-template-columns: 54px minmax(0, 1fr);
+  }
+}
