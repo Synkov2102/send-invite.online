@@ -725,3 +725,12 @@
     line-height: 0.8;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.heroCopy {
+  container-type: inline-size;
+}
+
+.heroCopy h1 span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.7));
+}

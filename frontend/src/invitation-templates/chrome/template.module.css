@@ -1103,3 +1103,23 @@
     gap: 11px;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.heroCopy,
+.closingCopy {
+  container-type: inline-size;
+}
+
+.heroCopy h1 span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.75));
+}
+
+.closingCopy h2 {
+  font-size: min(clamp(53px, 15vw, 92px), 100cqw / (var(--name-letters) * 0.75));
+}
+
+@media (min-width: 760px) {
+  .closingCopy h2 {
+    font-size: min(clamp(76px, 9vw, 138px), 100cqw / (var(--name-letters) * 0.75));
+  }
+}

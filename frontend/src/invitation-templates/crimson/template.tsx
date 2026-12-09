@@ -8,7 +8,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
-import { GuestGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
+import { getNameFitStyle, GuestGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
 import styles from "./template.module.css";
 
 type CrimsonTemplateProps = {
@@ -78,7 +78,7 @@ function HeroSection({
         <span>свадьба</span>
         <span>жизнь</span>
       </div>
-      <div className={styles.heroCopy}>
+      <div className={styles.heroCopy} style={getNameFitStyle([invite.groom, invite.bride], 0)}>
         <p>мы приглашаем вас на нашу свадьбу</p>
         <h1>
           <span>{invite.groom}</span>

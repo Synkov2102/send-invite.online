@@ -8,6 +8,7 @@ export {
   useInviteGuest,
 } from "./guest-context";
 export { InvitationGuestSeat } from "./guest-seat-block";
+export { getNameFitStyle } from "./name-fit";
 export {
   InvitationMusicPlayer,
   type InvitationMusicPlayerHandle,

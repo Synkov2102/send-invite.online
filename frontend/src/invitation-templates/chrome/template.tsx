@@ -9,7 +9,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
-import { GuestLeadGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
+import { getNameFitStyle, GuestLeadGreeting, InvitationGuestSeat, InvitationMusicPlayer, InvitationRsvpForm } from "@/invitation-templates/components";
 import {
   heroItem,
   heroSequence,
@@ -94,7 +94,11 @@ function HeroSection({
         <span>{invite.city}</span>
       </motion.div>
 
-      <motion.div className={styles.heroCopy} variants={heroItem}>
+      <motion.div
+        className={styles.heroCopy}
+        style={getNameFitStyle([invite.bride, invite.groom], 0)}
+        variants={heroItem}
+      >
         <p>Электронное приглашение</p>
         <h1>
           <span>{invite.bride}</span>
@@ -407,7 +411,7 @@ function ClosingSection({
         unoptimized={isRuntimeImageSource(coverImage)}
       />
       <div className={styles.closingShade} />
-      <div className={styles.closingCopy}>
+      <div className={styles.closingCopy} style={getNameFitStyle([invite.bride, invite.groom], 0)}>
         <span>До встречи</span>
         <h2>
           {invite.bride}

@@ -598,3 +598,12 @@
     transform: none;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.names {
+  container-type: inline-size;
+}
+
+.names span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.82));
+}

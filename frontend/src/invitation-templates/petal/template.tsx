@@ -6,6 +6,7 @@ import { formatDate, formatInviteDate } from "@/lib/invite-date";
 import { getYandexMapsUrl } from "@/lib/invite-map";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  getNameFitStyle,
   GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -105,6 +106,7 @@ export default function PetalTemplate({
               className={
                 invite.groom.length + invite.bride.length > 40 ? styles.heroTitleLong : undefined
               }
+              style={getNameFitStyle([invite.groom, invite.bride], 0)}
             >
               <span>{invite.groom}</span>
               <em>&</em>

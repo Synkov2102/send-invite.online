@@ -1028,3 +1028,12 @@
     animation: none;
   }
 }
+
+/* Имя уменьшается, если его самое длинное слово не помещается в строку (getNameFitStyle). */
+.heroIntro {
+  container-type: inline-size;
+}
+
+.heroTitle span {
+  font-size: min(1em, 100cqw / (var(--name-letters) * 0.56));
+}

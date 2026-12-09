@@ -10,6 +10,7 @@ import type { InviteState } from "@/lib/invite-state";
 import type { InviteVars } from "@/lib/invite-theme";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import {
+  getNameFitStyle,
   GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -76,17 +77,6 @@ function formatLongDate(value: string) {
 
 /* Снимки у подноса мельче портретов в рамах. */
 const snapshotSizes = "(max-width: 640px) 60vw, 380px";
-
-/* Самое длинное неразрывное слово в именах: по нему уменьшается кегль обложки.
-   Заглавные после первой буквы шире строчных, поэтому весят больше. */
-function getLongestNamePart(...names: string[]) {
-  const parts = names.join(" ").match(/[^\s-]+-?/g) ?? [];
-
-  return Math.max(
-    1,
-    ...parts.map((part) => part.length + (part.slice(1).match(/\p{Lu}/gu)?.length ?? 0) * 0.4),
-  );
-}
 
 function isRuntimeImageSource(src: string) {
   return src.startsWith("data:") || src.startsWith("/api/");
@@ -214,12 +204,7 @@ export default function HeirloomTemplate({
               />
             ))}
           </div>
-          <h1
-            className={styles.names}
-            style={
-              { "--name-length": getLongestNamePart(invite.groom, invite.bride) } as CSSProperties
-            }
-          >
+          <h1 className={styles.names} style={getNameFitStyle([invite.groom, invite.bride])}>
             <span>{invite.groom}</span>
             <span>{invite.bride}</span>
           </h1>

@@ -8,6 +8,7 @@ import { getYandexMapsUrl } from "@/lib/invite-map";
 import { getSafeHttpUrl } from "@/lib/safe-url";
 import type { SharedTemplateViewProps } from "../registry";
 import {
+  getNameFitStyle,
   GuestGreeting,
   InvitationAdditionalInfoBlock,
   InvitationDressCodeBlock,
@@ -148,7 +149,7 @@ export default function TerraTemplate({
       <article ref={rootRef} className={styles.shell} style={inviteVars}>
         <Ticker />
         <section className={styles.hero} data-invite-section="hero cover">
-          <h1>
+          <h1 style={getNameFitStyle([invite.groom, `& ${invite.bride}`], 0)}>
             <span className={styles.nameLine}>
               <span>{invite.groom}</span>
             </span>{" "}

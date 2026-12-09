@@ -236,7 +236,7 @@
   /* Буква занимает до 0.615em: имена от девяти букв уменьшаются, чтобы не рваться посреди слова. */
   font-size: max(
     30px,
-    min(clamp(48px, 14.6cqw, 84px), min(80cqw, 478px) / (var(--name-length) * 0.615))
+    min(clamp(48px, 14.6cqw, 84px), min(80cqw, 478px) / (var(--name-letters) * 0.615))
   );
 }
 .names span {
