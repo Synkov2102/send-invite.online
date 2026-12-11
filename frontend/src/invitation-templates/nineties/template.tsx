@@ -312,20 +312,22 @@ export default function NinetiesTemplate({
           </h1>
           <figure className={styles.tv}>
             <div className={styles.screen}>
-              <Photo
-                alt={couple}
-                priority
-                sizes="(max-width: 640px) 70vw, 440px"
-                src={coverImage}
-              />
-              <span aria-hidden className={styles.osd}>
-                ▶ PLAY
-              </span>
-              {stamp ? (
-                <span aria-hidden className={styles.stamp}>
-                  {stamp}
+              <div className={styles.screenContent}>
+                <Photo
+                  alt={couple}
+                  priority
+                  sizes="(max-width: 640px) 70vw, 440px"
+                  src={coverImage}
+                />
+                <span aria-hidden className={styles.osd}>
+                  ▶ PLAY
                 </span>
-              ) : null}
+                {stamp ? (
+                  <span aria-hidden className={styles.stamp}>
+                    {stamp}
+                  </span>
+                ) : null}
+              </div>
             </div>
             <Decor className={styles.tvImage} name="tv" priority />
           </figure>

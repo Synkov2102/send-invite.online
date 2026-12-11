@@ -49,7 +49,13 @@ export function InvitationDressCodeBlock({
                 onClick={() => onColorSelect(color)}
               />
             ) : (
-              <span className={styles.swatch} style={{ backgroundColor: color }} title={color} />
+              <span
+                aria-label={`Цвет ${color}`}
+                className={styles.swatch}
+                role="img"
+                style={{ backgroundColor: color }}
+                title={color}
+              />
             )}
             <span className={styles.swatchLabel}>Цвет {index + 1}</span>
           </li>
