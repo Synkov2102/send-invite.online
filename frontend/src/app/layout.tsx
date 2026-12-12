@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import {
+  Caveat,
   Cormorant,
   Cormorant_Garamond,
   Geist,
@@ -7,6 +8,8 @@ import {
   Great_Vibes,
   Oswald,
   Playfair_Display,
+  Press_Start_2P,
+  Rubik,
 } from "next/font/google";
 import localFont from "next/font/local";
 import { AnalyticsGate } from "@/components/analytics-gate";
@@ -60,6 +63,28 @@ const inviteItalic = Cormorant({
   weight: "500",
 });
 
+/** Шаблон «Девяностые»: подпись маркером, округлый гротеск и пиксели экранного меню видика. */
+const inviteHand = Caveat({
+  preload: false,
+  variable: "--font-invite-hand",
+  subsets: ["cyrillic", "latin"],
+  weight: ["500", "700"],
+});
+
+const inviteRounded = Rubik({
+  preload: false,
+  variable: "--font-invite-rounded",
+  subsets: ["cyrillic", "latin"],
+  weight: ["400", "500", "700"],
+});
+
+const invitePixel = Press_Start_2P({
+  preload: false,
+  variable: "--font-invite-pixel",
+  subsets: ["cyrillic", "latin"],
+  weight: "400",
+});
+
 const inviteCondensed = Oswald({
   preload: false,
   variable: "--font-invite-condensed",
@@ -85,7 +110,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteDisplay.variable} ${inviteItalic.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inviteSerif.variable} ${inviteScript.variable} ${inviteDisplay.variable} ${inviteItalic.variable} ${inviteHand.variable} ${inviteRounded.variable} ${invitePixel.variable} ${inviteCondensed.variable} ${inviteSlavic.variable} h-full antialiased`}
     >
       <body className={`${headerBaseStyles.scope} min-h-full flex flex-col`}>
         <SmoothScroll />

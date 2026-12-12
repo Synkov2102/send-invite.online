@@ -33,6 +33,7 @@ export const socialImageStyles: Record<TemplateKind, { font: Font; size: number 
   scribble: { font: "script", size: 112 },
   thread: { font: "display", size: 108 },
   heirloom: { font: "script", size: 112 },
+  nineties: { font: "condensed", size: 96 },
   manor: { font: "serif", size: 104 },
   skazka: { font: "slavic", size: 86 },
   petal: { font: "serif", size: 104 },
@@ -296,6 +297,72 @@ function renderDecoration({
             stroke={p.accent}
             strokeWidth="3"
           />
+        </g>
+      );
+    case "nineties":
+      return (
+        <g>
+          {/* Ковёр: двойная кайма и бахрома сверху и снизу, посередине — открытка на скотче. */}
+          <rect
+            x="34"
+            y="40"
+            width="1132"
+            height="550"
+            fill="none"
+            stroke={p.photoText}
+            strokeWidth="3"
+          />
+          <rect
+            x="52"
+            y="58"
+            width="1096"
+            height="514"
+            fill="none"
+            stroke={p.photoText}
+            strokeWidth="1.5"
+            strokeDasharray="10 7"
+          />
+          {Array.from({ length: 57 }, (_, i) => (
+            <g key={i}>
+              <path d={`M${40 + i * 20} 0V36`} stroke={p.photoText} strokeWidth="3" opacity="0.8" />
+              <path
+                d={`M${40 + i * 20} 594V630`}
+                stroke={p.photoText}
+                strokeWidth="3"
+                opacity="0.8"
+              />
+            </g>
+          ))}
+          <g transform="rotate(-2 600 315)">
+            <rect x="170" y="128" width="860" height="374" fill={p.surface} />
+            <rect
+              x="188"
+              y="146"
+              width="824"
+              height="338"
+              fill="none"
+              stroke={p.line}
+              strokeWidth="1.5"
+            />
+            <rect
+              x="140"
+              y="112"
+              width="110"
+              height="34"
+              fill="#fffae1"
+              opacity="0.6"
+              transform="rotate(-30 195 129)"
+            />
+            <rect
+              x="950"
+              y="112"
+              width="110"
+              height="34"
+              fill="#fffae1"
+              opacity="0.6"
+              transform="rotate(30 1005 129)"
+            />
+          </g>
         </g>
       );
     case "thread":

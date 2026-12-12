@@ -3,7 +3,7 @@
 import { Button, Checkbox, CheckboxGroup, Input, Radio, RadioGroup } from "@heroui/react";
 import { useEffect, useId, useState } from "react";
 import "@/styles/heroui.css";
-import { formatDate } from "@/lib/invite-date";
+import { formatDate, parseDate } from "@/lib/invite-date";
 import type { InviteRsvpQuestion } from "@/lib/invite-state";
 import { getGuestPersonLabel } from "@/lib/invite-guest-types";
 import { useInviteGuest } from "./guest-context";
@@ -56,11 +56,18 @@ export function InvitationRsvpForm({
   const [savedResponse, setSavedResponse] = useState(guest?.response ?? null);
   // By the guest's clock, so only after mount: the server's may be a day behind or ahead.
   const [isDatePast, setIsDatePast] = useState(false);
+  const hasRsvpDate = Boolean(rsvpDate) && !Number.isNaN(parseDate(rsvpDate).getTime());
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the guest's clock is known only in the browser
-    setIsDatePast(isRsvpDatePast(rsvpDate));
-  }, [rsvpDate]);
+    setIsDatePast(hasRsvpDate && isRsvpDatePast(rsvpDate));
+  }, [hasRsvpDate, rsvpDate]);
+  // Answers are still taken after the date: don't promise a deadline that has passed.
+  const deadlineHint = !hasRsvpDate
+    ? ""
+    : isDatePast
+      ? "Срок ответа прошёл, но ответить или изменить ответ ещё можно."
+      : `Ответ можно изменить до ${formatDate(rsvpDate)}`;
   // Personal links skip the name field; the numbering of later sections follows.
   const firstQuestionStep = guest ? (askAttendance ? 2 : 1) : 2;
   // A family already ticks who comes: the couple's «Сможете ли вы присутствовать?»
@@ -361,13 +368,13 @@ export function InvitationRsvpForm({
           <span>Отправить ответ</span>
           <span aria-hidden="true">→</span>
         </Button>
-        <p className={styles.helper}>
-          {savedResponse ? "Вы уже ответили. " : ""}
-          {/* Answers are still taken after the date: don't promise a deadline that has passed. */}
-          {isDatePast
-            ? "Срок ответа прошёл, но ответить или изменить ответ ещё можно."
-            : `Ответ можно изменить до ${formatDate(rsvpDate)}`}
-        </p>
+        {savedResponse || deadlineHint ? (
+          <p className={styles.helper}>
+            {savedResponse ? "Вы уже ответили." : ""}
+            {savedResponse && deadlineHint ? " " : ""}
+            {deadlineHint}
+          </p>
+        ) : null}
         {error ? (
           <p className={styles.status} role="alert">
             {error}

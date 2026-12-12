@@ -22,6 +22,7 @@ export type TemplateKind =
   | "ribbon"
   | "sol"
   | "heirloom"
+  | "nineties"
   | "lace"
   | "alpine"
   | "aqua"
@@ -355,6 +356,46 @@ const heirloomEditorPreset: Partial<InviteState> = {
   rsvpText: "Подтвердите, пожалуйста, своё присутствие.",
   rsvpDate: "2027-08-18",
   paletteId: "heirloom-linen",
+};
+
+const ninetiesEditorPreset: Partial<InviteState> = {
+  bride: "Наташа",
+  groom: "Серёжа",
+  date: "2027-08-21",
+  time: "15:00",
+  city: "Москва",
+  venue: "Ресторан «Огонёк»",
+  address: "Мичуринский проспект, 12",
+  mapUrl:
+    "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D0%B8%D1%87%D1%83%D1%80%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%2012",
+  lead: "Перематываем плёнку в девяностые: ковёр на стене, кассеты, медляк под зеркальным шаром. Приходите разделить с нами день, когда мы станем семьёй.",
+  dressCode:
+    "Достаньте из шкафа самое яркое: малиновый пиджак, джинсовка, лосины и начёс приветствуются.",
+  dressCodeColors: ["#8e1f2b", "#1f3f8a", "#147a74", "#e0a526", "#2b2523"],
+  schedule: [
+    {
+      time: "15:00",
+      title: "Сбор гостей",
+      description: "Лимонад «Буратино», бутерброды со шпротами и фото на фоне ковра",
+    },
+    {
+      time: "16:00",
+      title: "Регистрация",
+      description: "Скажем друг другу «да» под марш Мендельсона",
+    },
+    { time: "17:00", title: "Банкет", description: "Оливье, тосты и конкурсы от тамады" },
+    { time: "20:00", title: "Дискотека", description: "Хиты девяностых, медляк и танцы до утра" },
+  ],
+  showGroupChat: true,
+  groupChatUrl: "https://t.me/+nineties-guests",
+  groupChatText: "В чате гостей — плейлист вечера, маршрут и фотографии после праздника.",
+  showAdditionalInfo: true,
+  additionalInfo:
+    "Цветы дарить не нужно — лучше принесите свою любимую кассету или фото из девяностых для нашего семейного альбома.",
+  rsvpText:
+    "Подтвердите, пожалуйста, своё присутствие — как в старые добрые, только без звонка на домашний.",
+  rsvpDate: "2027-07-21",
+  paletteId: "nineties-ruby",
 };
 
 const chromeEditorPreset: Partial<InviteState> = {
@@ -1553,6 +1594,35 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
       surface: "#fffcf5",
       ink: "#3d342a",
       accent: "#7d664b",
+    },
+  },
+  {
+    id: "nineties-carpet",
+    name: "Девяностые",
+    description:
+      "Ковёр на стене и телевизор с вашим фото, вращающийся зеркальный шар, отрывной календарь, программа дня трек-листом на кассете, крышки от лимонада в дресс-коде и пейджер у анкеты.",
+    coverType: "arch",
+    kind: "nineties",
+    editorReady: true,
+    editorPreset: ninetiesEditorPreset,
+    defaultPaletteId: "nineties-ruby",
+    recommendedPaletteIds: [
+      "nineties-ruby",
+      "nineties-emerald",
+      "nineties-navy",
+      "nineties-mustard",
+      "nineties-raspberry",
+      "nineties-chocolate",
+      "nineties-teal",
+      "nineties-plum",
+    ],
+    tags: ["ретро", "90-е"],
+    screenshot: "/images/templates/nineties-carpet-mobile.webp",
+    preview: {
+      background: "#7c1d1b",
+      surface: "#f8f2e4",
+      ink: "#27201b",
+      accent: "#28509e",
     },
   },
 ];

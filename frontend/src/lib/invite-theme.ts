@@ -134,6 +134,12 @@ export const heirloomImages = {
   venue: "/images/heirloom-silver-venue.webp",
 } as const;
 
+export const ninetiesImages = {
+  cover: "/images/nineties-carpet-cover.webp",
+  portrait: "/images/nineties-carpet-portrait.webp",
+  venue: "/images/nineties-carpet-venue.webp",
+} as const;
+
 export const scribbleImages = {
   cover: "/images/handwritten-note-cover.webp",
   portrait: "/images/handwritten-note-portrait.webp",
@@ -209,6 +215,7 @@ export const templateImagesByKind: Record<TemplateKind, TemplateImageSet> = {
   silk: silkImages,
   skazka: skazkaImages,
   heirloom: heirloomImages,
+  nineties: ninetiesImages,
   thread: threadImages,
   velvet: velvetImages,
 };
