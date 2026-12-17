@@ -22,6 +22,7 @@ export type TemplateKind =
   | "ribbon"
   | "sol"
   | "heirloom"
+  | "glass"
   | "nineties"
   | "lace"
   | "alpine"
@@ -1623,6 +1624,60 @@ export const inviteTemplateCatalog: InviteTemplateDefinition[] = [
       surface: "#f8f2e4",
       ink: "#27201b",
       accent: "#28509e",
+    },
+  },
+  {
+    id: "glass-flower",
+    name: "Цветок под стеклом",
+    description:
+      "Белый тюльпан за рифлёным стеклом, матовые поверхности и прозрачные линзы с параллаксом.",
+    coverType: "arch",
+    kind: "glass",
+    editorReady: true,
+    defaultPaletteId: "glass-graphite",
+    recommendedPaletteIds: [
+      "glass-graphite",
+      "glass-smoke",
+      "glass-sepia",
+      "glass-emerald",
+      "glass-sapphire",
+      "glass-amethyst",
+      "glass-rose",
+      "glass-garnet",
+      "glass-amber",
+      "glass-olive",
+    ],
+    tags: ["монохром", "цветы"],
+    screenshot: "/images/templates/glass-flower-mobile.webp",
+    preview: {
+      background: "#1d1d1e",
+      surface: "#f3eee7",
+      ink: "#242224",
+      accent: "#514b48",
+    },
+    editorPreset: {
+      groom: "Лев",
+      bride: "Алиса",
+      date: "2027-06-19",
+      time: "16:00",
+      city: "Москва",
+      venue: "Старинная оранжерея",
+      address: "Проспект Мира, 26",
+      mapUrl: "https://yandex.ru/maps/?text=Москва%2C%20Проспект%20Мира%2C%2026",
+      lead: "Мы женимся и хотим провести этот день среди близких. Приезжайте обнять нас, поднять первый бокал и остаться на танцы.",
+      schedule: [
+        { time: "16:00", title: "Сбор гостей", description: "Встречаемся в оранжерее и знакомимся за бокалом игристого." },
+        { time: "16:30", title: "Церемония", description: "Момент, ради которого мы все собрались." },
+        { time: "17:30", title: "Ужин", description: "Садимся за общий стол. Дальше — тосты и танцы." },
+      ],
+      dressCode: "Будем рады, если вы выберете чёрный, графитовый или серебристый наряд.",
+      dressCodeColors: ["#1d1d1e", "#494749", "#8c8885", "#c5c1bb"],
+      showAdditionalInfo: true,
+      additionalInfo: "Если захотите сделать нам подарок, будем рады вкладу в наше первое семейное путешествие.",
+      showRsvp: true,
+      rsvpDate: "2027-06-05",
+      rsvpText: "Расскажите, получится ли у вас приехать. Мы учтём ваши ответы при подготовке ужина.",
+      paletteId: "glass-graphite",
     },
   },
 ];
