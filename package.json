@@ -22,6 +22,7 @@
     "test:backend": "npm run test --workspace invite-backend",
     "test:frontend": "npm run test:unit --workspace frontend",
     "test:templates": "npm run test:templates --workspace frontend",
+    "check:previews": "node --require tsx/cjs frontend/scripts/check-template-previews.cjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"
