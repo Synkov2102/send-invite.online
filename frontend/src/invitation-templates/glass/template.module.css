@@ -7,6 +7,7 @@
   --glass-light: var(--invite-photo-text);
   --glass-rule: color-mix(in srgb, currentColor 28%, transparent);
   --glass-serif: var(--font-invite-serif), Georgia, serif;
+  --glass-script: var(--font-invite-script), cursive;
   --glass-italic: var(--font-invite-italic), Georgia, serif;
   --glass-sans: var(--font-invite-rounded), Arial, sans-serif;
   --glass-gutter: clamp(22px, 7.5cqw, 64px);
@@ -146,12 +147,13 @@
 }
 .signature h1 {
   margin: var(--glass-space) auto;
-  font: 400 clamp(32px, min(14.4cqw, 124cqw / var(--name-length)), 98px)/0.98 var(--glass-serif);
-  letter-spacing: -0.045em;
+  font: 400 clamp(32px, min(15.1cqw, 124cqw / var(--name-length)), 98px)/1.08 var(--glass-script);
+  letter-spacing: normal;
   text-wrap: balance;
 }
 .signature em {
-  font: italic 400 0.68em/1 var(--glass-italic);
+  margin-inline: 0.08em;
+  font: 400 0.74em/1 var(--glass-script);
 }
 .signature time {
   display: inline-flex;
@@ -223,9 +225,9 @@
 .content .shared > h2 {
   margin: 0;
   color: inherit;
-  font: italic 500 clamp(38px, 11cqw, 60px) / 1.03 var(--glass-italic);
+  font: 400 clamp(38px, 11.5cqw, 60px) / 1.13 var(--glass-script);
   text-wrap: balance;
-  letter-spacing: -0.026em;
+  letter-spacing: normal;
 }
 
 .content p,
@@ -334,7 +336,7 @@
   flex: none;
   text-align: right;
   font-size: clamp(35px, 10.6cqw, 58px);
-  line-height: 0.94;
+  line-height: 1.1;
 }
 .schedule {
   display: grid;
@@ -417,7 +419,8 @@
 }
 .venueName {
   margin: 0 0 8px;
-  font: italic 500 clamp(38px, 8cqw, 58px)/1 var(--glass-italic);
+  font: 400 clamp(38px, 8cqw, 58px)/1.13 var(--glass-script);
+  letter-spacing: normal;
 }
 
 .link {
@@ -640,8 +643,8 @@
 }
 .signoff h2 {
   margin: 0;
-  font: 400 clamp(46px, 13cqw, 88px)/1.02 var(--glass-serif);
-  letter-spacing: -0.045em;
+  font: 400 clamp(46px, 13cqw, 88px)/1.13 var(--glass-script);
+  letter-spacing: normal;
   text-wrap: balance;
 }
 
@@ -829,14 +832,14 @@
     justify-items: center;
     width: 100%;
     margin: var(--glass-group) 0;
-    font-size: clamp(32px, min(8.2cqw, 58cqw / var(--name-length)), 148px);
+    font-size: clamp(32px, min(9.2cqw, 58cqw / var(--name-length)), 99px);
   }
   .signature h1 span {
     max-width: 100%;
     min-width: 0;
   }
   .signature em {
-    font-size: 0.52em;
+    font-size: 0.55em;
     line-height: 0.85;
   }
   .light,
@@ -950,7 +953,7 @@
   }
   .content h2,
   .content .shared > h2 {
-    font-size: clamp(44px, 4.8cqw, 66px);
+    font-size: clamp(44px, 5.55cqw, 60px);
   }
 }
 
