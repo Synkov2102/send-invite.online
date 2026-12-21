@@ -1,1 +1,7 @@
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    *[!0]*) node --require tsx/cjs frontend/scripts/check-template-previews.cjs "$local_sha" || exit 1 ;;
+  esac
+done
+
 npm run lint

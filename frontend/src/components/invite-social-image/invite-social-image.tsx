@@ -33,6 +33,7 @@ export const socialImageStyles: Record<TemplateKind, { font: Font; size: number 
   scribble: { font: "script", size: 112 },
   thread: { font: "display", size: 108 },
   heirloom: { font: "script", size: 112 },
+  glass: { font: "display", size: 104 },
   nineties: { font: "condensed", size: 96 },
   manor: { font: "serif", size: 104 },
   skazka: { font: "slavic", size: 86 },
@@ -51,6 +52,8 @@ function renderDecoration({
   const heart = "M0 18 C-65 -24 -38 -62 0 -28 C38 -62 65 -24 0 18Z";
 
   switch (kind) {
+    case "glass":
+      return paper;
     case "alpine":
       return (
         <g>

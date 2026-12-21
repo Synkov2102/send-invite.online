@@ -305,6 +305,7 @@ const templateMusicTrackIds: Record<string, string> = {
   "red-thread": "romantic-wedding-paulyudin-157981",
   "heirloom-silver": "wedding-music-andriig-568195",
   "nineties-carpet": "retro-electro-aries-beats-263360",
+  "glass-flower": "wedding-the-mountain-455512",
 };
 
 export function getEditorMusicTrackByUrl(audioUrl: string) {

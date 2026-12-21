@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { copyFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -11,6 +12,7 @@ const baseUrl = (process.env.TEMPLATE_CAPTURE_URL ?? "http://localhost:3000").re
 const require = createRequire(import.meta.url);
 const { inviteTemplateCatalog } = require("@invite/shared");
 const templateId = process.env.TEMPLATE_CAPTURE_TEMPLATE;
+const missingOnly = process.argv.includes("--missing-only");
 const templates = inviteTemplateCatalog.filter(
   (template) => template.editorReady && (!templateId || template.id === templateId),
 );
@@ -50,6 +52,8 @@ for (const template of templates) {
   await mkdir(templateDir, { recursive: true });
 
   for (const paletteId of template.recommendedPaletteIds) {
+    if (missingOnly && existsSync(path.join(templateDir, `${paletteId}.webp`))) continue;
+
     const url = `${baseUrl}/templates/capture/${template.id}?palette=${encodeURIComponent(paletteId)}`;
 
     await page.goto(url, { waitUntil: "networkidle", timeout: 120_000 });
@@ -80,6 +84,7 @@ for (const template of templates) {
   }
 
   // Карточка каталога (`screenshot` в inviteTemplateCatalog) — копия дефолтной палитры.
+  if (missingOnly && existsSync(path.join(templatesDir, `${template.id}-mobile.webp`))) continue;
   await copyFile(
     path.join(templateDir, `${template.defaultPaletteId}.webp`),
     path.join(templatesDir, `${template.id}-mobile.webp`),
