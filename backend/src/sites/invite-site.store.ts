@@ -182,8 +182,8 @@ export class InviteSiteStore {
     await this.ensureIndexes();
 
     const collection = await this.getSitesCollection();
-    const result = await collection.findOneAndUpdate(
-      { id },
+    const result = await collection.updateOne(
+      { id, isPaid: { $ne: true } },
       {
         $set: {
           isPaid: true,
@@ -191,9 +191,8 @@ export class InviteSiteStore {
           updatedAt: new Date().toISOString(),
         },
       },
-      { returnDocument: "after" },
     );
 
-    return result ? toSite(result) : null;
+    return result.modifiedCount === 1;
   }
 }

@@ -8,6 +8,7 @@ const editorMediaStoreName = "media";
 const editorMusicStorageKey = "current-music";
 
 export type EditorDraft = {
+  templateId?: string;
   customPalette: InvitePalette;
   hasLocalMusic: boolean;
   invite: InviteState;
@@ -16,6 +17,7 @@ export type EditorDraft = {
 
 /** Raw localStorage envelope: version 1 drafts are still read and migrated to 2. */
 type StoredDraft = {
+  templateId?: unknown;
   customPalette?: unknown;
   hasLocalMusic?: unknown;
   invite?: unknown;
@@ -131,6 +133,7 @@ export function readEditorDraft(): EditorDraft | null {
       isInviteSitePalette(draft.customPalette)
     ) {
       return {
+        templateId: typeof draft.templateId === "string" ? draft.templateId : undefined,
         customPalette: draft.customPalette,
         hasLocalMusic:
           (draft.version === 2 && draft.hasLocalMusic === true) ||

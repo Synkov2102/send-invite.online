@@ -148,7 +148,7 @@ describe("PaymentsService", () => {
     sites = {
       createDraftForCheckout: jest.fn().mockResolvedValue({ id: "site-1" }),
       updateDraftForCheckout: jest.fn().mockResolvedValue({ id: "site-1" }),
-      publishAfterPayment: jest.fn().mockResolvedValue({ id: "site-1" }),
+      publishAfterPayment: jest.fn().mockResolvedValue(true),
       siteExists: jest.fn().mockResolvedValue(true),
     };
     promoService = {
@@ -494,7 +494,46 @@ describe("PaymentsService", () => {
       });
     });
 
+    it("retries publication when the first notification saved payment but publication failed", async () => {
+      const order = makeOrder();
+      const paid = { ...order, status: "paid" as const, paidAt: "2026-01-01T01:00:00.000Z" };
+      orders.getOrderByInvoice.mockResolvedValue(paid).mockResolvedValueOnce(order);
+      orders.markPaidIfPending.mockResolvedValueOnce(paid);
+      sites.publishAfterPayment
+        .mockResolvedValue(false)
+        .mockRejectedValueOnce(new Error("Publication failed"))
+        .mockResolvedValueOnce(true);
+      const notification = {
+        OutSum: order.amount,
+        InvId: String(order.invId),
+        Shp_order: order.id,
+        SignatureValue: createRobokassaSignature([
+          order.amount,
+          String(order.invId),
+          "password2",
+          `Shp_order=${order.id}`,
+        ]),
+      };
+
+      await expect(service.processResult(notification)).rejects.toThrow(
+        "Publication failed",
+      );
+      expect(mail.sendOrderPaidEmail).not.toHaveBeenCalled();
+      await expect(
+        Promise.all([service.processResult(notification), service.processResult(notification)]),
+      ).resolves.toEqual(["OK42", "OK42"]);
+
+      expect(orders.markPaidIfPending).toHaveBeenCalledTimes(1);
+      expect(sites.publishAfterPayment).toHaveBeenCalledTimes(3);
+      expect(sites.publishAfterPayment).toHaveBeenLastCalledWith(order.siteId);
+      expect(mail.sendOrderPaidEmail).toHaveBeenCalledTimes(1);
+      expect(mail.sendOrderPaidEmail).toHaveBeenCalledWith(
+        expect.objectContaining({ orderId: order.id, siteId: order.siteId, email: order.email }),
+      );
+    });
+
     it("does not resend the order email on a duplicate Result URL webhook", async () => {
+      sites.publishAfterPayment.mockResolvedValue(false);
       const order = makeOrder({ status: "paid", paidAt: "2026-01-01T01:00:00.000Z" });
       orders.getOrderByInvoice.mockResolvedValue(order);
 

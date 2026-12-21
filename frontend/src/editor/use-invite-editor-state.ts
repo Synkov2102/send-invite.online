@@ -135,7 +135,13 @@ export function useInviteEditorState({
   /** Writes the browser draft at once: the editor is about to be left. */
   function saveDraftNow() {
     if (usesBrowserDraft(siteId, isPaid)) {
-      saveEditorDraft({ customPalette, hasLocalMusic, invite: effectiveInvite, version: 2 });
+      saveEditorDraft({
+        templateId: template.id,
+        customPalette,
+        hasLocalMusic,
+        invite: effectiveInvite,
+        version: 2,
+      });
     }
   }
 
@@ -369,8 +375,12 @@ export function useInviteEditorState({
       // Демо-музыка принадлежит шаблону, а не черновику: иначе трек первого открытого
       // шаблона звучал бы на всех остальных. Свою загрузку и выбранный из библиотеки
       // трек не трогаем — заменяем только чужое демо.
+      const wasDemo = draft.templateId
+        ? draft.templateId !== template.id &&
+          getTemplateMusicPreset(draft.templateId).musicUrl === normalizedDraftInvite.musicUrl
+        : isTemplateDemoMusicUrl(normalizedDraftInvite.musicUrl);
       const inviteWithTemplateMusic =
-        !draft.hasLocalMusic && isTemplateDemoMusicUrl(normalizedDraftInvite.musicUrl)
+        !draft.hasLocalMusic && wasDemo
           ? {
               ...normalizedDraftInvite,
               ...getTemplateMusicPreset(template.id),
@@ -411,6 +421,7 @@ export function useInviteEditorState({
     const savingTimeout = window.setTimeout(() => setSaveStatus("saving"), 0);
     const timeout = window.setTimeout(() => {
       const didSave = saveEditorDraft({
+        templateId: template.id,
         customPalette,
         hasLocalMusic,
         invite: effectiveInvite,
@@ -426,7 +437,7 @@ export function useInviteEditorState({
       window.clearTimeout(savingTimeout);
       window.clearTimeout(timeout);
     };
-  }, [customPalette, currentEditorSnapshot, effectiveInvite, hasLocalMusic, isPaid, siteId]);
+  }, [customPalette, currentEditorSnapshot, effectiveInvite, hasLocalMusic, isPaid, siteId, template.id]);
 
   useEffect(() => {
     if (!initialDraft?.hasLocalMusic || initialDraft.invite.musicUrl) {

@@ -18,6 +18,7 @@ import { HealthController } from "./health.controller";
   controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({
+      ignoreEnvFile: process.env.INVITE_E2E === "1",
       envFilePath: ["../.env.backend.local", "../.env.backend.production"],
       isGlobal: true,
     }),

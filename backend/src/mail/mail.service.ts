@@ -62,6 +62,10 @@ export class MailService {
 
   /** Заказ уже оплачен и опубликован — письмо не должно ронять этот флоу при сбое. */
   async sendOrderPaidEmail(input: OrderPaidEmailInput) {
+    if (process.env.ROBOKASSA_TEST_MODE === "true" && input.email.endsWith("@e2e.invalid")) {
+      return;
+    }
+
     const transporter = this.getTransporter();
 
     if (!transporter || !this.config) {

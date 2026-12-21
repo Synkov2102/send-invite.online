@@ -701,9 +701,6 @@ export class PaymentsService implements OnModuleInit, OnModuleDestroy {
     let paidOrder = wasPending
       ? await this.orders.markPaidIfPending(order.invId, paymentMethod)
       : order;
-    // Только эта транзакция перевела заказ pending -> paid: письмо шлём один раз,
-    // а не на каждый повторный вызов Result URL для уже оплаченного заказа.
-    const justPaid = wasPending && paidOrder !== null;
 
     if (!paidOrder) {
       // Re-read: another worker may have paid, or order was cancelled mid-flight.
@@ -729,10 +726,11 @@ export class PaymentsService implements OnModuleInit, OnModuleDestroy {
       return null;
     }
 
-    await this.sites.publishAfterPayment(paidOrder.siteId);
+    const justPublished = await this.sites.publishAfterPayment(paidOrder.siteId);
     this.logger.log(`Payment completed for order ${paidOrder.id}, site ${paidOrder.siteId}`);
 
-    if (justPaid && paidOrder.email) {
+    // Уведомление отправляет обработчик, впервые завершивший публикацию, включая повтор Result URL.
+    if (justPublished && paidOrder.email) {
       // Best-effort: доставка письма не должна ронять подтверждение оплаты Robokassa.
       void this.mail.sendOrderPaidEmail({
         amount: paidOrder.amount,

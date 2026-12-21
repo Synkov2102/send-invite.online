@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 
 const rootFrontendEnv = path.join(__dirname, "..", ".env.frontend.local");
 
-if (existsSync(rootFrontendEnv)) {
+if (process.env.INVITE_E2E !== "1" && existsSync(rootFrontendEnv)) {
   loadEnvFile({ path: rootFrontendEnv });
 }
 
@@ -32,6 +32,7 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  ...(process.env.INVITE_E2E === "1" ? { distDir: ".next-e2e" } : {}),
   transpilePackages: ["@invite/shared"],
   experimental: {
     proxyClientMaxBodySize: "30mb",

@@ -7,6 +7,7 @@ jest.mock("nodemailer", () => ({
 }));
 
 const previousEnv = {
+  ROBOKASSA_TEST_MODE: process.env.ROBOKASSA_TEST_MODE,
   FRONTEND_ORIGIN: process.env.FRONTEND_ORIGIN,
   SMTP_FROM: process.env.SMTP_FROM,
   SMTP_HOST: process.env.SMTP_HOST,
@@ -48,6 +49,25 @@ describe("MailService", () => {
     await service.sendOrderPaidEmail({
       amount: "1990.00",
       email: "buyer@example.com",
+      orderId: "order-1",
+      siteId: "site-1",
+    });
+
+    expect(createTransport).not.toHaveBeenCalled();
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("skips synthetic buyers on a running dev server with SMTP enabled", async () => {
+    process.env.ROBOKASSA_TEST_MODE = "true";
+    process.env.SMTP_HOST = "smtp.example.com";
+    process.env.SMTP_PORT = "465";
+    process.env.SMTP_USER = "user";
+    process.env.SMTP_PASSWORD = "secret";
+    process.env.SMTP_FROM = "noreply@send-invite.online";
+
+    await service.sendOrderPaidEmail({
+      amount: "1990.00",
+      email: "buyer@e2e.invalid",
       orderId: "order-1",
       siteId: "site-1",
     });

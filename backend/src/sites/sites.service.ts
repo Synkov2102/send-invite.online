@@ -184,13 +184,13 @@ export class SitesService {
   }
 
   async publishAfterPayment(siteId: string) {
-    const site = await this.inviteSites.markInviteSitePaidAndPublished(siteId);
+    const justPublished = await this.inviteSites.markInviteSitePaidAndPublished(siteId);
 
-    if (!site) {
+    if (!justPublished && !(await this.siteExists(siteId))) {
       throw new NotFoundException({ error: "Сайт не найден." });
     }
 
-    return site;
+    return justPublished;
   }
 
   async updateSite(ownerId: string, siteId: string, body: unknown) {
