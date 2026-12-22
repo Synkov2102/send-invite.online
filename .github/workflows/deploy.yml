@@ -12,7 +12,7 @@ env:
   REGISTRY: ghcr.io
 
 jobs:
-  # Проверки и сборка образов идут параллельно: деплой стартует, когда готовы все три.
+  # Проверки и сборка образов идут параллельно, деплой ждёт обязательные проверки.
   test:
     # Playwright 1.60 installs Chromium's system packages only for Ubuntu up to 24.04.
     runs-on: ubuntu-24.04
@@ -76,6 +76,41 @@ jobs:
       - name: Test invitation templates
         run: npm run test:templates
 
+  e2e-dev:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        env:
+          HUSKY: 0
+        run: npm ci
+
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run E2E on desktop, iPhone and Android
+        run: npm run test:e2e:dev -- --project=desktop --project=iphone --project=android
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-dev-report
+          path: playwright-report/
+          retention-days: 7
+
   images:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -133,12 +168,19 @@ jobs:
           cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-${{ matrix.name }}:buildcache,mode=max,image-manifest=true,oci-mediatypes=true
 
   deploy:
-    needs: [test, templates, images]
+    needs: [test, templates, images, e2e-dev]
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev'
+    if: >-
+      ${{ !cancelled() &&
+          needs.test.result == 'success' &&
+          needs.templates.result == 'success' &&
+          needs.images.result == 'success' &&
+          (github.ref == 'refs/heads/main' ||
+           github.ref == 'refs/heads/master' ||
+           (github.ref == 'refs/heads/dev' && needs['e2e-dev'].result == 'success')) }}
     env:
       SSH_KEY: ${{ secrets.VPS_SSH_KEY_B64 }}
       SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
