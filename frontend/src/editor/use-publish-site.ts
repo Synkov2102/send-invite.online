@@ -8,12 +8,13 @@ import type { InviteTemplate } from "@/lib/invite-templates";
 import type { InvitePalette } from "@/lib/invite-theme";
 import { trackGoal } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   buildLoginUrl,
+  clearPurchaseTermsBeforeLogin,
   getEditorReturnTo,
+  hasPurchaseTermsBeforeLogin,
   rememberPurchaseTermsBeforeLogin,
-  takePurchaseTermsBeforeLogin,
 } from "./lib/editor-auth-redirect";
 import { showEditorError } from "./lib/editor-toast";
 import type { AppliedPromo } from "./use-promo-code";
@@ -63,28 +64,37 @@ export function usePublishSite({
   const [acceptedPurchaseTerms, setAcceptedPurchaseTermsState] = useState(false);
   const [showPurchaseTermsError, setShowPurchaseTermsError] = useState(false);
   const [publishError, setPublishError] = useState<string | null>(null);
+  const authGoalTracked = useRef(false);
+  const returnTo = getEditorReturnTo(siteId, template.id, "publish");
 
   function setAcceptedPurchaseTerms(value: boolean) {
     setAcceptedPurchaseTermsState(value);
+    if (!value) {
+      clearPurchaseTermsBeforeLogin(window.sessionStorage);
+    }
     if (value) {
       setShowPurchaseTermsError(false);
     }
   }
   const [receiptEmail, setReceiptEmail] = useState("");
 
-  // Back from the login that checkout started: restore the consent the user already gave.
+  // Keep the flag through editor remounts until checkout succeeds or the user unchecks consent.
   useEffect(() => {
-    if (!takePurchaseTermsBeforeLogin(window.sessionStorage)) {
+    const currentPath = window.location.pathname + window.location.search;
+    if (
+      !isAuthenticated ||
+      currentPath !== returnTo ||
+      !hasPurchaseTermsBeforeLogin(window.sessionStorage, returnTo)
+    ) {
       return;
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is only readable after hydration
     setAcceptedPurchaseTermsState(true);
-    if (isAuthenticated) {
+    if (!authGoalTracked.current) {
+      authGoalTracked.current = true;
       trackGoal("auth_success");
     }
-    // Runs once per editor mount; the flag is cleared on read.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isAuthenticated, returnTo]);
 
   async function publishSite() {
     if (isPublishing) {
@@ -111,11 +121,9 @@ export function usePublishSite({
       return;
     }
 
-    const returnTo = getEditorReturnTo(siteId, template.id, "publish");
-
     if (!isAuthenticated) {
       if (requiresPayment) {
-        rememberPurchaseTermsBeforeLogin(window.sessionStorage);
+        rememberPurchaseTermsBeforeLogin(window.sessionStorage, returnTo);
       }
       router.push(buildLoginUrl(returnTo));
       return;
@@ -155,7 +163,7 @@ export function usePublishSite({
         );
 
         if (status === 401) {
-          rememberPurchaseTermsBeforeLogin(window.sessionStorage);
+          rememberPurchaseTermsBeforeLogin(window.sessionStorage, returnTo);
           router.push(buildLoginUrl(returnTo));
           return;
         }
@@ -178,6 +186,7 @@ export function usePublishSite({
         }
 
         if (result.free) {
+          clearPurchaseTermsBeforeLogin(window.sessionStorage);
           router.push(result.order?.siteUrl ?? "/dashboard");
           return;
         }
@@ -186,6 +195,7 @@ export function usePublishSite({
           throw new Error(result.error ?? "Не удалось перейти к оплате.");
         }
 
+        clearPurchaseTermsBeforeLogin(window.sessionStorage);
         submitRobokassaForm(result.action, result.fields);
         return;
       }

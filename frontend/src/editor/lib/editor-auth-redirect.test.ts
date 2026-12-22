@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   buildLoginUrl,
+  clearPurchaseTermsBeforeLogin,
   getEditorReturnTo,
+  hasPurchaseTermsBeforeLogin,
   rememberPurchaseTermsBeforeLogin,
-  takePurchaseTermsBeforeLogin,
 } from "./editor-auth-redirect";
 
 describe("getEditorReturnTo", () => {
@@ -39,6 +40,8 @@ describe("getEditorReturnTo", () => {
 });
 
 describe("purchase terms across login", () => {
+  const returnTo = getEditorReturnTo(undefined, "alpine-rings", "publish");
+
   function memoryStorage() {
     const items = new Map<string, string>();
     return {
@@ -48,16 +51,19 @@ describe("purchase terms across login", () => {
     };
   }
 
-  it("restores consent once after it was remembered", () => {
+  it("keeps consent through remounts on the same return path until it is cleared", () => {
     const storage = memoryStorage();
-    rememberPurchaseTermsBeforeLogin(storage);
+    rememberPurchaseTermsBeforeLogin(storage, returnTo);
 
-    assert.equal(takePurchaseTermsBeforeLogin(storage), true);
-    assert.equal(takePurchaseTermsBeforeLogin(storage), false);
+    assert.equal(hasPurchaseTermsBeforeLogin(storage, returnTo), true);
+    assert.equal(hasPurchaseTermsBeforeLogin(storage, returnTo), true);
+    assert.equal(hasPurchaseTermsBeforeLogin(storage, "/editor?site=other&step=publish"), false);
+    clearPurchaseTermsBeforeLogin(storage);
+    assert.equal(hasPurchaseTermsBeforeLogin(storage, returnTo), false);
   });
 
   it("does not invent consent and survives blocked storage", () => {
-    assert.equal(takePurchaseTermsBeforeLogin(memoryStorage()), false);
+    assert.equal(hasPurchaseTermsBeforeLogin(memoryStorage(), returnTo), false);
 
     const blocked = {
       getItem: () => {
@@ -68,8 +74,8 @@ describe("purchase terms across login", () => {
         throw new Error("blocked");
       },
     };
-    assert.doesNotThrow(() => rememberPurchaseTermsBeforeLogin(blocked));
-    assert.equal(takePurchaseTermsBeforeLogin(blocked), false);
+    assert.doesNotThrow(() => rememberPurchaseTermsBeforeLogin(blocked, returnTo));
+    assert.equal(hasPurchaseTermsBeforeLogin(blocked, returnTo), false);
   });
 });
 

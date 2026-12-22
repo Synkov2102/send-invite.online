@@ -13,21 +13,28 @@ export function buildLoginUrl(returnTo: string) {
 // The offer checkbox lives in component state and would be empty again after the Yandex ID round trip.
 const PURCHASE_TERMS_KEY = "invite.editor.purchaseTermsBeforeLogin";
 
-export function rememberPurchaseTermsBeforeLogin(storage: Pick<Storage, "setItem">) {
+export function rememberPurchaseTermsBeforeLogin(
+  storage: Pick<Storage, "setItem">,
+  returnTo: string,
+) {
   try {
-    storage.setItem(PURCHASE_TERMS_KEY, "1");
+    storage.setItem(PURCHASE_TERMS_KEY, returnTo);
   } catch {}
 }
 
-/** Reads and clears the flag, so it applies to one return from login only. */
-export function takePurchaseTermsBeforeLogin(
-  storage: Pick<Storage, "getItem" | "removeItem">,
+export function hasPurchaseTermsBeforeLogin(
+  storage: Pick<Storage, "getItem">,
+  returnTo: string,
 ): boolean {
   try {
-    const accepted = storage.getItem(PURCHASE_TERMS_KEY) === "1";
-    storage.removeItem(PURCHASE_TERMS_KEY);
-    return accepted;
+    return storage.getItem(PURCHASE_TERMS_KEY) === returnTo;
   } catch {
     return false;
   }
+}
+
+export function clearPurchaseTermsBeforeLogin(storage: Pick<Storage, "removeItem">) {
+  try {
+    storage.removeItem(PURCHASE_TERMS_KEY);
+  } catch {}
 }
