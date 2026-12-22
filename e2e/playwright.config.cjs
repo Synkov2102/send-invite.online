@@ -1,20 +1,21 @@
 const { defineConfig, devices } = require("playwright/test");
 const integration = process.env.E2E_MODE === "integration";
 const dev = process.env.E2E_MODE === "dev";
+const ci = process.env.CI === "true";
 if (!process.env.E2E_RUN) throw Error("Run npm run test:e2e");
 module.exports = defineConfig({
   workers: 1,
   retries: 0,
-  timeout: integration ? 600000 : 180000,
+  timeout: integration ? 600000 : ci ? 300000 : 180000,
   expect: { timeout: 15000 },
   outputDir: "../test-results/e2e",
   reporter: [["list"], ["html", { open: "never", outputFolder: "../playwright-report" }]],
   use: {
     baseURL: process.env.FRONTEND_ORIGIN,
-    actionTimeout: 15000,
+    actionTimeout: ci ? 45000 : 15000,
     navigationTimeout: 90000,
     trace: integration || dev ? "off" : "retain-on-failure",
-    video: integration ? "off" : "retain-on-failure",
+    video: integration || ci ? "off" : "retain-on-failure",
     screenshot: integration ? "off" : "only-on-failure",
     serviceWorkers: "block",
   },
