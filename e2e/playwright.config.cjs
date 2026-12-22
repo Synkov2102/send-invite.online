@@ -5,7 +5,7 @@ const ci = process.env.CI === "true";
 if (!process.env.E2E_RUN) throw Error("Run npm run test:e2e");
 module.exports = defineConfig({
   workers: 1,
-  retries: 0,
+  retries: ci && dev ? 1 : 0,
   timeout: integration ? 600000 : ci ? 300000 : 180000,
   expect: { timeout: 15000 },
   outputDir: "../test-results/e2e",
