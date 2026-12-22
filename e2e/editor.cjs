@@ -15,7 +15,8 @@ async function edit(page, id) {
     .first()
     .click({ timeout: 45000 });
   const start = button(page, "Редактировать");
-  if (page.viewportSize().width < 900) await start.tap({ timeout: 60000 });
+  const mobile = page.viewportSize().width < 900;
+  if (mobile) await start.tap({ timeout: 60000 });
   else await start.click({ timeout: 60000 });
   const data = {
     groom: "Марк",
@@ -65,9 +66,11 @@ async function edit(page, id) {
   await next();
   await next();
   await expect(page.getByText("Приглашение готово", { exact: true })).toBeVisible();
-  await page
-    .getByRole("button", { name: /^(На весь экран|Открыть предпросмотр на весь экран)$/ })
-    .click();
+  const preview = page.getByRole("button", {
+    name: /^(На весь экран|Открыть предпросмотр на весь экран)$/,
+  });
+  if (mobile) await preview.tap();
+  else await preview.click();
   await expect(page.getByLabel("Полноэкранный предпросмотр")).toContainText(data.venue);
   await button(page, "Вернуться в редактор").click();
   return data;

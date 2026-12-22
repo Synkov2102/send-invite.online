@@ -35,6 +35,8 @@ module.exports = defineConfig({
         ...devices["Pixel 7"],
         browserName: "chromium",
         viewport: { width: 412, height: 915 },
+        // Keep the mobile viewport and touch input without expensive high-DPI WebGL on CI.
+        ...(ci ? { deviceScaleFactor: 1 } : {}),
       },
     },
     ...(integration
